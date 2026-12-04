@@ -566,7 +566,7 @@
         <div class="brand-left">
           <div class="shield-mark">SP</div>
           <div>
-            <h1 class="brand-title">SłużbaPro Web</h1>
+            <h1 class="brand-title">SłużbaPro Web <span style="font-size:12px;font-weight:700;color:var(--primary)">v2.3</span></h1>
             <div class="brand-sub">Windows / Przeglądarka • Zero-Knowledge E2EE (AES-256-GCM)</div>
           </div>
         </div>
@@ -576,42 +576,83 @@
       <div id="authToast" class="status-toast hidden"></div>
 
       <div class="mode-tabs">
-        <button id="tabCloudBtn" class="mode-tab active" type="button">Chmura E2EE (Supabase)</button>
-        <button id="tabFileBtn" class="mode-tab" type="button">Plik z telefonu (.json)</button>
+        <button id="tabCloudBtn" class="mode-tab active" type="button">Konto</button>
+        <button id="tabQrBtn" class="mode-tab" type="button">Kod QR (z telefonu)</button>
+        <button id="tabFileBtn" class="mode-tab" type="button">Plik (.json)</button>
       </div>
 
-      <!-- Tryb 1: Logowanie do chmury E2EE (dowolny komputer z Windows!) -->
+      <!-- Tryb 1: Konto SłużbaPro (1 hasło Zero-Knowledge / Załóż konto / Google) -->
       <form id="cloudLoginForm">
-        <div class="field">
-          <label for="sbUrl">Adres projektu Supabase (https://xxxx.supabase.co)</label>
-          <input id="sbUrl" type="url" placeholder="https://twojprojekt.supabase.co" autocomplete="off" />
+        <div style="display:flex;gap:6px;margin-bottom:12px">
+          <button id="subSignInBtn" class="btn btn-primary btn-sm" style="flex:1" type="button">Zaloguj się</button>
+          <button id="subSignUpBtn" class="btn btn-outline btn-sm" style="flex:1" type="button">Załóż konto</button>
         </div>
+
         <div class="field">
-          <label for="sbKey">Supabase Anon Key</label>
-          <input id="sbKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off" />
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="sbEmail">E-mail konta</label>
-            <input id="sbEmail" type="email" placeholder="twoj@email.pl" autocomplete="username" />
-          </div>
-          <div class="field">
-            <label for="sbPass">Hasło konta</label>
-            <input id="sbPass" type="password" placeholder="••••••••" autocomplete="current-password" />
-          </div>
+          <label for="sbEmail">Adres e-mail</label>
+          <input id="sbEmail" type="email" placeholder="twoj@email.pl" autocomplete="username" />
         </div>
         <div class="field">
-          <label for="vaultPass">Hasło Sejfu E2EE (odszyfrowuje bazę lokalnie w RAM — nigdy nie opuszcza komputera)</label>
-          <input id="vaultPass" type="password" placeholder="Twoje hasło szyfrowania (min. 4 znaki)" autocomplete="off" />
+          <label id="sbPassLabel" for="sbPass">Hasło</label>
+          <input id="sbPass" type="password" placeholder="••••••••" autocomplete="current-password" />
         </div>
+        <div id="sbPassConfirmWrap" class="field hidden">
+          <label for="sbPassConfirm">Powtórz hasło</label>
+          <input id="sbPassConfirm" type="password" placeholder="Powtórz hasło (min. 6 znaków)" autocomplete="new-password" />
+        </div>
+
         <label class="check-row">
           <input id="rememberEndpoint" type="checkbox" />
-          <span>Zapamiętaj URL i Anon Key na tym komputerze (odznacz na komputerze służbowym/wspólnym)</span>
+          <span>Zapamiętaj e-mail na tym komputerze (bez hasła — odznacz na cudzym komputerze)</span>
         </label>
-        <button id="cloudLoginBtn" class="btn btn-primary btn-full" type="submit">Zaloguj i odszyfruj grafik</button>
+        <label class="check-row">
+          <input id="keepSessionInTab" type="checkbox" />
+          <span>Utrzymuj sesję do zamknięcia przeglądarki (F5 nie wyloguje — tylko na własnym Windowsie)</span>
+        </label>
+
+        <button id="cloudLoginBtn" class="btn btn-primary btn-full" type="submit">Zaloguj się i włącz auto-sync</button>
+
+        <div style="text-align:center;margin:10px 0 8px;font-size:11px;color:var(--text-muted)">lub</div>
+        <button id="googleLoginBtn" class="btn btn-outline btn-full" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <span style="font-weight:900;color:#4285F4;font-size:15px">G</span>
+          <span>Kontynuuj z Google</span>
+        </button>
+
+        <details style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+          <summary style="cursor:pointer;user-select:none">Zaawansowane: własny serwer Supabase (opcjonalnie)</summary>
+          <div style="margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:12px">
+            <div class="field">
+              <label for="sbUrl">Własny URL (zostaw puste = domyślny serwer SłużbaPro)</label>
+              <input id="sbUrl" type="text" placeholder="Domyślny serwer SłużbaPro" autocomplete="off" />
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="sbKey">Własny API Key (zostaw puste = domyślny)</label>
+              <input id="sbKey" type="password" placeholder="Domyślny klucz SłużbaPro" autocomplete="off" />
+            </div>
+          </div>
+        </details>
       </form>
 
-      <!-- Tryb 2: Otwórz plik .json (zwykły lub zaszyfrowany AES-256-GCM z telefonu) -->
+      <!-- Tryb 2: Opcja C — Natychmiastowe logowanie kodem QR z telefonu (ZERO wpisywania hasła na PC!) -->
+      <div id="qrLoginPanel" class="hidden" style="text-align:center">
+        <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.45">
+          Otwórz <strong>SłużbaPro</strong> na telefonie → kliknij ikonę <strong>QR</strong> w prawym górnym rogu (lub w Ustawieniach) i zeskanuj ten ekran. <strong>Bez wpisywania żadnego hasła na komputerze!</strong>
+        </div>
+        <div id="qrSvgHost" style="display:inline-flex;align-items:center;justify-content:center;background:#ffffff;padding:14px;border-radius:16px;min-width:210px;min-height:210px;box-shadow:0 8px 24px rgba(0,0,0,0.22);margin-bottom:10px">
+          <span style="color:#334155;font-size:12px">Generowanie szyfrowanego kodu QR...</span>
+        </div>
+        <div id="qrStatusText" style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:10px">Oczekiwanie na zeskanowanie telefonem...</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+          <button id="qrRefreshBtn" class="btn btn-outline btn-sm" type="button">⟳ Odśwież kod QR</button>
+          <button id="qrCopyCodeBtn" class="btn btn-outline btn-sm" type="button">Kopiuj kod tekstowy</button>
+        </div>
+        <label class="check-row" style="justify-content:center">
+          <input id="qrKeepInTab" type="checkbox" />
+          <span>Utrzymuj sesję do zamknięcia przeglądarki (odznacz na cudzym komputerze)</span>
+        </label>
+      </div>
+
+      <!-- Tryb 3: Otwórz plik .json (zwykły lub zaszyfrowany AES-256-GCM z telefonu) -->
       <div id="fileLoginPanel" class="hidden">
         <div class="field">
           <label for="localFileInput">Wybierz plik kopii zapasowej z telefonu (`SluzbaPro_Backup_*.json`)</label>
@@ -625,7 +666,7 @@
       </div>
 
       <div class="security-note">
-        <strong>Ochrona Zero-Knowledge:</strong> Dane są szyfrowane i deszyfrowane lokalnie w przeglądarce (WebCrypto PBKDF2-SHA256 120&nbsp;000 iteracji + AES-256-GCM). Po kliknięciu <em>Wyloguj i wyczyść pamięć</em> na cudzym komputerze z Windows nic nie zostaje na dysku.
+        <strong>Ochrona Zero-Knowledge:</strong> Dane są szyfrowane i deszyfrowane lokalnie w przeglądarce (WebCrypto PBKDF2-SHA256 120&nbsp;000 iteracji + AES-256-GCM). Przy logowaniu kodem QR klucz szyfrujący nigdy nie trafia na serwer. Po kliknięciu <em>Wyloguj i wyczyść</em> nic nie zostaje na komputerze.
       </div>
 
       <div class="auth-footer">
@@ -642,7 +683,7 @@
         <div class="brand-left">
           <div class="shield-mark" style="width:36px;height:36px;font-size:15px;border-radius:10px">SP</div>
           <div>
-            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web</div>
+            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web <span style="font-size:11px;font-weight:600;color:var(--primary)">v2.3</span></div>
             <div id="syncBadge" style="font-size:11px;color:var(--text-muted)">Tryb lokalny</div>
           </div>
         </div>
@@ -655,8 +696,7 @@
       </div>
       <div class="topbar-right">
         <span id="globalNgChip" class="chip green mono">NG +0h</span>
-        <button id="cloudPullBtn" class="btn btn-outline btn-sm hidden" type="button" title="Pobierz najnowszą wersję z chmury">↓ Pobierz</button>
-        <button id="cloudPushBtn" class="btn btn-green btn-sm hidden" type="button" title="Zaszyfruj i wyślij zmiany na Androida">↑ Wyślij (E2EE)</button>
+        <button id="cloudSyncNowBtn" class="btn btn-green btn-sm hidden" type="button" title="Wymuś natychmiastową synchronizację z telefonem">⟳ Synchronizuj</button>
         <button id="exportEncBtn" class="btn btn-outline btn-sm" type="button" title="Pobierz zaszyfrowaną kopię JSON">Eksport JSON</button>
         <button id="appThemeBtn" class="btn btn-outline btn-sm" type="button" title="Zmień motyw">☀ / ☾</button>
         <button id="logoutWipeBtn" class="btn btn-danger btn-sm" type="button">Wyloguj i wyczyść</button>
@@ -954,32 +994,420 @@
     }
   }
 
-  // ---------- SUPABASE REST + AUTH CLIENT (Zero-Knowledge) ----------
-  async function supabaseSignIn(url, anonKey, email, password) {
-    const base = url.trim().replace(/\/+$/, '');
-    if (!base.startsWith('https://')) throw new Error('Adres Supabase musi zaczynać się od https://');
-    const resp = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+  function bytesToB64Url(bytes) {
+    return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+  function b64UrlToBytes(str) {
+    const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+    return b64ToBytes(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  }
+
+  // Jedno hasło Zero-Knowledge (bit-w-bit identyczne z Android SluzbaCrypto.deriveSinglePasswordKeys!)
+  async function deriveSinglePasswordKeys(email, masterPassword) {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const salt = te.encode(`sluzbapro:v1:master:${normalizedEmail}`);
+    const baseKey = await crypto.subtle.importKey('raw', te.encode(masterPassword), 'PBKDF2', false, ['deriveBits']);
+    const masterBits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+      baseKey,
+      256
+    );
+    const hmacKey = await crypto.subtle.importKey('raw', masterBits, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const authMac = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, te.encode('supabase-auth-v1')));
+    const vaultMac = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, te.encode('vault-e2ee-v1')));
+    return {
+      authPassword: 'SP1_' + bytesToB64Url(authMac),
+      vaultPassphrase: bytesToB64Url(vaultMac)
+    };
+  }
+
+  async function decryptQrHandoffPayload(envelopeJson, keyBase64Url) {
+    const root = JSON.parse(envelopeJson);
+    const keyBytes = b64UrlToBytes(keyBase64Url);
+    const iv = b64UrlToBytes(root.iv);
+    const data = b64UrlToBytes(root.data);
+    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, data);
+    return td.decode(plainBuf);
+  }
+
+  // ---------- GENERATOR KODU QR (ISO/IEC 18004 Wersja 5-L, 37x37, 100% lokalny Pure-JS) ----------
+  function generateQrSvg(text) {
+    const bytes = te.encode(text);
+    if (bytes.length > 106) throw new Error('Za długi tekst dla kodu QR V5-L.');
+    const N = 37;
+    const DATA_CW = 108;
+    const EC_CW = 26;
+
+    // 1) Zakoduj strumień bitów (Tryb Byte 0100 + długość 8 bitów + dane + terminator + padding)
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    pushBits(0, Math.min(4, DATA_CW * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCw = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let v = 0;
+      for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      dataCw.push(v);
+    }
+    const pads = [0xEC, 0x11];
+    let pIdx = 0;
+    while (dataCw.length < DATA_CW) dataCw.push(pads[pIdx++ & 1]);
+
+    // 2) Reed-Solomon GF(256), poly 0x11D, 26 bajtów korekcji błędów
+    const gfExp = new Uint8Array(512);
+    const gfLog = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      gfExp[i] = x;
+      gfLog[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11D;
+    }
+    for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : gfExp[gfLog[a] + gfLog[b]];
+
+    let gen = [1];
+    for (let i = 0; i < EC_CW; i++) {
+      const next = new Array(gen.length + 1).fill(0);
+      const factor = gfExp[i];
+      for (let j = 0; j < gen.length; j++) {
+        next[j] ^= gen[j];
+        next[j + 1] ^= gfMul(gen[j], factor);
+      }
+      gen = next;
+    }
+    const rem = new Uint8Array(EC_CW);
+    for (const cw of dataCw) {
+      const factor = cw ^ rem[0];
+      for (let i = 0; i < EC_CW - 1; i++) rem[i] = rem[i + 1] ^ gfMul(gen[i + 1], factor);
+      rem[EC_CW - 1] = gfMul(gen[EC_CW], factor);
+    }
+
+    const allCw = dataCw.concat(Array.from(rem));
+    const allBits = [];
+    for (const cw of allCw) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+    for (let i = 0; i < 7; i++) allBits.push(0); // 7 remainder bits dla Wersji 5
+
+    // 3) Zbuduj matrycę wzorców funkcyjnych
+    const mod = Array.from({ length: N }, () => new Int8Array(N)); // 0=białe, 1=czarne
+    const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+    const setFunc = (r, c, dark) => {
+      if (r >= 0 && r < N && c >= 0 && c < N) {
+        mod[r][c] = dark ? 1 : 0;
+        isFunc[r][c] = 1;
+      }
+    };
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const dist = Math.max(Math.abs(dr - 3), Math.abs(dc - 3));
+          setFunc(r0 + dr, c0 + dc, dist !== 2 && dist !== 4);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, N - 7);
+    drawFinder(N - 7, 0);
+    // Wzorzec wyrównania Wersji 5: (30, 30)
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        setFunc(30 + dr, 30 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+    }
+    // Timing patterns
+    for (let i = 8; i < N - 8; i++) {
+      setFunc(6, i, (i & 1) === 0);
+      setFunc(i, 6, (i & 1) === 0);
+    }
+    // Zarezerwuj format info + dark module
+    for (let i = 0; i <= 8; i++) {
+      if (i !== 6) { setFunc(8, i, false); setFunc(i, 8, false); }
+    }
+    for (let i = N - 8; i < N; i++) { setFunc(8, i, false); setFunc(i, 8, false); }
+    setFunc(N - 8, 8, true);
+
+    // 4) Wpisz bity danych zygzakiem (prawo -> lewo, góra/dół)
+    let bIdx = 0;
+    let upward = true;
+    for (let right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < N; step++) {
+        const r = upward ? (N - 1 - step) : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = right - dx;
+          if (!isFunc[r][c]) {
+            mod[r][c] = bIdx < allBits.length ? allBits[bIdx++] : 0;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // 5) Wybierz najlepszą z 8 masek + zapisz BCH format info (EC Level L = 01)
+    const maskCond = [
+      (r, c) => ((r + c) % 2) === 0,
+      (r, c) => (r % 2) === 0,
+      (r, c) => (c % 3) === 0,
+      (r, c) => ((r + c) % 3) === 0,
+      (r, c) => ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) === 0,
+      (r, c) => ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0,
+      (r, c) => ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0
+    ];
+
+    const writeFormat = (grid, mask) => {
+      const data5 = (0b01 << 3) | mask;
+      let rem10 = data5;
+      for (let i = 0; i < 10; i++) rem10 = (rem10 << 1) ^ (((rem10 >> 9) & 1) * 0x537);
+      const fmt = ((data5 << 10) | rem10) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][N - 1 - i] = (fmt >> i) & 1;
+      for (let i = 8; i < 15; i++) grid[N - 15 + i][8] = (fmt >> i) & 1;
+      grid[N - 8][8] = 1;
+    };
+
+    const penalty = (g) => {
+      let score = 0;
+      for (let r = 0; r < N; r++) {
+        let runH = 1, runV = 1;
+        for (let c = 1; c < N; c++) {
+          if (g[r][c] === g[r][c - 1]) { runH++; if (runH === 5) score += 3; else if (runH > 5) score += 1; } else runH = 1;
+          if (g[c][r] === g[c - 1][r]) { runV++; if (runV === 5) score += 3; else if (runV > 5) score += 1; } else runV = 1;
+        }
+      }
+      for (let r = 0; r < N - 1; r++) {
+        for (let c = 0; c < N - 1; c++) {
+          const v = g[r][c];
+          if (v === g[r][c + 1] && v === g[r + 1][c] && v === g[r + 1][c + 1]) score += 3;
+        }
+      }
+      return score;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const g = mod.map((row, r) => {
+        const copy = new Int8Array(row);
+        for (let c = 0; c < N; c++) if (!isFunc[r][c] && maskCond[m](r, c)) copy[c] ^= 1;
+        return copy;
+      });
+      writeFormat(g, m);
+      const sc = penalty(g);
+      if (sc < bestScore) { bestScore = sc; bestGrid = g; }
+    }
+
+    const quiet = 4;
+    const total = N + quiet * 2;
+    let rects = '';
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (bestGrid[r][c]) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="210" height="210" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#0b1220">${rects}</g></svg>`;
+  }
+
+  // ---------- SUPABASE REST + AUTH CLIENT (Zero-Knowledge + Domyślny serwer SłużbaPro) ----------
+  const DEFAULT_SUPABASE_URL = 'https://svklemqiotceumicwxjp.supabase.co';
+  const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2a2xlbXFpb3RjZXVtaWN3eGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNTIzNTksImV4cCI6MjExMTkyODM1OX0.jwRDXGWfVMs7Ru6DaQcxhZzE4ip3v2Rk5oEFdU0OJjk';
+
+  function effectiveSupabaseUrl(rawUrl) {
+    const clean = String(rawUrl || '').trim();
+    return normalizeSupabaseUrl(clean || DEFAULT_SUPABASE_URL);
+  }
+
+  function effectiveSupabaseKey(rawKey) {
+    const clean = String(rawKey || '').replace(/\s+/g, '');
+    return clean || DEFAULT_SUPABASE_ANON_KEY;
+  }
+
+  function normalizeSupabaseUrl(rawUrl) {
+    let clean = String(rawUrl || '').trim();
+    if (!clean) return DEFAULT_SUPABASE_URL;
+    if (/^http:\/\//i.test(clean)) throw new Error('Adres Supabase musi używać szyfrowanego połączenia https://');
+    if (!clean.includes('://')) clean = 'https://' + clean;
+    if (!/^https:\/\//i.test(clean)) throw new Error('Adres Supabase musi zaczynać się od https://');
+    const dashMatch = clean.match(/^https:\/\/(?:app\.)?supabase\.com\/dashboard\/project\/([a-z0-9]{10,40})(?:\/.*)?$/i);
+    if (dashMatch) return `https://${dashMatch[1].toLowerCase()}.supabase.co`;
+    let parsed;
+    try { parsed = new URL(clean); } catch { throw new Error('Nieprawidłowy adres URL projektu Supabase.'); }
+    if (!parsed.hostname || !parsed.hostname.includes('.')) throw new Error('Brak poprawnej nazwy hosta w adresie Supabase.');
+    return parsed.origin;
+  }
+
+  async function safeFetch(url, options) {
+    try {
+      return await fetch(url, options);
+    } catch (err) {
+      throw new Error('Brak połączenia z serwerem (Failed to fetch) — sprawdź internet, AdBlock/Brave Shields lub zaporę sieci służbowej.');
+    }
+  }
+
+  async function supabaseSignUp(url, anonKey, email, authPassword) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(`${base}/auth/v1/signup`, {
       method: 'POST',
-      headers: { apikey: anonKey.trim(), 'Content-Type': 'application/json' },
+      headers: { apikey: key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim(), password: authPassword })
+    });
+    const text = await resp.text();
+    if (!resp.ok) {
+      let msg = '';
+      try { const j = JSON.parse(text); msg = j.msg || j.error_description || j.message || ''; } catch {}
+      if (/already registered/i.test(msg)) msg = 'Konto z tym adresem e-mail już istnieje — kliknij „Zaloguj się”.';
+      throw new Error(`Rejestracja nie powiodła się (${resp.status}): ${msg || 'sprawdź dane'}`);
+    }
+    const root = JSON.parse(text);
+    if (root.access_token && root.user) {
+      return {
+        emailConfirmationRequired: false,
+        session: {
+          accessToken: root.access_token,
+          refreshToken: root.refresh_token || '',
+          userId: root.user.id,
+          email: root.user.email || email.trim(),
+          obtainedAt: Date.now()
+        }
+      };
+    }
+    return { emailConfirmationRequired: true, session: null };
+  }
+
+  async function supabaseFetchUser(url, anonKey, accessToken, refreshToken = '') {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(`${base}/auth/v1/user`, {
+      headers: { apikey: key, Authorization: `Bearer ${accessToken}` }
+    });
+    if (!resp.ok) throw new Error(`Nie udało się zweryfikować konta Google (${resp.status})`);
+    const user = await resp.json();
+    return {
+      accessToken,
+      refreshToken,
+      userId: user.id,
+      email: user.email || '',
+      obtainedAt: Date.now()
+    };
+  }
+
+  async function supabaseCreateQrChannel(url, anonKey, channelId) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(`${base}/rest/v1/sluzbapro_qr_handoff`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ channel_id: channelId, encrypted_session: null })
+    });
+    if (!resp.ok) {
+      throw new Error(`Nie można utworzyć kanału QR (${resp.status}). Upewnij się, że uruchomiłeś supabase_schema.sql v2.3 w Supabase SQL Editor.`);
+    }
+  }
+
+  async function supabasePollQrChannel(url, anonKey, channelId) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(
+      `${base}/rest/v1/sluzbapro_qr_handoff?channel_id=eq.${encodeURIComponent(channelId)}&select=encrypted_session,expires_at&limit=1`,
+      { headers: { apikey: key, Accept: 'application/json' } }
+    );
+    if (!resp.ok) return null;
+    const rows = await resp.json();
+    return rows.length > 0 ? rows[0] : null;
+  }
+
+  async function supabaseDeleteQrChannel(url, anonKey, channelId) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    try {
+      await fetch(`${base}/rest/v1/sluzbapro_qr_handoff?channel_id=eq.${encodeURIComponent(channelId)}`, {
+        method: 'DELETE',
+        headers: { apikey: key }
+      });
+    } catch {}
+  }
+
+  async function supabaseSignIn(url, anonKey, email, password) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(`${base}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email.trim(), password })
     });
     const text = await resp.text();
     if (!resp.ok) {
       let msg = '';
       try { const j = JSON.parse(text); msg = j.error_description || j.msg || j.message || ''; } catch {}
+      if (/Invalid login credentials/i.test(msg)) msg = 'Nieprawidłowy e-mail lub hasło.';
+      else if (/Email not confirmed/i.test(msg)) msg = 'Konto nie jest potwierdzone — sprawdź skrzynkę e-mail.';
+      else if (/Invalid API key/i.test(msg) || resp.status === 401) msg = 'Nieprawidłowy klucz API Supabase.';
       throw new Error(`Logowanie nie powiodło się (${resp.status}): ${msg || 'sprawdź dane logowania'}`);
     }
     const root = JSON.parse(text);
-    return { accessToken: root.access_token, userId: root.user.id, email: root.user.email || email.trim() };
+    return {
+      accessToken: root.access_token,
+      refreshToken: root.refresh_token || '',
+      userId: root.user.id,
+      email: root.user.email || email.trim(),
+      obtainedAt: Date.now()
+    };
+  }
+
+  async function supabaseRefreshSession(url, anonKey, refreshToken) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(`${base}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: refreshToken })
+    });
+    if (!resp.ok) throw new Error(`Odświeżenie sesji nie powiodło się (${resp.status})`);
+    const root = await resp.json();
+    return {
+      accessToken: root.access_token,
+      refreshToken: root.refresh_token || refreshToken,
+      userId: root.user.id,
+      email: root.user.email || '',
+      obtainedAt: Date.now()
+    };
+  }
+
+  async function supabaseFetchMeta(url, anonKey, session) {
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(
+      `${base}/rest/v1/sluzbapro_vault?user_id=eq.${encodeURIComponent(session.userId)}&select=updated_at,revision&limit=1`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${session.accessToken}`,
+          Accept: 'application/json'
+        }
+      }
+    );
+    if (!resp.ok) throw new Error(`Błąd sprawdzania rewizji (${resp.status})`);
+    const rows = await resp.json();
+    return rows.length > 0 ? rows[0] : null;
   }
 
   async function supabasePullVault(url, anonKey, session) {
-    const base = url.trim().replace(/\/+$/, '');
-    const resp = await fetch(
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
+    const resp = await safeFetch(
       `${base}/rest/v1/sluzbapro_vault?user_id=eq.${encodeURIComponent(session.userId)}&select=encrypted_payload,updated_at,revision&limit=1`,
       {
         headers: {
-          apikey: anonKey.trim(),
+          apikey: key,
           Authorization: `Bearer ${session.accessToken}`,
           Accept: 'application/json'
         }
@@ -991,12 +1419,13 @@
   }
 
   async function supabasePushVault(url, anonKey, session, encryptedPayload, nextRevision) {
-    const base = url.trim().replace(/\/+$/, '');
+    const base = effectiveSupabaseUrl(url);
+    const key = effectiveSupabaseKey(anonKey);
     const nowIso = new Date().toISOString();
-    const resp = await fetch(`${base}/rest/v1/sluzbapro_vault?on_conflict=user_id`, {
+    const resp = await safeFetch(`${base}/rest/v1/sluzbapro_vault?on_conflict=user_id`, {
       method: 'POST',
       headers: {
-        apikey: anonKey.trim(),
+        apikey: key,
         Authorization: `Bearer ${session.accessToken}`,
         'Content-Type': 'application/json',
         Prefer: 'resolution=merge-duplicates,return=minimal'
@@ -1211,6 +1640,52 @@
     setTheme(!isDark);
   }
 
+  let autoSyncTimer = null;
+  let autoPushTimer = null;
+  let syncInProgress = false;
+  let hasUnsyncedWebChanges = false;
+  let lastSyncedEntriesJson = null;
+
+  function formatSyncClock(d = new Date()) {
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function updateSyncBadge(text, colorVar = 'var(--text-muted)') {
+    const el = $('syncBadge');
+    el.textContent = text;
+    el.style.color = colorVar;
+  }
+
+  function snapshotEntriesMap(map) {
+    const out = {};
+    for (const [k, v] of Object.entries(map || {})) out[k] = JSON.stringify(v);
+    return out;
+  }
+
+  function mergeEntriesThreeWayWeb(baseSnap, localMap, cloudMap) {
+    const allDates = new Set([
+      ...Object.keys(localMap || {}),
+      ...Object.keys(cloudMap || {}),
+      ...Object.keys(baseSnap || {})
+    ]);
+    const merged = {};
+    for (const d of allDates) {
+      const bStr = baseSnap ? (baseSnap[d] || null) : null;
+      const lObj = localMap[d] || null;
+      const cObj = cloudMap[d] || null;
+      const lStr = lObj ? JSON.stringify(lObj) : null;
+      const cStr = cObj ? JSON.stringify(cObj) : null;
+      let chosen = null;
+      if (lStr === cStr) chosen = lObj;
+      else if (!baseSnap) chosen = lObj || cObj;
+      else if (lStr === bStr) chosen = cObj;
+      else if (cStr === bStr) chosen = lObj;
+      else chosen = lObj || cObj;
+      if (chosen) merged[d] = chosen;
+    }
+    return merged;
+  }
+
   function enterApp(db, modeLabel) {
     appDb = normalizeDb(db);
     setTheme(appDb.settings.darkTheme !== false);
@@ -1220,23 +1695,35 @@
 
     $('authView').classList.add('hidden');
     $('appView').classList.remove('hidden');
-    $('syncBadge').textContent = modeLabel;
-    $('cloudPullBtn').classList.toggle('hidden', !cloudCtx);
-    $('cloudPushBtn').classList.toggle('hidden', !cloudCtx);
+    updateSyncBadge(modeLabel, cloudCtx ? 'var(--green)' : 'var(--text-muted)');
+    $('cloudSyncNowBtn').classList.toggle('hidden', !cloudCtx);
     showToast('appToast', '');
+    hasUnsyncedWebChanges = false;
+    lastSyncedEntriesJson = cloudCtx ? snapshotEntriesMap(appDb.entriesMap) : null;
     renderAll();
+    if (cloudCtx) startAutoSyncLoop();
+  }
+
+  function stopAutoSyncLoop() {
+    if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
+    if (autoPushTimer) { clearTimeout(autoPushTimer); autoPushTimer = null; }
   }
 
   function logoutAndWipe() {
+    stopAutoSyncLoop();
+    if (typeof stopQrLoginPolling === 'function') stopQrLoginPolling();
     appDb = null;
     cloudCtx = null;
     editingDateIso = null;
-    $('sbPass').value = '';
-    $('vaultPass').value = '';
-    $('localFilePass').value = '';
+    hasUnsyncedWebChanges = false;
+    lastSyncedEntriesJson = null;
+    try { sessionStorage.removeItem('sluzbapro_active_session'); } catch {}
+    if ($('sbPass')) $('sbPass').value = '';
+    if ($('sbPassConfirm')) $('sbPassConfirm').value = '';
+    if ($('localFilePass')) $('localFilePass').value = '';
     $('appView').classList.add('hidden');
     $('authView').classList.remove('hidden');
-    showToast('authToast', 'Wylogowano i wyczyszczono wszystkie dane oraz hasła z pamięci przeglądarki.', 'ok');
+    showToast('authToast', 'Wylogowano i wyczyszczono wszystkie dane, sesję oraz hasła z pamięci przeglądarki.', 'ok');
   }
 
   // ---------- RENDERING ----------
@@ -1531,10 +2018,149 @@
   }
 
   function markDirtyHint() {
-    if (cloudCtx) {
-      showToast('appToast', 'Wprowadzono zmiany lokalnie — kliknij „↑ Wyślij (E2EE)”, aby zsynchronizować z Androidem.');
+    if (!cloudCtx) return;
+    hasUnsyncedWebChanges = true;
+    updateSyncBadge('⟳ Zapisywanie w chmurze...', 'var(--primary)');
+    if (autoPushTimer) clearTimeout(autoPushTimer);
+    autoPushTimer = setTimeout(() => {
+      syncWebWithCloud({ silent: true, pushIfDirty: true });
+    }, 700);
+  }
+
+  function persistTabSessionIfAllowed() {
+    if (!cloudCtx || !cloudCtx.keepInTab) return;
+    try {
+      sessionStorage.setItem('sluzbapro_active_session', JSON.stringify({
+        url: cloudCtx.url,
+        anonKey: cloudCtx.anonKey,
+        session: cloudCtx.session,
+        vaultPass: cloudCtx.vaultPass,
+        revision: cloudCtx.revision
+      }));
+    } catch {}
+  }
+
+  async function ensureFreshWebSession() {
+    if (!cloudCtx || !cloudCtx.session) throw new Error('Brak aktywnej sesji chmury.');
+    const ageMs = Date.now() - (cloudCtx.session.obtainedAt || 0);
+    if (ageMs < 45 * 60 * 1000) return cloudCtx.session;
+    if (cloudCtx.session.refreshToken) {
+      const fresh = await supabaseRefreshSession(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session.refreshToken);
+      cloudCtx.session = fresh;
+      persistTabSessionIfAllowed();
+      return fresh;
+    }
+    return cloudCtx.session;
+  }
+
+  async function syncWebWithCloud({ silent = true, pushIfDirty = true } = {}) {
+    if (!cloudCtx || !appDb || syncInProgress) return;
+    syncInProgress = true;
+    const syncBtn = $('cloudSyncNowBtn');
+    if (syncBtn) syncBtn.disabled = true;
+    if (!silent) updateSyncBadge('⟳ Synchronizacja...', 'var(--primary)');
+
+    try {
+      let session = await ensureFreshWebSession();
+      let meta;
+      try {
+        meta = await supabaseFetchMeta(cloudCtx.url, cloudCtx.anonKey, session);
+      } catch (e) {
+        if (cloudCtx.session.refreshToken && /401|403/.test(String(e.message || ''))) {
+          session = await supabaseRefreshSession(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session.refreshToken);
+          cloudCtx.session = session;
+          persistTabSessionIfAllowed();
+          meta = await supabaseFetchMeta(cloudCtx.url, cloudCtx.anonKey, session);
+        } else {
+          throw e;
+        }
+      }
+
+      const remoteRev = meta ? Number(meta.revision || 0) : 0;
+
+      // 1) Brak sejfu w chmurze lub mamy lokalne zmiany przy tej samej rewizji -> Auto-Push!
+      if (!meta || (hasUnsyncedWebChanges && pushIfDirty && remoteRev <= cloudCtx.revision)) {
+        const nextRev = remoteRev + 1;
+        const plain = serializeDbToAndroidJson(appDb);
+        const encrypted = await encryptBackupWithPassword(plain, cloudCtx.vaultPass);
+        await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, session, encrypted, nextRev);
+        cloudCtx.revision = nextRev;
+        hasUnsyncedWebChanges = false;
+        lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
+        persistTabSessionIfAllowed();
+        updateSyncBadge(`✓ Auto-sync #${nextRev} • ${formatSyncClock()}`, 'var(--green)');
+        if (!silent) showToast('appToast', `Zaszyfrowano i zsynchronizowano z chmurą (#${nextRev}).`, 'ok');
+        return;
+      }
+
+      // 2) W chmurze pojawiła się nowsza rewizja (zmiana z telefonu!)
+      if (remoteRev > cloudCtx.revision) {
+        // Nie przerywaj otwartego okna edycji — dociągniemy po zamknięciu modala
+        if (editingDateIso !== null || !$('deadlineModal').classList.contains('hidden')) {
+          return;
+        }
+        const snap = await supabasePullVault(cloudCtx.url, cloudCtx.anonKey, session);
+        if (!snap) return;
+        const plain = await decryptBackupWithPassword(snap.encrypted_payload, cloudCtx.vaultPass);
+        const remoteDb = normalizeDb(JSON.parse(plain));
+
+        if (!hasUnsyncedWebChanges) {
+          appDb = remoteDb;
+          cloudCtx.revision = Number(snap.revision || remoteRev);
+          lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
+          persistTabSessionIfAllowed();
+          renderAll();
+          updateSyncBadge(`✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`, 'var(--green)');
+          showToast('appToast', `Zsynchronizowano nowe zmiany z telefonu (#${cloudCtx.revision}).`, 'ok');
+        } else {
+          // 3-way merge równoległych zmian telefon + Windows
+          const mergedEntries = mergeEntriesThreeWayWeb(lastSyncedEntriesJson, appDb.entriesMap, remoteDb.entriesMap);
+          appDb = Object.assign({}, remoteDb, { entriesMap: mergedEntries });
+          const nextRev = Number(snap.revision || remoteRev) + 1;
+          const encrypted = await encryptBackupWithPassword(serializeDbToAndroidJson(appDb), cloudCtx.vaultPass);
+          await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, session, encrypted, nextRev);
+          cloudCtx.revision = nextRev;
+          hasUnsyncedWebChanges = false;
+          lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
+          persistTabSessionIfAllowed();
+          renderAll();
+          updateSyncBadge(`✓ Auto-sync #${nextRev} • ${formatSyncClock()}`, 'var(--green)');
+          showToast('appToast', `Połączono zmiany z telefonu i Windows (#${nextRev}).`, 'ok');
+        }
+        return;
+      }
+
+      // 3) Wszystko aktualne
+      updateSyncBadge(`✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`, 'var(--green)');
+      if (!silent) showToast('appToast', `Grafik jest aktualny (rewizja #${cloudCtx.revision}).`, 'ok');
+    } catch (err) {
+      updateSyncBadge(`⚠ Błąd sync (kliknij ⟳)`, 'var(--red)');
+      if (!silent) showToast('appToast', err.message || 'Błąd synchronizacji z chmurą.', 'err');
+    } finally {
+      syncInProgress = false;
+      if (syncBtn) syncBtn.disabled = false;
     }
   }
+
+  function startAutoSyncLoop() {
+    stopAutoSyncLoop();
+    autoSyncTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && cloudCtx && appDb) {
+        syncWebWithCloud({ silent: true, pushIfDirty: true });
+      }
+    }, 12000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && cloudCtx && appDb) {
+      syncWebWithCloud({ silent: true, pushIfDirty: true });
+    }
+  });
+  window.addEventListener('focus', () => {
+    if (cloudCtx && appDb) {
+      syncWebWithCloud({ silent: true, pushIfDirty: true });
+    }
+  });
 
   // ---------- MODAL DNIA ----------
   function openDayModal(iso) {
@@ -1569,46 +2195,266 @@
   $('appThemeBtn').onclick = toggleTheme;
   $('logoutWipeBtn').onclick = logoutAndWipe;
 
-  $('tabCloudBtn').onclick = () => {
-    $('tabCloudBtn').classList.add('active');
-    $('tabFileBtn').classList.remove('active');
-    $('cloudLoginForm').classList.remove('hidden');
-    $('fileLoginPanel').classList.add('hidden');
-  };
-  $('tabFileBtn').onclick = () => {
-    $('tabFileBtn').classList.add('active');
-    $('tabCloudBtn').classList.remove('active');
-    $('fileLoginPanel').classList.remove('hidden');
-    $('cloudLoginForm').classList.add('hidden');
+  let isWebRegisterMode = false;
+  let qrPollTimer = null;
+  let qrCountdownTimer = null;
+  let qrCurrentCodeText = '';
+  let qrActiveChannelId = null;
+
+  function stopQrLoginPolling() {
+    if (qrPollTimer) { clearInterval(qrPollTimer); qrPollTimer = null; }
+    if (qrCountdownTimer) { clearInterval(qrCountdownTimer); qrCountdownTimer = null; }
+    qrActiveChannelId = null;
+  }
+
+  function setAuthModeTab(tab) {
+    $('tabCloudBtn').classList.toggle('active', tab === 'cloud');
+    $('tabQrBtn').classList.toggle('active', tab === 'qr');
+    $('tabFileBtn').classList.toggle('active', tab === 'file');
+    $('cloudLoginForm').classList.toggle('hidden', tab !== 'cloud');
+    $('qrLoginPanel').classList.toggle('hidden', tab !== 'qr');
+    $('fileLoginPanel').classList.toggle('hidden', tab !== 'file');
+    if (tab === 'qr') {
+      startQrLoginFlow();
+    } else {
+      stopQrLoginPolling();
+    }
+  }
+
+  $('tabCloudBtn').onclick = () => setAuthModeTab('cloud');
+  $('tabQrBtn').onclick = () => setAuthModeTab('qr');
+  $('tabFileBtn').onclick = () => setAuthModeTab('file');
+
+  function setCloudSubMode(registerMode) {
+    isWebRegisterMode = registerMode;
+    $('subSignInBtn').className = registerMode ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
+    $('subSignUpBtn').className = registerMode ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+    $('sbPassConfirmWrap').classList.toggle('hidden', !registerMode);
+    $('sbPassLabel').textContent = registerMode ? 'Hasło główne (min. 6 znaków — 1 hasło do konta i szyfrowania)' : 'Hasło';
+    $('cloudLoginBtn').textContent = registerMode ? 'Załóż konto i włącz auto-sync' : 'Zaloguj się i włącz auto-sync';
+  }
+  $('subSignInBtn').onclick = () => setCloudSubMode(false);
+  $('subSignUpBtn').onclick = () => setCloudSubMode(true);
+
+  async function startQrLoginFlow() {
+    stopQrLoginPolling();
+    const url = effectiveSupabaseUrl($('sbUrl').value);
+    const anonKey = effectiveSupabaseKey($('sbKey').value);
+    $('qrSvgHost').innerHTML = '<span style="color:#334155;font-size:12px">Generowanie szyfrowanego kodu QR...</span>';
+    $('qrStatusText').textContent = 'Tworzenie bezpiecznego kanału QR...';
+    $('qrStatusText').style.color = 'var(--primary)';
+
+    try {
+      const chanBytes = crypto.getRandomValues(new Uint8Array(16));
+      const channelId = Array.from(chanBytes, b => b.toString(16).padStart(2, '0')).join('');
+      const keyBytes = crypto.getRandomValues(new Uint8Array(32));
+      const keyB64Url = bytesToB64Url(keyBytes);
+      qrCurrentCodeText = `SLUZBAQR:${channelId}:${keyB64Url}`;
+      qrActiveChannelId = channelId;
+
+      await supabaseCreateQrChannel(url, anonKey, channelId);
+      $('qrSvgHost').innerHTML = generateQrSvg(qrCurrentCodeText);
+
+      let secondsLeft = 115;
+      $('qrStatusText').textContent = `Zeskanuj telefonem (ważny jeszcze ${secondsLeft}s)...`;
+      qrCountdownTimer = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          stopQrLoginPolling();
+          supabaseDeleteQrChannel(url, anonKey, channelId);
+          $('qrStatusText').textContent = 'Kod QR wygasł — kliknij „Odśwież kod QR”.';
+          $('qrStatusText').style.color = 'var(--red)';
+        } else {
+          $('qrStatusText').textContent = `Zeskanuj telefonem (ważny jeszcze ${secondsLeft}s)...`;
+        }
+      }, 1000);
+
+      qrPollTimer = setInterval(async () => {
+        if (qrActiveChannelId !== channelId) return;
+        try {
+          const row = await supabasePollQrChannel(url, anonKey, channelId);
+          if (!row || !row.encrypted_session) return;
+          stopQrLoginPolling();
+          $('qrStatusText').textContent = 'Odebrano! Odszyfrowywanie sesji E2EE...';
+          $('qrStatusText').style.color = 'var(--green)';
+
+          // Natychmiastowe skasowanie jednorazowego rekordu (burn-after-reading)
+          await supabaseDeleteQrChannel(url, anonKey, channelId);
+
+          const handoffPlain = await decryptQrHandoffPayload(row.encrypted_session, keyB64Url);
+          const payload = JSON.parse(handoffPlain);
+          const hUrl = effectiveSupabaseUrl(payload.url || url);
+          const hKey = effectiveSupabaseKey(payload.anonKey || anonKey);
+          let session = {
+            accessToken: payload.accessToken,
+            refreshToken: payload.refreshToken || '',
+            userId: payload.userId,
+            email: payload.email || '',
+            obtainedAt: Date.now()
+          };
+          // Odśwież token po stronie PC, żeby mieć własną świeżą sesję
+          if (session.refreshToken) {
+            try { session = await supabaseRefreshSession(hUrl, hKey, session.refreshToken); } catch {}
+          }
+          const snap = await supabasePullVault(hUrl, hKey, session);
+          const keepInTab = $('qrKeepInTab').checked;
+          if (!snap) {
+            cloudCtx = { url: hUrl, anonKey: hKey, session, vaultPass: payload.vaultPass, revision: 0, keepInTab };
+            persistTabSessionIfAllowed();
+            enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync QR • Nowy sejf`);
+          } else {
+            const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, payload.vaultPass);
+            cloudCtx = { url: hUrl, anonKey: hKey, session, vaultPass: payload.vaultPass, revision: Number(snap.revision || 1), keepInTab };
+            persistTabSessionIfAllowed();
+            enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
+            showToast('appToast', `Zalogowano błyskawicznie kodem QR (${session.email})! Auto-synchronizacja aktywna.`, 'ok');
+          }
+        } catch (err) {
+          stopQrLoginPolling();
+          $('qrStatusText').textContent = err.message || 'Błąd logowania QR — kliknij Odśwież.';
+          $('qrStatusText').style.color = 'var(--red)';
+        }
+      }, 2000);
+    } catch (err) {
+      $('qrSvgHost').innerHTML = '<span style="color:#dc2626;font-size:12px;padding:10px">Błąd generowania QR</span>';
+      $('qrStatusText').textContent = err.message || 'Nie udało się uruchomić parowania QR.';
+      $('qrStatusText').style.color = 'var(--red)';
+    }
+  }
+
+  $('qrRefreshBtn').onclick = () => startQrLoginFlow();
+  $('qrCopyCodeBtn').onclick = async () => {
+    if (!qrCurrentCodeText) return;
+    try {
+      await navigator.clipboard.writeText(qrCurrentCodeText);
+      showToast('authToast', 'Skopiowano kod parowania do schowka.', 'ok');
+    } catch {
+      prompt('Skopiuj kod parowania:', qrCurrentCodeText);
+    }
   };
 
-  // Opcjonalnie wczytaj zapamiętany URL/AnonKey (nigdy hasła!)
+  // Opcjonalnie wczytaj zapamiętany e-mail i własny serwer (nigdy hasła!)
   try {
     const savedUrl = localStorage.getItem('sluzbapro_sb_url');
     const savedKey = localStorage.getItem('sluzbapro_sb_key');
     const savedEmail = localStorage.getItem('sluzbapro_sb_email');
-    if (savedUrl) { $('sbUrl').value = savedUrl; $('rememberEndpoint').checked = true; }
-    if (savedKey) $('sbKey').value = savedKey;
-    if (savedEmail) $('sbEmail').value = savedEmail;
+    if (savedEmail) { $('sbEmail').value = savedEmail; $('rememberEndpoint').checked = true; }
+    if (savedUrl && savedUrl !== DEFAULT_SUPABASE_URL) $('sbUrl').value = savedUrl;
+    if (savedKey && savedKey !== DEFAULT_SUPABASE_ANON_KEY) $('sbKey').value = savedKey;
   } catch {}
+
+  // Obsługa powrotu z logowania Google (#access_token=...) ORAZ przywracanie sesji F5 (sessionStorage)
+  (async function handleBootAuth() {
+    // 1) Sprawdź powrót po Google OAuth w hashu URL
+    if (window.location.hash && window.location.hash.includes('access_token=')) {
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
+      const accessToken = hashParams.get('access_token') || '';
+      const refreshToken = hashParams.get('refresh_token') || '';
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
+      if (accessToken) {
+        const url = effectiveSupabaseUrl($('sbUrl').value);
+        const anonKey = effectiveSupabaseKey($('sbKey').value);
+        showToast('authToast', 'Weryfikacja konta Google...');
+        try {
+          const session = await supabaseFetchUser(url, anonKey, accessToken, refreshToken);
+          const snap = await supabasePullVault(url, anonKey, session);
+          const promptMsg = snap
+            ? `Zalogowano przez Google (${session.email}).\nPodaj swoje Hasło / PIN Sejfu E2EE, aby odszyfrować grafik lokalnie:`
+            : `Zalogowano przez Google (${session.email}).\nWymyśl Hasło / PIN Sejfu E2EE (min. 4 znaki) do lokalnego szyfrowania Twojego grafiku:`;
+          const vaultPass = prompt(promptMsg, '');
+          if (!vaultPass || vaultPass.length < 4) {
+            showToast('authToast', 'Anulowano lub za krótkie Hasło Sejfu (min. 4 znaki).', 'err');
+            return;
+          }
+          if (!snap) {
+            cloudCtx = { url, anonKey, session, vaultPass, revision: 0, keepInTab: true };
+            persistTabSessionIfAllowed();
+            enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Google E2EE • Nowy sejf`);
+            showToast('appToast', `Połączono konto Google (${session.email})!`, 'ok');
+          } else {
+            const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, vaultPass);
+            cloudCtx = { url, anonKey, session, vaultPass, revision: Number(snap.revision || 1), keepInTab: true };
+            persistTabSessionIfAllowed();
+            enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
+            showToast('appToast', `Odszyfrowano Sejf Google (${session.email})! Auto-sync aktywny.`, 'ok');
+          }
+          return;
+        } catch (err) {
+          showToast('authToast', err.message || 'Błąd logowania Google.', 'err');
+          return;
+        }
+      }
+    }
+
+    // 2) Opcjonalne przywrócenie sesji bieżącej karty po F5 (jeśli zaznaczono)
+    try {
+      const raw = sessionStorage.getItem('sluzbapro_active_session');
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !saved.url || !saved.anonKey || !saved.session || !saved.vaultPass) return;
+      $('keepSessionInTab').checked = true;
+      showToast('authToast', 'Przywracanie aktywnej sesji E2EE...');
+      let session = saved.session;
+      if (session.refreshToken && (Date.now() - (session.obtainedAt || 0) > 40 * 60 * 1000)) {
+        session = await supabaseRefreshSession(saved.url, saved.anonKey, session.refreshToken);
+      }
+      const snap = await supabasePullVault(saved.url, saved.anonKey, session);
+      if (!snap) return;
+      const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, saved.vaultPass);
+      cloudCtx = {
+        url: saved.url,
+        anonKey: saved.anonKey,
+        session,
+        vaultPass: saved.vaultPass,
+        revision: Number(snap.revision || 1),
+        keepInTab: true
+      };
+      persistTabSessionIfAllowed();
+      enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
+    } catch {
+      try { sessionStorage.removeItem('sluzbapro_active_session'); } catch {}
+      showToast('authToast', '');
+    }
+  })();
+
+  $('googleLoginBtn').onclick = () => {
+    const base = effectiveSupabaseUrl($('sbUrl').value);
+    const redirectTo = window.location.origin + window.location.pathname;
+    if (window.location.protocol === 'file:') {
+      showToast('authToast', 'Logowanie przez Google działa przez adres https:// (np. Twoją zakładkę na GitHub Pages).', 'err');
+      return;
+    }
+    window.location.href = `${base}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+  };
 
   $('cloudLoginForm').onsubmit = async (ev) => {
     ev.preventDefault();
-    const url = $('sbUrl').value.trim();
-    const anonKey = $('sbKey').value.trim();
+    const url = effectiveSupabaseUrl($('sbUrl').value);
+    const anonKey = effectiveSupabaseKey($('sbKey').value);
     const email = $('sbEmail').value.trim();
     const pass = $('sbPass').value;
-    const vaultPass = $('vaultPass').value;
+    const passConfirm = $('sbPassConfirm').value;
+    const keepInTab = $('keepSessionInTab').checked;
 
-    if (!url || !anonKey || !email || !pass || vaultPass.length < 4) {
-      showToast('authToast', 'Uzupełnij wszystkie pola (Hasło Sejfu min. 4 znaki).', 'err');
+    if (!email || !email.includes('@')) {
+      showToast('authToast', 'Podaj poprawny adres e-mail.', 'err');
       return;
     }
+    if (isWebRegisterMode) {
+      if (pass.length < 6) { showToast('authToast', 'Hasło musi mieć co najmniej 6 znaków.', 'err'); return; }
+      if (pass !== passConfirm) { showToast('authToast', 'Hasła nie są identyczne.', 'err'); return; }
+    } else if (pass.length < 4) {
+      showToast('authToast', 'Podaj hasło konta.', 'err');
+      return;
+    }
+
     try {
       if ($('rememberEndpoint').checked) {
-        localStorage.setItem('sluzbapro_sb_url', url);
-        localStorage.setItem('sluzbapro_sb_key', anonKey);
         localStorage.setItem('sluzbapro_sb_email', email);
+        if ($('sbUrl').value.trim()) localStorage.setItem('sluzbapro_sb_url', $('sbUrl').value.trim());
+        else localStorage.removeItem('sluzbapro_sb_url');
+        if ($('sbKey').value.trim()) localStorage.setItem('sluzbapro_sb_key', $('sbKey').value.trim());
+        else localStorage.removeItem('sluzbapro_sb_key');
       } else {
         localStorage.removeItem('sluzbapro_sb_url');
         localStorage.removeItem('sluzbapro_sb_key');
@@ -1617,19 +2463,65 @@
     } catch {}
 
     $('cloudLoginBtn').disabled = true;
-    showToast('authToast', 'Logowanie i odszyfrowywanie Sejfu AES-256-GCM...');
+    showToast('authToast', isWebRegisterMode ? 'Tworzenie konta Zero-Knowledge E2EE...' : 'Logowanie i odszyfrowywanie Sejfu AES-256-GCM...');
     try {
-      const session = await supabaseSignIn(url, anonKey, email, pass);
+      if (isWebRegisterMode) {
+        const derived = await deriveSinglePasswordKeys(email, pass);
+        const reg = await supabaseSignUp(url, anonKey, email, derived.authPassword);
+        if (reg.emailConfirmationRequired || !reg.session) {
+          showToast('authToast', `Konto utworzone! Kliknij link potwierdzający wysłany na ${email}, a potem zaloguj się.`, 'ok');
+          setCloudSubMode(false);
+          return;
+        }
+        cloudCtx = { url, anonKey, session: reg.session, vaultPass: derived.vaultPassphrase, revision: 0, keepInTab };
+        persistTabSessionIfAllowed();
+        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync aktywny • Nowe konto`);
+        await syncWebWithCloud({ silent: true, pushIfDirty: true });
+        showToast('appToast', `Konto utworzone i zaszyfrowane (AES-256-GCM)! Zaloguj się tym samym e-mailem i hasłem w telefonie.`, 'ok');
+        return;
+      }
+
+      // LOGOWANIE: 1-hasłowe Zero-Knowledge + automatyczny fallback dla starszego konta
+      const derived = pass.length >= 6 ? await deriveSinglePasswordKeys(email, pass) : null;
+      let session;
+      if (derived) {
+        try {
+          session = await supabaseSignIn(url, anonKey, email, derived.authPassword);
+        } catch {
+          session = await supabaseSignIn(url, anonKey, email, pass);
+        }
+      } else {
+        session = await supabaseSignIn(url, anonKey, email, pass);
+      }
+
       const snap = await supabasePullVault(url, anonKey, session);
       if (!snap) {
-        cloudCtx = { url, anonKey, session, vaultPass, revision: 0 };
-        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `Chmura E2EE (${email}) • Nowy sejf`);
-        showToast('appToast', 'Połączono z chmurą! Brak jeszcze zapisanego sejfu — dodaj wpisy lub wyślij bazę z Androida.', 'ok');
+        const vaultPass = derived ? derived.vaultPassphrase : pass;
+        cloudCtx = { url, anonKey, session, vaultPass, revision: 0, keepInTab };
+        persistTabSessionIfAllowed();
+        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync aktywny • Nowy sejf`);
+        showToast('appToast', 'Połączono z chmurą! Każda zmiana w kalendarzu będzie zapisywać się automatycznie.', 'ok');
       } else {
-        const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, vaultPass);
-        cloudCtx = { url, anonKey, session, vaultPass, revision: Number(snap.revision || 1) };
-        enterApp(JSON.parse(plainJson), `Chmura E2EE (${email}) • rev #${cloudCtx.revision}`);
-        showToast('appToast', `Odszyfrowano Sejf E2EE z chmury (rewizja #${cloudCtx.revision}).`, 'ok');
+        const candidates = derived ? [derived.vaultPassphrase, pass] : [pass];
+        let matchedVaultPass = null;
+        let plainJson = null;
+        for (const cand of candidates) {
+          try {
+            plainJson = await decryptBackupWithPassword(snap.encrypted_payload, cand);
+            matchedVaultPass = cand;
+            break;
+          } catch {}
+        }
+        if (!matchedVaultPass) {
+          const legacyPass = prompt('Zalogowano! Twoje konto było wcześniej szyfrowane osobnym Hasłem Sejfu E2EE — wpisz je teraz:', '');
+          if (!legacyPass) throw new Error('Anulowano odszyfrowanie Sejfu.');
+          plainJson = await decryptBackupWithPassword(snap.encrypted_payload, legacyPass);
+          matchedVaultPass = legacyPass;
+        }
+        cloudCtx = { url, anonKey, session, vaultPass: matchedVaultPass, revision: Number(snap.revision || 1), keepInTab };
+        persistTabSessionIfAllowed();
+        enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
+        showToast('appToast', `Odszyfrowano Sejf E2EE (#${cloudCtx.revision}). Auto-synchronizacja z telefonem aktywna!`, 'ok');
       }
     } catch (err) {
       showToast('authToast', err.message || 'Błąd połączenia z chmurą.', 'err');
@@ -1754,6 +2646,7 @@
     appDb.entriesMap[todayIso] = cur;
     renderAll();
     showToast('appToast', `Rozliczono ${fmtHours(bal)} jako ekwiwalent. Saldo NG = 0h.`, 'ok');
+    markDirtyHint();
   };
 
   // Terminarz modal
@@ -1782,44 +2675,9 @@
     markDirtyHint();
   };
 
-  // Synchronizacja z Chmurą E2EE (Push / Pull)
-  $('cloudPushBtn').onclick = async () => {
-    if (!cloudCtx || !appDb) return;
-    $('cloudPushBtn').disabled = true;
-    showToast('appToast', 'Szyfrowanie AES-256-GCM i wysyłanie do chmury...');
-    try {
-      const plain = serializeDbToAndroidJson(appDb);
-      const encrypted = await encryptBackupWithPassword(plain, cloudCtx.vaultPass);
-      const nextRev = (cloudCtx.revision || 0) + 1;
-      await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session, encrypted, nextRev);
-      cloudCtx.revision = nextRev;
-      $('syncBadge').textContent = `Chmura E2EE (${cloudCtx.session.email}) • rev #${nextRev}`;
-      showToast('appToast', `Zaszyfrowano i wysłano do chmury (rewizja #${nextRev})! Zmiany są gotowe do pobrania na Androidzie.`, 'ok');
-    } catch (err) {
-      showToast('appToast', err.message || 'Błąd wysyłania do chmury.', 'err');
-    } finally {
-      $('cloudPushBtn').disabled = false;
-    }
-  };
-
-  $('cloudPullBtn').onclick = async () => {
-    if (!cloudCtx) return;
-    $('cloudPullBtn').disabled = true;
-    showToast('appToast', 'Pobieranie i odszyfrowywanie najnowszej wersji z chmury...');
-    try {
-      const snap = await supabasePullVault(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session);
-      if (!snap) { showToast('appToast', 'Brak danych w chmurze.', 'err'); return; }
-      const plain = await decryptBackupWithPassword(snap.encrypted_payload, cloudCtx.vaultPass);
-      appDb = normalizeDb(JSON.parse(plain));
-      cloudCtx.revision = Number(snap.revision || 1);
-      $('syncBadge').textContent = `Chmura E2EE (${cloudCtx.session.email}) • rev #${cloudCtx.revision}`;
-      renderAll();
-      showToast('appToast', `Pobrano i odszyfrowano rewizję #${cloudCtx.revision} z chmury!`, 'ok');
-    } catch (err) {
-      showToast('appToast', err.message || 'Błąd pobierania z chmury.', 'err');
-    } finally {
-      $('cloudPullBtn').disabled = false;
-    }
+  // Ręczne wymuszenie synchronizacji (1 klik)
+  $('cloudSyncNowBtn').onclick = () => {
+    syncWebWithCloud({ silent: false, pushIfDirty: true });
   };
 
   // Eksport zaszyfrowanej kopii JSON (kompatybilnej z Androidem!)
