@@ -549,12 +549,140 @@
       flex-wrap: wrap;
     }
 
+    .modal-card.wide { max-width: 610px; }
+    .quick-paint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.12);
+    }
+    .brush-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .brush-chip:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .brush-chip.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .brush-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .days-grid.paint-mode .day-cell { cursor: crosshair; }
+    .days-grid.paint-mode .day-cell:hover { box-shadow: inset 0 0 0 2px var(--primary); }
+
+    .picker-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .picker-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .picker-tab.active {
+      background: var(--primary);
+      color: #061322;
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .picker-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.12s ease, transform 0.1s ease;
+    }
+    .picker-tile:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .picker-tile.selected {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .picker-tile .pt-title { font-weight: 800; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+    .picker-tile .pt-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mini-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .period-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tpl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+    }
+
     @media (max-width: 780px) {
       .day-cell { min-height: 84px; padding: 5px 4px; }
       .badge { font-size: 9.5px; padding: 3px 4px; }
       .field-grid { grid-template-columns: 1fr; }
       .topbar { padding: 10px 12px; }
       .container { padding: 12px; }
+      .picker-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -566,7 +694,7 @@
         <div class="brand-left">
           <div class="shield-mark">SP</div>
           <div>
-            <h1 class="brand-title">SłużbaPro Web <span style="font-size:12px;font-weight:700;color:var(--primary)">v2.3</span></h1>
+            <h1 class="brand-title">SłużbaPro Web <span style="font-size:12px;font-weight:700;color:var(--primary)">v2.4</span></h1>
             <div class="brand-sub">Windows / Przeglądarka • Zero-Knowledge E2EE (AES-256-GCM)</div>
           </div>
         </div>
@@ -669,8 +797,8 @@
         <strong>Ochrona Zero-Knowledge:</strong> Dane są szyfrowane i deszyfrowane lokalnie w przeglądarce (WebCrypto PBKDF2-SHA256 120&nbsp;000 iteracji + AES-256-GCM). Przy logowaniu kodem QR klucz szyfrujący nigdy nie trafia na serwer. Po kliknięciu <em>Wyloguj i wyczyść</em> nic nie zostaje na komputerze.
       </div>
 
-      <div class="auth-footer">
-        <span style="font-size:12px;color:var(--text-muted)">Chcesz najpierw zobaczyć widok desktopowy?</span>
+      <div class="auth-footer" style="flex-wrap:wrap;gap:8px">
+        <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none">⬇ Pobierz aplikację Android (.apk)</a>
         <button id="openDemoBtn" class="btn btn-outline btn-sm" type="button">Otwórz podgląd Demo</button>
       </div>
     </section>
@@ -683,7 +811,7 @@
         <div class="brand-left">
           <div class="shield-mark" style="width:36px;height:36px;font-size:15px;border-radius:10px">SP</div>
           <div>
-            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web <span style="font-size:11px;font-weight:600;color:var(--primary)">v2.3</span></div>
+            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web <span style="font-size:11px;font-weight:600;color:var(--primary)">v2.4</span></div>
             <div id="syncBadge" style="font-size:11px;color:var(--text-muted)">Tryb lokalny</div>
           </div>
         </div>
@@ -692,12 +820,12 @@
           <button class="nav-pill" data-tab="reports" type="button">Ewidencja</button>
           <button class="nav-pill" data-tab="overtime" type="button">Nadgodziny</button>
           <button class="nav-pill" data-tab="deadlines" type="button">Terminarz</button>
+          <button class="nav-pill" data-tab="settings" type="button">Ustawienia</button>
         </nav>
       </div>
       <div class="topbar-right">
         <span id="globalNgChip" class="chip green mono">NG +0h</span>
         <button id="cloudSyncNowBtn" class="btn btn-green btn-sm hidden" type="button" title="Wymuś natychmiastową synchronizację z telefonem">⟳ Synchronizuj</button>
-        <button id="exportEncBtn" class="btn btn-outline btn-sm" type="button" title="Pobierz zaszyfrowaną kopię JSON">Eksport JSON</button>
         <button id="appThemeBtn" class="btn btn-outline btn-sm" type="button" title="Zmień motyw">☀ / ☾</button>
         <button id="logoutWipeBtn" class="btn btn-danger btn-sm" type="button">Wyloguj i wyczyść</button>
       </div>
@@ -706,7 +834,7 @@
     <div class="container">
       <div id="appToast" class="status-toast hidden"></div>
 
-      <!-- ZAKŁADKA 1: KALENDARZ -->
+      <!-- ZAKŁADKA 1: KALENDARZ (1:1 jak na Androidzie: Szybkie wstawianie + Rotacja + Edycja) -->
       <section id="tab-calendar">
         <div class="cal-toolbar">
           <div class="month-nav">
@@ -714,12 +842,20 @@
             <div id="monthTitle" class="month-title">Grudzień 2026</div>
             <button id="nextMonthBtn" class="btn btn-outline btn-sm" type="button">▶</button>
             <button id="todayBtn" class="btn btn-outline btn-sm" type="button">Dziś</button>
+            <button id="toggleQuickPaintBtn" class="btn btn-outline btn-sm" type="button" title="Wstawiaj zmiany i urlopy 1 kliknięciem w kalendarz">✎ Szybkie wstawianie</button>
+            <button id="openRotationBtn" class="btn btn-outline btn-sm" type="button" title="Wstaw automatyczną rotację zmian na wybrany zakres">⟳ Rotacja zmian</button>
+            <button id="undoBatchBtn" class="btn btn-gold btn-sm hidden" type="button">↶ Cofnij</button>
           </div>
           <div class="cal-meta">
             <span id="monthServiceChip" class="chip">Służba: 0h / norma 160h</span>
             <span id="monthEarnedChip" class="chip red">W tym mies. NG: 0h</span>
+            <span id="monthVacChip" class="chip">Urlop: 0/26 d</span>
           </div>
         </div>
+
+        <!-- Pasek Szybkiego Wstawiania (odpowiednik pędzla z aplikacji Android) -->
+        <div id="quickPaintBar" class="quick-paint-bar hidden"></div>
+
         <div class="cal-grid-wrap">
           <div class="dow-row">
             <div class="dow-cell">Pon.</div>
@@ -736,6 +872,13 @@
 
       <!-- ZAKŁADKA 2: EWIDENCJA -->
       <section id="tab-reports" class="hidden">
+        <div class="period-bar">
+          <button class="btn btn-primary btn-sm rep-period-btn" data-period="MONTH" type="button">Miesiąc</button>
+          <button class="btn btn-outline btn-sm rep-period-btn" data-period="QUARTER" type="button">Kwartał</button>
+          <button class="btn btn-outline btn-sm rep-period-btn" data-period="HALF_YEAR" type="button">Półrocze</button>
+          <button class="btn btn-outline btn-sm rep-period-btn" data-period="YEAR" type="button">Cały rok</button>
+          <span id="reportPeriodLabel" class="chip" style="margin-left:auto"></span>
+        </div>
         <div id="reportsKpiGrid" class="kpi-grid"></div>
         <div class="split-2">
           <div class="card">
@@ -771,11 +914,12 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button id="otPayoutResetBtn" class="btn btn-gold" type="button">Wypłać i wyzeruj saldo</button>
+            <button id="otAddTodayBtn" class="btn btn-primary btn-sm" type="button">+ Dopisz NG dzisiaj</button>
+            <button id="otPayoutResetBtn" class="btn btn-gold btn-sm" type="button">Wypłać i wyzeruj saldo</button>
           </div>
         </div>
         <div class="card">
-          <h3>Rejestr nadgodzin</h3>
+          <h3>Rejestr nadgodzin (kliknij wiersz, aby edytować)</h3>
           <table>
             <thead>
               <tr>
@@ -802,12 +946,98 @@
         </div>
         <div id="deadlinesList" style="display:grid;gap:10px"></div>
       </section>
+
+      <!-- ZAKŁADKA 5: USTAWIENIA (1:1 z Androidem — Ustawa o Policji + Szablony zmian + Eksport) -->
+      <section id="tab-settings" class="hidden">
+        <div class="split-2">
+          <div class="card">
+            <h3>Parametry Ustawy o Policji (synchronizowane z Androidem)</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="setServiceYears">Staż służby [lata]</label>
+                <input id="setServiceYears" type="number" min="0" max="50" />
+              </div>
+              <div class="field">
+                <label for="setOfficerAge">Wiek funkcjonariusza [lata]</label>
+                <input id="setOfficerAge" type="number" min="18" max="75" />
+              </div>
+              <div class="field">
+                <label for="setBaseVac">Wymiar urlopu bazowego [dni]</label>
+                <input id="setBaseVac" type="number" min="0" max="60" />
+              </div>
+              <div class="field">
+                <label for="setCarryVac">Urlop zaległy z poprz. roku [dni]</label>
+                <input id="setCarryVac" type="number" min="0" max="60" />
+              </div>
+              <div class="field">
+                <label for="setAddVacOverride">Nadpisanie urlopu dod. (puste = auto)</label>
+                <input id="setAddVacOverride" type="number" min="0" max="30" placeholder="Auto wg stażu/wieku" />
+              </div>
+              <div class="field">
+                <label for="setDailyNorm">Dobowa norma czasu służby [h]</label>
+                <input id="setDailyNorm" type="number" step="0.5" min="4" max="24" />
+              </div>
+              <div class="field">
+                <label for="setOpeningOt">Bilans otwarcia NG [godz.]</label>
+                <input id="setOpeningOt" type="number" step="0.5" min="-500" max="2000" />
+              </div>
+              <div class="field">
+                <label for="setSalaryBrutto">Uposażenie brutto [zł] (art. 33 — 1/172)</label>
+                <input id="setSalaryBrutto" type="number" step="100" min="0" max="50000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="setManualRate">Własna stawka godzinowa [zł/h] (zostaw puste = automatyczna 1/172)</label>
+              <input id="setManualRate" type="number" step="0.5" min="0" max="1000" placeholder="Auto: uposażenie / 172" />
+            </div>
+            <button id="saveSettingsBtn" class="btn btn-primary btn-full" type="button">Zapisz parametry (auto-sync)</button>
+          </div>
+
+          <div style="display:grid;gap:16px;align-content:start">
+            <div class="card">
+              <h3>Szablony zmian (synchronizowane z Androidem)</h3>
+              <div id="settingsTemplatesList" style="display:grid;gap:8px;margin-bottom:14px"></div>
+              <div style="border-top:1px solid var(--border);padding-top:12px">
+                <div style="font-size:12px;font-weight:700;margin-bottom:8px">+ Dodaj nowy szablon zmiany</div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="newTplName">Nazwa (np. 8-16, Nocka)</label>
+                    <input id="newTplName" type="text" maxlength="32" placeholder="np. 8-16" />
+                  </div>
+                  <div class="field">
+                    <label for="newTplColor">Kolor kafelka</label>
+                    <input id="newTplColor" type="color" value="#2196F3" style="height:40px;padding:4px" />
+                  </div>
+                  <div class="field">
+                    <label for="newTplStart">Start (GG:MM)</label>
+                    <input id="newTplStart" type="time" value="08:00" />
+                  </div>
+                  <div class="field">
+                    <label for="newTplEnd">Koniec (GG:MM)</label>
+                    <input id="newTplEnd" type="time" value="16:00" />
+                  </div>
+                </div>
+                <button id="addTemplateBtn" class="btn btn-outline btn-full btn-sm" type="button">+ Dodaj szablon</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Kopia zapasowa i Aplikacja Android</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="exportEncBtn" class="btn btn-primary btn-sm" type="button">⬇ Eksport zaszyfrowany JSON</button>
+                <button id="exportCsvBtn" class="btn btn-outline btn-sm" type="button">⬇ Eksport CSV (Excel)</button>
+                <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none">📱 Pobierz APK na Androida</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
-  <!-- ==================== MODAL EDYCJI DNIA ==================== -->
+  <!-- ==================== MODAL EDYCJI DNIA (1:1 ergonomia jak w Android v1.8+) ==================== -->
   <div id="dayModal" class="modal-backdrop hidden">
-    <div class="modal-card">
+    <div class="modal-card wide">
       <div class="modal-head">
         <div>
           <h3 id="modalDateTitle">2026-12-03</h3>
@@ -816,32 +1046,85 @@
         <button id="closeDayModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
       </div>
 
-      <div class="field">
-        <label for="mShiftSelect">Szablon zmiany</label>
-        <select id="mShiftSelect"></select>
+      <div class="picker-tabs">
+        <button class="picker-tab active" data-mtab="shift" type="button">Zmiany</button>
+        <button class="picker-tab" data-mtab="leave" type="button">Urlop i wolne</button>
+        <button class="picker-tab" data-mtab="ot" type="button">Nadgodziny i notatka</button>
       </div>
-      <div class="field">
-        <label for="mLeaveSelect">Urlop / Odbiór / Wolne</label>
-        <select id="mLeaveSelect"></select>
+
+      <!-- Pod-zakładka 1: Zmiany (kafelki 1-klik + własne godziny!) -->
+      <div id="mtab-shift">
+        <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px">Kliknij szablon zmiany (ponowne kliknięcie odznacza):</div>
+        <div id="mShiftTiles" class="picker-grid"></div>
+        <details id="mCustomShiftBox" style="margin-top:6px">
+          <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary)">+ Własne godziny zmiany (jednorazowa służba)</summary>
+          <div style="margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:12px">
+            <div class="field">
+              <label for="mCustomTitle">Nazwa służby (opcjonalnie, np. Konwój, Zabezpieczenie)</label>
+              <input id="mCustomTitle" type="text" maxlength="48" placeholder="np. 10-22 Zabezpieczenie" />
+            </div>
+            <div class="field-grid">
+              <div class="field" style="margin-bottom:0">
+                <label for="mCustomStart">Od (GG:MM)</label>
+                <input id="mCustomStart" type="time" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="mCustomEnd">Do (GG:MM)</label>
+                <input id="mCustomEnd" type="time" />
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
-      <div class="field-grid">
-        <div class="field">
-          <label for="mEarnedH">Wypracowane NG [godz.]</label>
-          <input id="mEarnedH" type="number" step="0.5" min="0" max="48" />
+
+      <!-- Pod-zakładka 2: Urlop / Wolne / L4 (kafelki 1-klik!) -->
+      <div id="mtab-leave" class="hidden">
+        <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px">Wybierz rodzaj urlopu, odbioru lub zwolnienia:</div>
+        <div id="mLeaveTiles" class="picker-grid"></div>
+      </div>
+
+      <!-- Pod-zakładka 3: Nadgodziny (szybkie pigułki +1h/+2h/+4h/+8h) & Notatka -->
+      <div id="mtab-ot" class="hidden">
+        <div class="field-grid">
+          <div class="field">
+            <label for="mEarnedH" style="color:var(--red)">Wypracowane NG [godz.]</label>
+            <input id="mEarnedH" type="number" step="0.5" min="0" max="48" placeholder="0" />
+            <div class="mini-pills">
+              <button type="button" class="mini-pill" data-add-earned="1">+1h</button>
+              <button type="button" class="mini-pill" data-add-earned="2">+2h</button>
+              <button type="button" class="mini-pill" data-add-earned="4">+4h</button>
+              <button type="button" class="mini-pill" data-add-earned="8">+8h</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mTakenH" style="color:var(--green)">Odebrane NG [godz.]</label>
+            <input id="mTakenH" type="number" step="0.5" min="0" max="48" placeholder="0" />
+            <div class="mini-pills">
+              <button type="button" class="mini-pill" data-add-taken="2">+2h</button>
+              <button type="button" class="mini-pill" data-add-taken="4">+4h</button>
+              <button type="button" class="mini-pill" data-add-taken="8">+8h</button>
+            </div>
+          </div>
         </div>
         <div class="field">
-          <label for="mTakenH">Odebrane NG [godz.]</label>
-          <input id="mTakenH" type="number" step="0.5" min="0" max="48" />
+          <label for="mPaidH" style="color:var(--gold)">Wypłacony ekwiwalent [godz.]</label>
+          <input id="mPaidH" type="number" step="0.5" min="0" max="1000" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="mNote">Notatka dnia</label>
+          <input id="mNote" type="text" maxlength="500" placeholder="np. Konwój, RTO-57/25, 1/3 zaległy" />
+          <div class="mini-pills">
+            <button type="button" class="mini-pill" data-note-chip="Zabezpieczenie">Zabezpieczenie</button>
+            <button type="button" class="mini-pill" data-note-chip="Konwój">Konwój</button>
+            <button type="button" class="mini-pill" data-note-chip="Służba zewnętrzna">Służba zewn.</button>
+            <button type="button" class="mini-pill" data-note-chip="Szkolenie">Szkolenie</button>
+            <button type="button" class="mini-pill" data-note-chip="1/3 zaległy">1/3 zaległy</button>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <label for="mPaidH">Wypłacony ekwiwalent [godz.]</label>
-        <input id="mPaidH" type="number" step="0.5" min="0" max="1000" />
-      </div>
-      <div class="field">
-        <label for="mNote">Notatka dnia</label>
-        <input id="mNote" type="text" maxlength="500" placeholder="np. Konwój, RTO-57/25, 1/3 zaległ" />
-      </div>
+
+      <!-- Podsumowanie aktualnego wyboru dnia -->
+      <div id="mSelectionPreview" style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:12px;color:var(--text-muted)"></div>
 
       <div class="modal-actions">
         <button id="clearDayBtn" class="btn btn-danger btn-sm" type="button">Wyczyść dzień</button>
@@ -849,6 +1132,46 @@
           <button id="cancelDayBtn" class="btn btn-outline btn-sm" type="button">Anuluj</button>
           <button id="saveDayBtn" class="btn btn-primary btn-sm" type="button">Zapisz zmiany</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ROTACJI ZMIAN (jak w aplikacji Android) ==================== -->
+  <div id="rotationModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h3>Generator rotacji zmian</h3>
+          <div style="font-size:12px;color:var(--text-muted)">Automatycznie wypełnia wybrany zakres dni i synchronizuje z telefonem.</div>
+        </div>
+        <button id="closeRotModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label for="rotPreset">Wybierz schemat rotacji</label>
+        <select id="rotPreset">
+          <option value="12_DNWW">System 12h: Dzień (7-19) → Noc (19-7) → 2 dni wolne</option>
+          <option value="8_123WW">System 8h: Rano (6-14) → Popołudnie (14-22) → Noc (22-6) → 2 wolne</option>
+          <option value="MON_FRI_730">Jednozmianowy Pn–Pt (7:30–15:30, wolne weekendy i święta)</option>
+          <option value="MON_FRI_7">Jednozmianowy Pn–Pt (7:00–15:00, wolne weekendy i święta)</option>
+        </select>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="rotStart">Data początkowa</label>
+          <input id="rotStart" type="date" />
+        </div>
+        <div class="field">
+          <label for="rotDays">Liczba dni (1–180)</label>
+          <input id="rotDays" type="number" min="1" max="180" value="31" />
+        </div>
+      </div>
+      <label class="check-row">
+        <input id="rotKeepLeaves" type="checkbox" checked />
+        <span>Nie nadpisuj dni, na których jest już wpisany urlop lub L4</span>
+      </label>
+      <div class="modal-actions" style="justify-content:flex-end">
+        <button id="cancelRotBtn" class="btn btn-outline btn-sm" type="button">Anuluj</button>
+        <button id="applyRotBtn" class="btn btn-primary btn-sm" type="button">Wstaw rotację</button>
       </div>
     </div>
   </div>
@@ -1726,6 +2049,96 @@
     showToast('authToast', 'Wylogowano i wyczyszczono wszystkie dane, sesję oraz hasła z pamięci przeglądarki.', 'ok');
   }
 
+  // ---------- STAN SZYBKIEGO WSTAWIANIA, OKRESÓW I COFANIA ----------
+  let quickPaintOpen = false;
+  let activeBrush = null; // null | { type:'shift', id } | { type:'leave', key } | { type:'clear' }
+  let activeReportPeriod = 'MONTH'; // MONTH | QUARTER | HALF_YEAR | YEAR
+  let undoEntriesSnapshot = null;
+
+  function saveUndoSnapshot() {
+    undoEntriesSnapshot = JSON.parse(JSON.stringify(appDb.entriesMap));
+    $('undoBatchBtn').classList.remove('hidden');
+  }
+
+  function applyQuickPaintToDay(iso) {
+    if (!activeBrush || !appDb) return;
+    if (activeBrush.type === 'clear') {
+      delete appDb.entriesMap[iso];
+    } else if (activeBrush.type === 'shift') {
+      const prev = appDb.entriesMap[iso] || { dateIso: iso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
+      if (prev.shiftTemplateId === activeBrush.id) {
+        prev.shiftTemplateId = null;
+      } else {
+        prev.shiftTemplateId = activeBrush.id;
+        prev.customShiftTitle = '';
+        prev.customShiftStartMinutes = null;
+        prev.customShiftEndMinutes = null;
+        prev.customShiftDurationMinutes = null;
+      }
+      appDb.entriesMap[iso] = prev;
+    } else if (activeBrush.type === 'leave') {
+      const prev = appDb.entriesMap[iso] || { dateIso: iso, shiftTemplateId: null, overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
+      if (prev.leaveType === activeBrush.key) {
+        prev.leaveType = 'NONE';
+      } else {
+        prev.leaveType = activeBrush.key;
+        prev.shiftTemplateId = null;
+        prev.customShiftTitle = '';
+      }
+      appDb.entriesMap[iso] = prev;
+    }
+    renderAll();
+    markDirtyHint();
+  }
+
+  function renderQuickPaintBar() {
+    const bar = $('quickPaintBar');
+    const toggleBtn = $('toggleQuickPaintBtn');
+    const grid = $('calendarGrid');
+    bar.classList.toggle('hidden', !quickPaintOpen);
+    toggleBtn.className = quickPaintOpen ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+    grid.classList.toggle('paint-mode', quickPaintOpen && activeBrush !== null);
+    if (!quickPaintOpen || !appDb) return;
+
+    const isAct = (t, v) => activeBrush && activeBrush.type === t && (t === 'clear' || activeBrush.id === v || activeBrush.key === v);
+    const tplChips = appDb.templates.map(t => {
+      const col = argbToCss(t.colorHex);
+      return `<button type="button" class="brush-chip ${isAct('shift', t.id) ? 'active' : ''}" data-brush-shift="${escapeHtml(t.id)}"><span class="brush-dot" style="background:${col}"></span>${escapeHtml(t.name)}</button>`;
+    }).join('');
+    const quickLeaves = ['VACATION_CURRENT', 'VACATION_CARRYOVER', 'VACATION_ON_DEMAND', 'OVERTIME_DAY_OFF', 'SICK_80', 'DELEGATION'];
+    const lvChips = quickLeaves.map(k => {
+      const lt = LEAVE_TYPES[k];
+      return `<button type="button" class="brush-chip ${isAct('leave', k) ? 'active' : ''}" data-brush-leave="${k}"><span class="brush-dot" style="background:${lt.color}"></span>${escapeHtml(lt.badge)}</button>`;
+    }).join('');
+
+    bar.innerHTML =
+      `<span style="font-size:11px;font-weight:800;color:var(--primary);margin-right:4px">Wybierz szablon i klikaj dni:</span>` +
+      tplChips + lvChips +
+      `<button type="button" class="brush-chip ${isAct('clear') ? 'active' : ''}" data-brush-clear="1" style="border-color:var(--red);color:var(--red)">✕ Wyczyść dzień</button>`;
+
+    bar.querySelectorAll('[data-brush-shift]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.getAttribute('data-brush-shift');
+        activeBrush = (activeBrush && activeBrush.type === 'shift' && activeBrush.id === id) ? null : { type: 'shift', id };
+        renderQuickPaintBar();
+      };
+    });
+    bar.querySelectorAll('[data-brush-leave]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.getAttribute('data-brush-leave');
+        activeBrush = (activeBrush && activeBrush.type === 'leave' && activeBrush.key === key) ? null : { type: 'leave', key };
+        renderQuickPaintBar();
+      };
+    });
+    const clr = bar.querySelector('[data-brush-clear]');
+    if (clr) {
+      clr.onclick = () => {
+        activeBrush = (activeBrush && activeBrush.type === 'clear') ? null : { type: 'clear' };
+        renderQuickPaintBar();
+      };
+    }
+  }
+
   // ---------- RENDERING ----------
   function renderAll() {
     if (!appDb) return;
@@ -1734,10 +2147,12 @@
     ngChip.textContent = `NG ${fmtHours(bal, true)}`;
     ngChip.className = `chip mono ${bal >= 0 ? 'green' : 'red'}`;
 
+    renderQuickPaintBar();
     renderCalendar();
     renderReports();
     renderOvertime();
     renderDeadlines();
+    renderSettings();
   }
 
   function renderCalendar() {
@@ -1776,7 +2191,13 @@
 
       const cell = document.createElement('div');
       cell.className = 'day-cell' + ((dow === 0 || dow === 6 || hol) ? ' weekend' : '') + (!inMonth ? ' other-month' : '');
-      cell.onclick = () => openDayModal(iso);
+      cell.onclick = () => {
+        if (quickPaintOpen && activeBrush) {
+          applyQuickPaintToDay(iso);
+        } else {
+          openDayModal(iso);
+        }
+      };
 
       const top = document.createElement('div');
       top.className = 'day-top';
@@ -1831,12 +2252,15 @@
         cell.appendChild(b);
       }
 
-      if (tpl || (e && e.customShiftTitle)) {
+      if (tpl || (e && (e.customShiftTitle || e.customShiftDurationMinutes > 0))) {
         const b = document.createElement('div');
         b.className = 'badge';
-        b.style.background = tpl ? argbToCss(tpl.colorHex) : argbToCss(e.customShiftColorHex || 0xFF2196F3);
-        const title = tpl ? tpl.name : e.customShiftTitle;
-        const times = tpl ? `${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)}` : '';
+        b.style.background = tpl ? argbToCss(tpl.colorHex) : argbToCss(e.customShiftColorHex || 0xFF0284C7);
+        const title = tpl ? tpl.name : (e.customShiftTitle || 'Służba');
+        const times = tpl
+          ? `${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)}`
+          : (e.customShiftStartMinutes != null && e.customShiftEndMinutes != null
+              ? `${fmtClock(e.customShiftStartMinutes)}–${fmtClock(e.customShiftEndMinutes)}` : '');
         b.innerHTML = `${escapeHtml(title)}${times ? `<small>${times}</small>` : ''}`;
         cell.appendChild(b);
       }
@@ -1847,12 +2271,43 @@
     const grid = $('calendarGrid');
     grid.innerHTML = '';
     grid.appendChild(frag);
+    grid.classList.toggle('paint-mode', quickPaintOpen && activeBrush !== null);
 
     const normMin = calcMonthNormMin(activeYear, activeMonth, appDb.settings.dailyNormHours || 8);
     $('monthServiceChip').textContent = `Służba: ${fmtHours(monthServiceMin)} / norma ${fmtHours(normMin)}`;
     const earnedEl = $('monthEarnedChip');
     earnedEl.textContent = `W tym mies. NG: ${monthEarnedMin > 0 ? '+' + fmtHours(monthEarnedMin) : '0h'}`;
     earnedEl.className = `chip ${monthEarnedMin > 0 ? 'red' : ''}`;
+
+    // Pigułka pozostałego urlopu w nagłówku kalendarza
+    const s = appDb.settings;
+    const yrPrefix = `${activeYear}-`;
+    let baseUsed = 0, carryUsed = 0, addUsed = 0;
+    for (const e of Object.values(appDb.entriesMap)) {
+      if (!e.dateIso.startsWith(yrPrefix)) continue;
+      if (e.leaveType === 'VACATION_CURRENT' || e.leaveType === 'VACATION_ON_DEMAND') baseUsed++;
+      if (e.leaveType === 'VACATION_CARRYOVER') carryUsed++;
+      if (e.leaveType === 'VACATION_ADDITIONAL') addUsed++;
+    }
+    const addEnt = s.additionalVacationManualOverride != null
+      ? s.additionalVacationManualOverride
+      : additionalLeaveRecommendation(s.serviceYears || 5, s.officerAge || 35);
+    const totalEnt = (s.baseVacationDays || 26) + (s.carryoverVacationDays || 0) + addEnt;
+    const totalRem = Math.max(0, totalEnt - baseUsed - carryUsed - addUsed);
+    if ($('monthVacChip')) $('monthVacChip').textContent = `Urlop: ${totalRem}/${totalEnt} d`;
+  }
+
+  function getReportMonthRange() {
+    if (activeReportPeriod === 'YEAR') return { startM: 0, endM: 11, label: `Rok ${activeYear}` };
+    if (activeReportPeriod === 'HALF_YEAR') {
+      const h = activeMonth < 6 ? 0 : 6;
+      return { startM: h, endM: h + 5, label: `${h === 0 ? 'I' : 'II'} półrocze ${activeYear}` };
+    }
+    if (activeReportPeriod === 'QUARTER') {
+      const q = Math.floor(activeMonth / 3);
+      return { startM: q * 3, endM: q * 3 + 2, label: `Q${q + 1} ${activeYear}` };
+    }
+    return { startM: activeMonth, endM: activeMonth, label: `${MONTHS_PL[activeMonth]} ${activeYear}` };
   }
 
   function renderReports() {
@@ -1862,8 +2317,31 @@
     const rate = hourlyRatePln(s);
     const estPln = Math.max(0, bal) / 60 * rate;
 
+    const range = getReportMonthRange();
+    if ($('reportPeriodLabel')) $('reportPeriodLabel').textContent = range.label;
+    document.querySelectorAll('.rep-period-btn').forEach(b => {
+      const isCur = b.getAttribute('data-period') === activeReportPeriod;
+      b.className = isCur ? 'btn btn-primary btn-sm rep-period-btn' : 'btn btn-outline btn-sm rep-period-btn';
+    });
+
+    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
+    let periodNormMin = 0, periodWorkMin = 0, periodEarnedMin = 0, periodTakenMin = 0;
+    for (let m = range.startM; m <= range.endM; m++) {
+      periodNormMin += calcMonthNormMin(activeYear, m, normH);
+      const pfx = `${activeYear}-${String(m + 1).padStart(2, '0')}-`;
+      for (const e of Object.values(appDb.entriesMap)) {
+        if (!e.dateIso.startsWith(pfx)) continue;
+        const tpl = e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
+        if (tpl) periodWorkMin += tpl.durationMinutes;
+        else if (e.customShiftDurationMinutes) periodWorkMin += e.customShiftDurationMinutes;
+        periodWorkMin += (e.overtimeEarnedMinutes || 0);
+        periodEarnedMin += (e.overtimeEarnedMinutes || 0);
+        periodTakenMin += effectiveTakenMin(e, normH);
+      }
+    }
+
     const yrPrefix = `${activeYear}-`;
-    let baseUsed = 0, carryUsed = 0, addUsed = 0, onDemandUsed = 0, childUsed = 0;
+    let baseUsed = 0, carryUsed = 0, addUsed = 0, onDemandUsed = 0, childUsed = 0, sickDays = 0;
     for (const e of Object.values(appDb.entriesMap)) {
       if (!e.dateIso.startsWith(yrPrefix)) continue;
       if (e.leaveType === 'VACATION_CURRENT') baseUsed++;
@@ -1871,6 +2349,7 @@
       if (e.leaveType === 'VACATION_CARRYOVER') carryUsed++;
       if (e.leaveType === 'VACATION_ADDITIONAL') addUsed++;
       if (e.leaveType === 'CHILDCARE') childUsed++;
+      if (e.leaveType === 'SICK_80' || e.leaveType === 'SICK_100') sickDays++;
     }
     const addEnt = s.additionalVacationManualOverride != null
       ? s.additionalVacationManualOverride
@@ -1882,19 +2361,19 @@
 
     $('reportsKpiGrid').innerHTML = `
       <div class="card">
-        <div class="kpi-label">Saldo nadgodzin (1:1)</div>
+        <div class="kpi-label">Czas służby (${range.label})</div>
+        <div class="kpi-value mono" style="color:var(--primary)">${fmtHours(periodWorkMin)}</div>
+        <div class="kpi-sub">Norma okresu: ${fmtHours(periodNormMin)} • NG +${fmtHours(periodEarnedMin)} / -${fmtHours(periodTakenMin)}</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Globalne saldo NG (1:1)</div>
         <div class="kpi-value mono" style="color:${bal >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(bal, true)}</div>
-        <div class="kpi-sub">≈ ${(bal / 60 / normH).toFixed(2)} dni wg normy ${normH}h</div>
+        <div class="kpi-sub">≈ ${(bal / 60 / normH).toFixed(2)} dni • Ekwiwalent: <strong style="color:var(--gold)">${fmtPln(estPln)}</strong></div>
       </div>
       <div class="card">
-        <div class="kpi-label">Szacowany ekwiwalent (art. 33 — 1/172)</div>
-        <div class="kpi-value mono" style="color:var(--gold)">${fmtPln(estPln)}</div>
-        <div class="kpi-sub">Stawka: ${fmtPln(rate)} / h brutto</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Urlop wypoczynkowy pozostały (${activeYear})</div>
-        <div class="kpi-value" style="color:var(--primary)">${totalVacRem} dni</div>
-        <div class="kpi-sub">Bieżący: ${baseRem} • Zaległy: ${carryRem} • Dodatk.: ${addRem}</div>
+        <div class="kpi-label">Urlop pozostały (${activeYear})</div>
+        <div class="kpi-value" style="color:var(--green)">${totalVacRem} dni</div>
+        <div class="kpi-sub">Bieżący: ${baseRem} • Zaległy: ${carryRem} • Dodatk.: ${addRem}${sickDays > 0 ? ` • L4: ${sickDays} d` : ''}</div>
       </div>
     `;
 
@@ -2162,26 +2641,158 @@
     }
   });
 
-  // ---------- MODAL DNIA ----------
-  function openDayModal(iso) {
+  // ---------- RENDEROWANIE USTAWIEŃ (1:1 z Androidem) ----------
+  function renderSettings() {
+    if (!appDb) return;
+    const s = appDb.settings;
+    if ($('setServiceYears')) $('setServiceYears').value = s.serviceYears ?? 5;
+    if ($('setOfficerAge')) $('setOfficerAge').value = s.officerAge ?? 35;
+    if ($('setBaseVac')) $('setBaseVac').value = s.baseVacationDays ?? 26;
+    if ($('setCarryVac')) $('setCarryVac').value = s.carryoverVacationDays ?? 0;
+    if ($('setAddVacOverride')) $('setAddVacOverride').value = s.additionalVacationManualOverride != null ? s.additionalVacationManualOverride : '';
+    if ($('setDailyNorm')) $('setDailyNorm').value = s.dailyNormHours ?? 8;
+    if ($('setOpeningOt')) $('setOpeningOt').value = ((s.openingOvertimeMinutes || 0) / 60);
+    if ($('setSalaryBrutto')) $('setSalaryBrutto').value = s.monthlySalaryBrutto ?? 6500;
+    if ($('setManualRate')) $('setManualRate').value = s.manualHourlyRate != null ? s.manualHourlyRate : '';
+
+    const box = $('settingsTemplatesList');
+    if (!box) return;
+    box.innerHTML = appDb.templates.map(t => {
+      const col = argbToCss(t.colorHex);
+      return `
+        <div class="tpl-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="brush-dot" style="width:14px;height:14px;background:${col}"></span>
+            <div>
+              <div style="font-weight:800;font-size:13px">${escapeHtml(t.name)}</div>
+              <div style="font-size:11px;color:var(--text-muted)">${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)} (${fmtHours(t.durationMinutes)})</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" data-del-tpl="${escapeHtml(t.id)}">Usuń</button>
+        </div>`;
+    }).join('');
+    box.querySelectorAll('[data-del-tpl]').forEach(btn => {
+      btn.onclick = () => {
+        if (appDb.templates.length <= 1) { showToast('appToast', 'Musi pozostać co najmniej 1 szablon zmiany.', 'err'); return; }
+        const id = btn.getAttribute('data-del-tpl');
+        appDb.templates = appDb.templates.filter(t => t.id !== id);
+        renderAll();
+        markDirtyHint();
+      };
+    });
+  }
+
+  function parseTimeToMin(hhmm) {
+    if (!hhmm || !hhmm.includes(':')) return null;
+    const [h, m] = hhmm.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  }
+
+  function hexCssToArgbLong(hex) {
+    const clean = String(hex || '#2196F3').replace('#', '');
+    return parseInt('FF' + clean.padStart(6, '0'), 16);
+  }
+
+  // ---------- ERGONOMICZNY MODAL DNIA (1:1 jak w Android v1.8+) ----------
+  let modalSelectedShiftId = null;
+  let modalSelectedLeave = 'NONE';
+
+  function setDayModalTab(tab) {
+    document.querySelectorAll('.picker-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-mtab') === tab));
+    ['shift', 'leave', 'ot'].forEach(t => $(`mtab-${t}`).classList.toggle('hidden', t !== tab));
+  }
+
+  function updateModalSelectionPreview() {
+    const parts = [];
+    const tpl = modalSelectedShiftId ? appDb.templates.find(t => t.id === modalSelectedShiftId) : null;
+    const customTitle = $('mCustomTitle').value.trim();
+    const cs = parseTimeToMin($('mCustomStart').value);
+    const ce = parseTimeToMin($('mCustomEnd').value);
+    if (tpl) parts.push(`Zmiana: <strong>${escapeHtml(tpl.name)}</strong> (${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)})`);
+    else if (customTitle || (cs != null && ce != null)) parts.push(`Własna służba: <strong>${escapeHtml(customTitle || 'Służba')}</strong>${cs != null && ce != null ? ` (${fmtClock(cs)}–${fmtClock(ce)})` : ''}`);
+    if (modalSelectedLeave && modalSelectedLeave !== 'NONE') {
+      parts.push(`Urlop/Wolne: <strong>${escapeHtml((LEAVE_TYPES[modalSelectedLeave] || {}).label || modalSelectedLeave)}</strong>`);
+    }
+    const eH = Number($('mEarnedH').value) || 0;
+    const tH = Number($('mTakenH').value) || 0;
+    const pH = Number($('mPaidH').value) || 0;
+    if (eH > 0) parts.push(`<span style="color:var(--red)">+${eH}h NG</span>`);
+    if (tH > 0) parts.push(`<span style="color:var(--green)">-${tH}h odbiór</span>`);
+    if (pH > 0) parts.push(`<span style="color:var(--gold)">${pH}h ekwiwalent</span>`);
+    $('mSelectionPreview').innerHTML = parts.length > 0 ? `Wybrano: ${parts.join(' • ')}` : 'Brak wpisu na ten dzień (wybierz zmianę, urlop lub nadgodziny powyżej).';
+  }
+
+  function renderDayModalTiles() {
+    $('mShiftTiles').innerHTML = appDb.templates.map(t => {
+      const col = argbToCss(t.colorHex);
+      const sel = modalSelectedShiftId === t.id;
+      return `
+        <button type="button" class="picker-tile ${sel ? 'selected' : ''}" data-pick-shift="${escapeHtml(t.id)}">
+          <div class="pt-title"><span class="brush-dot" style="background:${col}"></span>${escapeHtml(t.name)}${sel ? ' ✓' : ''}</div>
+          <div class="pt-sub">${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)} • ${fmtHours(t.durationMinutes)}</div>
+        </button>`;
+    }).join('');
+    $('mShiftTiles').querySelectorAll('[data-pick-shift]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.getAttribute('data-pick-shift');
+        modalSelectedShiftId = (modalSelectedShiftId === id) ? null : id;
+        if (modalSelectedShiftId) {
+          $('mCustomTitle').value = '';
+          $('mCustomStart').value = '';
+          $('mCustomEnd').value = '';
+        }
+        renderDayModalTiles();
+        updateModalSelectionPreview();
+      };
+    });
+
+    $('mLeaveTiles').innerHTML = Object.entries(LEAVE_TYPES).map(([k, v]) => {
+      const sel = modalSelectedLeave === k;
+      return `
+        <button type="button" class="picker-tile ${sel ? 'selected' : ''}" data-pick-leave="${k}">
+          <div class="pt-title"><span class="brush-dot" style="background:${v.color}"></span>${escapeHtml(v.badge || 'Brak')}${sel ? ' ✓' : ''}</div>
+          <div class="pt-sub">${escapeHtml(v.label)}</div>
+        </button>`;
+    }).join('');
+    $('mLeaveTiles').querySelectorAll('[data-pick-leave]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.getAttribute('data-pick-leave');
+        modalSelectedLeave = (modalSelectedLeave === k && k !== 'NONE') ? 'NONE' : k;
+        if (modalSelectedLeave !== 'NONE') {
+          modalSelectedShiftId = null;
+        }
+        renderDayModalTiles();
+        updateModalSelectionPreview();
+      };
+    });
+  }
+
+  function openDayModal(iso, initialTab = 'shift') {
     editingDateIso = iso;
     const e = appDb.entriesMap[iso] || { dateIso: iso, shiftTemplateId: null, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
     const hol = polishHolidays(Number(iso.slice(0, 4)))[iso];
-    $('modalDateTitle').textContent = iso;
-    $('modalDateSub').textContent = hol ? `Święto: ${hol}` : 'Edycja wpisu służby';
+    const dObj = new Date(iso + 'T00:00:00');
+    const dowNames = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
+    $('modalDateTitle').textContent = `${iso} (${dowNames[dObj.getDay()]})`;
+    $('modalDateSub').textContent = hol ? `Święto: ${hol}` : 'Edycja wpisu służby, urlopu i nadgodzin';
 
-    $('mShiftSelect').innerHTML = `<option value="">— Brak zmiany —</option>` +
-      appDb.templates.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)})</option>`).join('');
-    $('mShiftSelect').value = e.shiftTemplateId || '';
+    modalSelectedShiftId = e.shiftTemplateId || null;
+    modalSelectedLeave = e.leaveType || 'NONE';
 
-    $('mLeaveSelect').innerHTML = Object.entries(LEAVE_TYPES)
-      .map(([k, v]) => `<option value="${k}">${escapeHtml(v.label)}</option>`).join('');
-    $('mLeaveSelect').value = e.leaveType || 'NONE';
+    $('mCustomTitle').value = e.customShiftTitle || '';
+    $('mCustomStart').value = e.customShiftStartMinutes != null ? fmtClock(e.customShiftStartMinutes) : '';
+    $('mCustomEnd').value = e.customShiftEndMinutes != null ? fmtClock(e.customShiftEndMinutes) : '';
+    $('mCustomShiftBox').open = Boolean(e.customShiftTitle || e.customShiftStartMinutes != null);
 
     $('mEarnedH').value = e.overtimeEarnedMinutes ? (e.overtimeEarnedMinutes / 60) : '';
     $('mTakenH').value = e.overtimeTakenMinutes ? (e.overtimeTakenMinutes / 60) : '';
     $('mPaidH').value = e.overtimePaidMinutes ? (e.overtimePaidMinutes / 60) : '';
     $('mNote').value = e.note || '';
+
+    renderDayModalTiles();
+    setDayModalTab(initialTab);
+    updateModalSelectionPreview();
     $('dayModal').classList.remove('hidden');
   }
 
@@ -2577,15 +3188,23 @@
     }, 'Tryb Demo (podgląd Windows)');
   };
 
-  // Nawigacja zakładek
+  // Nawigacja 5 zakładek (1:1 jak na Androidzie)
   document.querySelectorAll('.nav-pill').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const target = btn.getAttribute('data-tab');
-      ['calendar', 'reports', 'overtime', 'deadlines'].forEach(t => {
+      ['calendar', 'reports', 'overtime', 'deadlines', 'settings'].forEach(t => {
         $(`tab-${t}`).classList.toggle('hidden', t !== target);
       });
+    };
+  });
+
+  // Okresy w zakładce Ewidencja
+  document.querySelectorAll('.rep-period-btn').forEach(btn => {
+    btn.onclick = () => {
+      activeReportPeriod = btn.getAttribute('data-period') || 'MONTH';
+      renderReports();
     };
   });
 
@@ -2606,7 +3225,130 @@
     renderAll();
   };
 
-  // Zapis dnia
+  // Szybkie wstawianie (pędzel 1-klik) + Cofnij
+  $('toggleQuickPaintBtn').onclick = () => {
+    quickPaintOpen = !quickPaintOpen;
+    if (!quickPaintOpen) activeBrush = null;
+    else if (!activeBrush && appDb && appDb.templates.length > 0) {
+      activeBrush = { type: 'shift', id: appDb.templates[0].id };
+    }
+    renderQuickPaintBar();
+  };
+  $('undoBatchBtn').onclick = () => {
+    if (!undoEntriesSnapshot || !appDb) return;
+    appDb.entriesMap = undoEntriesSnapshot;
+    undoEntriesSnapshot = null;
+    $('undoBatchBtn').classList.add('hidden');
+    renderAll();
+    markDirtyHint();
+    showToast('appToast', 'Cofnięto ostatnią zbiorczą zmianę.', 'ok');
+  };
+
+  // Generator rotacji zmian
+  $('openRotationBtn').onclick = () => {
+    $('rotStart').value = `${activeYear}-${String(activeMonth + 1).padStart(2, '0')}-01`;
+    $('rotDays').value = new Date(activeYear, activeMonth + 1, 0).getDate();
+    $('rotationModal').classList.remove('hidden');
+  };
+  $('closeRotModalBtn').onclick = () => $('rotationModal').classList.add('hidden');
+  $('cancelRotBtn').onclick = () => $('rotationModal').classList.add('hidden');
+
+  function findOrCreateTpl(id, name, startMin, endMin, durMin, colorHex) {
+    let found = appDb.templates.find(t => t.id === id || t.name === name);
+    if (!found) {
+      found = { id, name, startMinutes: startMin, endMinutes: endMin, durationMinutes: durMin, colorHex };
+      appDb.templates.push(found);
+    }
+    return found.id;
+  }
+
+  $('applyRotBtn').onclick = () => {
+    if (!appDb) return;
+    const preset = $('rotPreset').value;
+    const startStr = $('rotStart').value;
+    const days = Math.min(180, Math.max(1, Number($('rotDays').value) || 30));
+    const keepLeaves = $('rotKeepLeaves').checked;
+    if (!startStr) return;
+
+    saveUndoSnapshot();
+    const startDate = new Date(startStr + 'T00:00:00');
+    const id719 = findOrCreateTpl('s_7_19', '7-19', 7 * 60, 19 * 60, 12 * 60, 0xFF0284C7);
+    const id197 = findOrCreateTpl('s_19_7', '19-7', 19 * 60, 7 * 60, 12 * 60, 0xFF6D28D9);
+    const id614 = findOrCreateTpl('s_6_14', '6-14', 6 * 60, 14 * 60, 8 * 60, 0xFF0284C7);
+    const id1422 = findOrCreateTpl('s_14_22', '14-22', 14 * 60, 22 * 60, 8 * 60, 0xFFD946EF);
+    const id226 = findOrCreateTpl('s_22_6', '22-6', 22 * 60, 6 * 60, 8 * 60, 0xFF7C3AED);
+    const id730 = findOrCreateTpl('s_730_1530', '7:30-15:30', 450, 930, 480, 0xFF1E88E5);
+    const id715 = findOrCreateTpl('s_7_15', '7-15', 420, 900, 480, 0xFF2196F3);
+
+    let applied = 0;
+    for (let i = 0; i < days; i++) {
+      const d = addDays(startDate, i);
+      const iso = isoDate(d);
+      const existing = appDb.entriesMap[iso];
+      if (keepLeaves && existing && existing.leaveType && existing.leaveType !== 'NONE') continue;
+
+      let chosenId = null;
+      if (preset === '12_DNWW') {
+        const seq = [id719, id197, null, null];
+        chosenId = seq[i % seq.length];
+      } else if (preset === '8_123WW') {
+        const seq = [id614, id1422, id226, null, null];
+        chosenId = seq[i % seq.length];
+      } else if (preset === 'MON_FRI_730' || preset === 'MON_FRI_7') {
+        const dow = d.getDay();
+        const hols = polishHolidays(d.getFullYear());
+        if (dow >= 1 && dow <= 5 && !hols[iso]) {
+          chosenId = preset === 'MON_FRI_730' ? id730 : id715;
+        }
+      }
+      if (chosenId) {
+        const prev = existing || { dateIso: iso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
+        appDb.entriesMap[iso] = Object.assign({}, prev, { shiftTemplateId: chosenId });
+        applied++;
+      }
+    }
+    $('rotationModal').classList.add('hidden');
+    renderAll();
+    markDirtyHint();
+    showToast('appToast', `Wstawiono rotację (${applied} służb). W razie potrzeby kliknij „↶ Cofnij”.`, 'ok');
+  };
+
+  // Pod-zakładki i szybkie pigułki w Modalu Dnia
+  document.querySelectorAll('.picker-tab').forEach(btn => {
+    btn.onclick = () => setDayModalTab(btn.getAttribute('data-mtab'));
+  });
+  ['mCustomTitle', 'mCustomStart', 'mCustomEnd', 'mEarnedH', 'mTakenH', 'mPaidH'].forEach(id => {
+    $(id).oninput = () => {
+      if (id.startsWith('mCustom') && $(id).value) {
+        modalSelectedShiftId = null;
+        renderDayModalTiles();
+      }
+      updateModalSelectionPreview();
+    };
+  });
+  document.querySelectorAll('[data-add-earned]').forEach(btn => {
+    btn.onclick = () => {
+      const add = Number(btn.getAttribute('data-add-earned')) || 0;
+      $('mEarnedH').value = (Number($('mEarnedH').value) || 0) + add;
+      updateModalSelectionPreview();
+    };
+  });
+  document.querySelectorAll('[data-add-taken]').forEach(btn => {
+    btn.onclick = () => {
+      const add = Number(btn.getAttribute('data-add-taken')) || 0;
+      $('mTakenH').value = (Number($('mTakenH').value) || 0) + add;
+      updateModalSelectionPreview();
+    };
+  });
+  document.querySelectorAll('[data-note-chip]').forEach(btn => {
+    btn.onclick = () => {
+      const tag = btn.getAttribute('data-note-chip');
+      const cur = $('mNote').value.trim();
+      $('mNote').value = cur ? (cur.includes(tag) ? cur : `${cur}; ${tag}`) : tag;
+    };
+  });
+
+  // Zapis dnia (szablon + własne godziny + urlop + NG + notatka)
   $('closeDayModalBtn').onclick = closeDayModal;
   $('cancelDayBtn').onclick = closeDayModal;
   $('clearDayBtn').onclick = () => {
@@ -2619,10 +3361,21 @@
   $('saveDayBtn').onclick = () => {
     if (!editingDateIso) return;
     const prev = appDb.entriesMap[editingDateIso] || { dateIso: editingDateIso };
+    const customTitle = $('mCustomTitle').value.trim();
+    const cs = parseTimeToMin($('mCustomStart').value);
+    const ce = parseTimeToMin($('mCustomEnd').value);
+    let customDur = null;
+    if (cs != null && ce != null) {
+      customDur = ce > cs ? (ce - cs) : (1440 - cs + ce);
+    }
     const next = Object.assign({}, prev, {
       dateIso: editingDateIso,
-      shiftTemplateId: $('mShiftSelect').value || null,
-      leaveType: $('mLeaveSelect').value || 'NONE',
+      shiftTemplateId: modalSelectedShiftId || null,
+      customShiftTitle: modalSelectedShiftId ? '' : customTitle,
+      customShiftStartMinutes: modalSelectedShiftId ? null : cs,
+      customShiftEndMinutes: modalSelectedShiftId ? null : ce,
+      customShiftDurationMinutes: modalSelectedShiftId ? null : customDur,
+      leaveType: modalSelectedLeave || 'NONE',
       overtimeEarnedMinutes: Math.max(0, Math.round((Number($('mEarnedH').value) || 0) * 60)),
       overtimeTakenMinutes: Math.max(0, Math.round((Number($('mTakenH').value) || 0) * 60)),
       overtimePaidMinutes: Math.max(0, Math.round((Number($('mPaidH').value) || 0) * 60)),
@@ -2634,7 +3387,8 @@
     markDirtyHint();
   };
 
-  // 1-klik Wypłać i wyzeruj saldo
+  // Nadgodziny: + Dopisz NG dzisiaj & 1-klik Wypłać i wyzeruj saldo
+  $('otAddTodayBtn').onclick = () => openDayModal(isoDate(new Date()), 'ot');
   $('otPayoutResetBtn').onclick = () => {
     const bal = globalOvertimeBalanceMin(appDb);
     if (bal <= 0) return;
@@ -2647,6 +3401,51 @@
     renderAll();
     showToast('appToast', `Rozliczono ${fmtHours(bal)} jako ekwiwalent. Saldo NG = 0h.`, 'ok');
     markDirtyHint();
+  };
+
+  // Ustawienia: zapis parametrów Ustawy o Policji + dodawanie szablonu zmiany
+  $('saveSettingsBtn').onclick = () => {
+    if (!appDb) return;
+    const addRaw = $('setAddVacOverride').value.trim();
+    const rateRaw = $('setManualRate').value.trim();
+    appDb.settings = Object.assign({}, appDb.settings, {
+      serviceYears: Math.max(0, Math.min(50, Number($('setServiceYears').value) || 0)),
+      officerAge: Math.max(18, Math.min(75, Number($('setOfficerAge').value) || 35)),
+      baseVacationDays: Math.max(0, Math.min(60, Number($('setBaseVac').value) || 26)),
+      carryoverVacationDays: Math.max(0, Math.min(60, Number($('setCarryVac').value) || 0)),
+      additionalVacationManualOverride: addRaw === '' ? null : Math.max(0, Math.min(30, Number(addRaw) || 0)),
+      dailyNormHours: Math.max(4, Math.min(24, Number($('setDailyNorm').value) || 8)),
+      openingOvertimeMinutes: Math.round((Number($('setOpeningOt').value) || 0) * 60),
+      monthlySalaryBrutto: Math.max(0, Math.min(50000, Number($('setSalaryBrutto').value) || 6500)),
+      manualHourlyRate: rateRaw === '' ? null : Math.max(0, Math.min(1000, Number(rateRaw) || 0))
+    });
+    renderAll();
+    markDirtyHint();
+    showToast('appToast', 'Zapisano parametry Ustawy o Policji (synchronizacja w tle).', 'ok');
+  };
+
+  $('addTemplateBtn').onclick = () => {
+    if (!appDb) return;
+    const name = $('newTplName').value.trim();
+    const startMin = parseTimeToMin($('newTplStart').value);
+    const endMin = parseTimeToMin($('newTplEnd').value);
+    if (!name || startMin == null || endMin == null) {
+      showToast('appToast', 'Podaj nazwę oraz godziny rozpoczęcia i zakończenia szablonu.', 'err');
+      return;
+    }
+    const durMin = endMin > startMin ? (endMin - startMin) : (1440 - startMin + endMin);
+    appDb.templates.push({
+      id: 'tpl_' + Date.now().toString(36),
+      name,
+      startMinutes: startMin,
+      endMinutes: endMin,
+      durationMinutes: durMin,
+      colorHex: hexCssToArgbLong($('newTplColor').value)
+    });
+    $('newTplName').value = '';
+    renderAll();
+    markDirtyHint();
+    showToast('appToast', `Dodano szablon zmiany „${name}”.`, 'ok');
   };
 
   // Terminarz modal
@@ -2698,6 +3497,41 @@
     } catch (err) {
       showToast('appToast', err.message || 'Błąd eksportu.', 'err');
     }
+  };
+
+  // Eksport CSV (Excel) z ochroną Formula Injection
+  $('exportCsvBtn').onclick = () => {
+    if (!appDb) return;
+    const safeCell = (v) => {
+      let s = String(v ?? '').replace(/[\r\n;]+/g, ' ').trim();
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return s;
+    };
+    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
+    const rows = ['Data;Zmiana;Urlop/Wolne;Wypracowane NG [h];Odebrane NG [h];Ekwiwalent [h];Notatka'];
+    Object.values(appDb.entriesMap)
+      .sort((a, b) => a.dateIso.localeCompare(b.dateIso))
+      .forEach(e => {
+        const tpl = e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
+        const shiftStr = tpl ? `${tpl.name} (${fmtClock(tpl.startMinutes)}-${fmtClock(tpl.endMinutes)})` : (e.customShiftTitle || '');
+        const lvStr = (e.leaveType && e.leaveType !== 'NONE') ? ((LEAVE_TYPES[e.leaveType] || {}).label || e.leaveType) : '';
+        rows.push([
+          e.dateIso,
+          safeCell(shiftStr),
+          safeCell(lvStr),
+          (e.overtimeEarnedMinutes || 0) / 60,
+          (e.overtimeTakenMinutes || 0) / 60,
+          (e.overtimePaidMinutes || 0) / 60,
+          safeCell(e.note || '')
+        ].join(';'));
+      });
+    const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `SluzbaPro_Ewidencja_${activeYear}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('appToast', 'Wyeksportowano ewidencję do pliku CSV (Excel).', 'ok');
   };
 })();
 </script>
