@@ -1,0 +1,10 @@
+{
+  "name": "SłużbaPro — Ewidencja Służby (Windows / Web)",
+  "short_name": "SłużbaPro",
+  "description": "Prywatna, szyfrowana End-to-End (AES-256-GCM) ewidencja służby, nadgodzin i urlopów wg Ustawy o Policji.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0ea5e9",
+  "lang": "pl"
+}

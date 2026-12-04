@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SłużbaPro Web — Ewidencja Służby (Windows / E2EE)</title>
+  <meta name="description" content="Prywatna, szyfrowana End-to-End (AES-256-GCM) aplikacja webowa i PWA na Windows zsynchronizowana z SłużbaPro na Androida." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1017;
+      --surface: #141b26;
+      --surface-2: #1b2535;
+      --surface-hover: #223047;
+      --weekend: #111824;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-ink: #07131e;
+      --green: #34d399;
+      --red: #f87171;
+      --gold: #f5b041;
+      --orange: #fb923c;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+      --radius: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #edf2f8;
+      --surface-hover: #e2eaf4;
+      --weekend: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-ink: #ffffff;
+      --green: #16a34a;
+      --red: #dc2626;
+      --gold: #d97706;
+      --orange: #ea580c;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .hidden { display: none !important; }
+
+    /* ---------- LOGIN / VAULT UNLOCK VIEW ---------- */
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.09), transparent 46%),
+                  radial-gradient(circle at 85% 95%, rgba(52, 211, 153, 0.07), transparent 45%),
+                  var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .shield-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #0ea5e9, #0369a1);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 6px 0 14px;
+      cursor: pointer;
+    }
+    .check-row input { width: auto; accent-color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-outline { background: transparent; border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-danger { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.22); }
+    .btn-green { background: rgba(52, 211, 153, 0.15); border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+    .btn-gold { background: rgba(245, 176, 65, 0.16); border-color: rgba(245, 176, 65, 0.5); color: var(--gold); }
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    .security-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+    .security-note strong { color: var(--green); }
+
+    .auth-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-toast {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .status-toast.err {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--red);
+    }
+    .status-toast.ok {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--green);
+    }
+
+    /* ---------- MAIN APP SHELL ---------- */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .chip.green { color: var(--green); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
+    .chip.red { color: var(--red); background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.3); }
+    .chip.gold { color: var(--gold); background: rgba(245, 176, 65, 0.13); border-color: rgba(245, 176, 65, 0.35); }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      flex: 1;
+    }
+
+    /* ---------- CALENDAR ---------- */
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .month-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      min-width: 195px;
+      text-align: center;
+    }
+    .cal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cal-grid-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .dow-cell {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .dow-cell.sat { color: var(--gold); }
+    .dow-cell.sun { color: var(--red); }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+    .day-cell {
+      min-height: 112px;
+      padding: 8px 7px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .day-cell:nth-child(7n) { border-right: none; }
+    .day-cell.weekend { background: var(--weekend); }
+    .day-cell.other-month { opacity: 0.42; }
+    .day-cell:hover { background: var(--surface-hover); }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+    .day-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+    }
+    .day-num.today {
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 800;
+    }
+    .day-num.sun, .day-num.holiday { color: var(--red); }
+    .day-num.sat { color: var(--gold); }
+    .day-num.today.sun, .day-num.today.sat, .day-num.today.holiday { color: var(--primary-ink); }
+
+    .day-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .day-holiday {
+      font-size: 10px;
+      color: var(--red);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge {
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 1px;
+    }
+
+    /* ---------- CARDS & TABLES ---------- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 5px; }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .progress-item { margin-bottom: 12px; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+    td.num, th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    tr.current-row { background: rgba(56, 189, 248, 0.1); }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 14, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 780px) {
+      .day-cell { min-height: 84px; padding: 5px 4px; }
+      .badge { font-size: 9.5px; padding: 3px 4px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 12px; }
+      .container { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== EKRAN LOGOWANIA / SEJF E2EE ==================== -->
+  <main id="authView" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="shield-mark">SP</div>
+          <div>
+            <h1 class="brand-title">SłużbaPro Web</h1>
+            <div class="brand-sub">Windows / Przeglądarka • Zero-Knowledge E2EE (AES-256-GCM)</div>
+          </div>
+        </div>
+        <button id="authThemeBtn" class="btn btn-outline btn-sm" type="button" title="Przełącz motyw">☀ / ☾</button>
+      </div>
+
+      <div id="authToast" class="status-toast hidden"></div>
+
+      <div class="mode-tabs">
+        <button id="tabCloudBtn" class="mode-tab active" type="button">Chmura E2EE (Supabase)</button>
+        <button id="tabFileBtn" class="mode-tab" type="button">Plik z telefonu (.json)</button>
+      </div>
+
+      <!-- Tryb 1: Logowanie do chmury E2EE (dowolny komputer z Windows!) -->
+      <form id="cloudLoginForm">
+        <div class="field">
+          <label for="sbUrl">Adres projektu Supabase (https://xxxx.supabase.co)</label>
+          <input id="sbUrl" type="url" placeholder="https://twojprojekt.supabase.co" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="sbKey">Supabase Anon Key</label>
+          <input id="sbKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off" />
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="sbEmail">E-mail konta</label>
+            <input id="sbEmail" type="email" placeholder="twoj@email.pl" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="sbPass">Hasło konta</label>
+            <input id="sbPass" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="vaultPass">Hasło Sejfu E2EE (odszyfrowuje bazę lokalnie w RAM — nigdy nie opuszcza komputera)</label>
+          <input id="vaultPass" type="password" placeholder="Twoje hasło szyfrowania (min. 4 znaki)" autocomplete="off" />
+        </div>
+        <label class="check-row">
+          <input id="rememberEndpoint" type="checkbox" />
+          <span>Zapamiętaj URL i Anon Key na tym komputerze (odznacz na komputerze służbowym/wspólnym)</span>
+        </label>
+        <button id="cloudLoginBtn" class="btn btn-primary btn-full" type="submit">Zaloguj i odszyfruj grafik</button>
+      </form>
+
+      <!-- Tryb 2: Otwórz plik .json (zwykły lub zaszyfrowany AES-256-GCM z telefonu) -->
+      <div id="fileLoginPanel" class="hidden">
+        <div class="field">
+          <label for="localFileInput">Wybierz plik kopii zapasowej z telefonu (`SluzbaPro_Backup_*.json`)</label>
+          <input id="localFileInput" type="file" accept=".json,application/json" />
+        </div>
+        <div class="field">
+          <label for="localFilePass">Hasło kopii (jeśli plik został zaszyfrowany w SłużbaPro v2.0+)</label>
+          <input id="localFilePass" type="password" placeholder="Zostaw puste dla zwykłego JSON" />
+        </div>
+        <button id="openLocalFileBtn" class="btn btn-primary btn-full" type="button">Otwórz kopię w przeglądarce</button>
+      </div>
+
+      <div class="security-note">
+        <strong>Ochrona Zero-Knowledge:</strong> Dane są szyfrowane i deszyfrowane lokalnie w przeglądarce (WebCrypto PBKDF2-SHA256 120&nbsp;000 iteracji + AES-256-GCM). Po kliknięciu <em>Wyloguj i wyczyść pamięć</em> na cudzym komputerze z Windows nic nie zostaje na dysku.
+      </div>
+
+      <div class="auth-footer">
+        <span style="font-size:12px;color:var(--text-muted)">Chcesz najpierw zobaczyć widok desktopowy?</span>
+        <button id="openDemoBtn" class="btn btn-outline btn-sm" type="button">Otwórz podgląd Demo</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GŁÓWNA APLIKACJA WEB / WINDOWS ==================== -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-left">
+          <div class="shield-mark" style="width:36px;height:36px;font-size:15px;border-radius:10px">SP</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web</div>
+            <div id="syncBadge" style="font-size:11px;color:var(--text-muted)">Tryb lokalny</div>
+          </div>
+        </div>
+        <nav class="nav-pills" aria-label="Nawigacja główna">
+          <button class="nav-pill active" data-tab="calendar" type="button">Kalendarz</button>
+          <button class="nav-pill" data-tab="reports" type="button">Ewidencja</button>
+          <button class="nav-pill" data-tab="overtime" type="button">Nadgodziny</button>
+          <button class="nav-pill" data-tab="deadlines" type="button">Terminarz</button>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <span id="globalNgChip" class="chip green mono">NG +0h</span>
+        <button id="cloudPullBtn" class="btn btn-outline btn-sm hidden" type="button" title="Pobierz najnowszą wersję z chmury">↓ Pobierz</button>
+        <button id="cloudPushBtn" class="btn btn-green btn-sm hidden" type="button" title="Zaszyfruj i wyślij zmiany na Androida">↑ Wyślij (E2EE)</button>
+        <button id="exportEncBtn" class="btn btn-outline btn-sm" type="button" title="Pobierz zaszyfrowaną kopię JSON">Eksport JSON</button>
+        <button id="appThemeBtn" class="btn btn-outline btn-sm" type="button" title="Zmień motyw">☀ / ☾</button>
+        <button id="logoutWipeBtn" class="btn btn-danger btn-sm" type="button">Wyloguj i wyczyść</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div id="appToast" class="status-toast hidden"></div>
+
+      <!-- ZAKŁADKA 1: KALENDARZ -->
+      <section id="tab-calendar">
+        <div class="cal-toolbar">
+          <div class="month-nav">
+            <button id="prevMonthBtn" class="btn btn-outline btn-sm" type="button">◀</button>
+            <div id="monthTitle" class="month-title">Grudzień 2026</div>
+            <button id="nextMonthBtn" class="btn btn-outline btn-sm" type="button">▶</button>
+            <button id="todayBtn" class="btn btn-outline btn-sm" type="button">Dziś</button>
+          </div>
+          <div class="cal-meta">
+            <span id="monthServiceChip" class="chip">Służba: 0h / norma 160h</span>
+            <span id="monthEarnedChip" class="chip red">W tym mies. NG: 0h</span>
+          </div>
+        </div>
+        <div class="cal-grid-wrap">
+          <div class="dow-row">
+            <div class="dow-cell">Pon.</div>
+            <div class="dow-cell">Wt.</div>
+            <div class="dow-cell">Śr.</div>
+            <div class="dow-cell">Czw.</div>
+            <div class="dow-cell">Pt.</div>
+            <div class="dow-cell sat">Sob.</div>
+            <div class="dow-cell sun">Niedz.</div>
+          </div>
+          <div id="calendarGrid" class="days-grid"></div>
+        </div>
+      </section>
+
+      <!-- ZAKŁADKA 2: EWIDENCJA -->
+      <section id="tab-reports" class="hidden">
+        <div id="reportsKpiGrid" class="kpi-grid"></div>
+        <div class="split-2">
+          <div class="card">
+            <h3>Pule urlopowe (Ustawa o Policji)</h3>
+            <div id="leavePoolsBox"></div>
+          </div>
+          <div class="card">
+            <h3 id="yearlyTableHeading">Zestawienie roczne nadgodzin</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Miesiąc</th>
+                  <th class="num">Wyprac.</th>
+                  <th class="num">Odebr.</th>
+                  <th class="num">Ekw.</th>
+                  <th class="num">Saldo</th>
+                </tr>
+              </thead>
+              <tbody id="yearlyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZAKŁADKA 3: NADGODZINY -->
+      <section id="tab-overtime" class="hidden">
+        <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div>
+            <div class="kpi-label">Aktualne saldo nadgodzin (1:1) i szacowany ekwiwalent (art. 33 — 1/172)</div>
+            <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
+              <span id="otBigBalance" class="kpi-value mono">+0h</span>
+              <span id="otBigEquiv" style="font-size:18px;font-weight:800;color:var(--gold)">0,00 zł brutto</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="otPayoutResetBtn" class="btn btn-gold" type="button">Wypłać i wyzeruj saldo</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Rejestr nadgodzin</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th class="num">Wypracowane</th>
+                <th class="num">Odebrane</th>
+                <th class="num">Ekwiwalent</th>
+                <th>Notatka</th>
+              </tr>
+            </thead>
+            <tbody id="overtimeRegisterBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ZAKŁADKA 4: TERMINARZ -->
+      <section id="tab-deadlines" class="hidden">
+        <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <h2 style="margin:0 0 4px">Terminarz mundurowy</h2>
+            <div style="font-size:12px;color:var(--text-muted)">Badania okresowe, testy sprawnościowe, strzelania, umundurowanie, szkolenia.</div>
+          </div>
+          <button id="addDeadlineBtn" class="btn btn-primary btn-sm" type="button">+ Nowy termin</button>
+        </div>
+        <div id="deadlinesList" style="display:grid;gap:10px"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDYCJI DNIA ==================== -->
+  <div id="dayModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalDateTitle">2026-12-03</h3>
+          <div id="modalDateSub" style="font-size:12px;color:var(--text-muted)">Edycja wpisu służby</div>
+        </div>
+        <button id="closeDayModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="mShiftSelect">Szablon zmiany</label>
+        <select id="mShiftSelect"></select>
+      </div>
+      <div class="field">
+        <label for="mLeaveSelect">Urlop / Odbiór / Wolne</label>
+        <select id="mLeaveSelect"></select>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="mEarnedH">Wypracowane NG [godz.]</label>
+          <input id="mEarnedH" type="number" step="0.5" min="0" max="48" />
+        </div>
+        <div class="field">
+          <label for="mTakenH">Odebrane NG [godz.]</label>
+          <input id="mTakenH" type="number" step="0.5" min="0" max="48" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="mPaidH">Wypłacony ekwiwalent [godz.]</label>
+        <input id="mPaidH" type="number" step="0.5" min="0" max="1000" />
+      </div>
+      <div class="field">
+        <label for="mNote">Notatka dnia</label>
+        <input id="mNote" type="text" maxlength="500" placeholder="np. Konwój, RTO-57/25, 1/3 zaległ" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="clearDayBtn" class="btn btn-danger btn-sm" type="button">Wyczyść dzień</button>
+        <div style="display:flex;gap:8px">
+          <button id="cancelDayBtn" class="btn btn-outline btn-sm" type="button">Anuluj</button>
+          <button id="saveDayBtn" class="btn btn-primary btn-sm" type="button">Zapisz zmiany</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NOWEGO TERMINU ==================== -->
+  <div id="deadlineModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Nowy termin służbowy</h3>
+        <button id="closeDlModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label for="dlTitle">Nazwa terminu</label>
+        <input id="dlTitle" type="text" placeholder="np. Badania okresowe MSWiA" />
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="dlDate">Data (RRRR-MM-DD)</label>
+          <input id="dlDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="dlCat">Kategoria</label>
+          <select id="dlCat">
+            <option value="MEDICAL">Badania lekarskie</option>
+            <option value="FITNESS">Test sprawności</option>
+            <option value="SHOOTING">Strzelanie / egzamin</option>
+            <option value="UNIFORM">Umundurowanie</option>
+            <option value="TRAINING">Szkolenie</option>
+            <option value="OTHER">Inny termin</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dlNotes">Notatki (opcjonalnie)</label>
+        <input id="dlNotes" type="text" placeholder="np. Gabinet 14, na czczo" />
+      </div>
+      <div class="modal-actions" style="justify-content:flex-end">
+        <button id="cancelDlBtn" class="btn btn-outline btn-sm" type="button">Anuluj</button>
+        <button id="saveDlBtn" class="btn btn-primary btn-sm" type="button">Dodaj termin</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MONTHS_PL = [
+    'Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec',
+    'Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'
+  ];
+
+  const LEAVE_TYPES = {
+    NONE: { label: '— Brak —', badge: '', color: '#64748b' },
+    VACATION_CURRENT: { label: 'Urlop wypoczynkowy bieżący', badge: 'Urlop', color: '#16a34a' },
+    VACATION_CARRYOVER: { label: 'Urlop wypoczynkowy zaległy', badge: 'Zaległy', color: '#15803d' },
+    VACATION_ADDITIONAL: { label: 'Urlop dodatkowy (staż / wiek)', badge: 'Dodatk.', color: '#0d9488' },
+    VACATION_ON_DEMAND: { label: 'Urlop na żądanie (UŻ)', badge: 'UŻ', color: '#059669' },
+    OVERTIME_DAY_OFF: { label: 'Dzień wolny za nadgodziny', badge: 'Odbiór', color: '#65a30d' },
+    CHILDCARE: { label: 'Opieka nad dzieckiem (art. 188)', badge: 'Opieka', color: '#0284c7' },
+    SPECIAL_OCCASIONAL: { label: 'Urlop okolicznościowy', badge: 'Okolicz.', color: '#6366f1' },
+    REWARD_LEAVE: { label: 'Urlop nagrodowy', badge: 'Nagrod.', color: '#8b5cf6' },
+    BLOOD_DONATION: { label: 'Krwiodawstwo (HDK)', badge: 'HDK', color: '#e11d48' },
+    SICK_80: { label: 'Zwolnienie lekarskie L4 (80%)', badge: 'L4 80%', color: '#ea580c' },
+    SICK_100: { label: 'Zwolnienie lekarskie L4 (100%)', badge: 'L4 100%', color: '#dc2626' },
+    DELEGATION: { label: 'Delegacja służbowa', badge: 'Deleg.', color: '#0369a1' }
+  };
+
+  const DEFAULT_TEMPLATES = [
+    { id: 's_7_15', name: '7-15', startMinutes: 420, endMinutes: 900, durationMinutes: 480, colorHex: 0xFF2196F3 },
+    { id: 's_730_1530', name: '7:30-15:30', startMinutes: 450, endMinutes: 930, durationMinutes: 480, colorHex: 0xFF1E88E5 },
+    { id: 's_6_14', name: '6-14', startMinutes: 360, endMinutes: 840, durationMinutes: 480, colorHex: 0xFF0284C7 },
+    { id: 's_5_13', name: '5-13', startMinutes: 300, endMinutes: 780, durationMinutes: 480, colorHex: 0xFF0369A1 },
+    { id: 's_12_20', name: '12-20', startMinutes: 720, endMinutes: 1200, durationMinutes: 480, colorHex: 0xFFD946EF },
+    { id: 's_14_22', name: '14-22', startMinutes: 840, endMinutes: 1320, durationMinutes: 480, colorHex: 0xFF9333EA },
+    { id: 's_22_6', name: '22-6', startMinutes: 1320, endMinutes: 360, durationMinutes: 480, colorHex: 0xFF312E81 },
+    { id: 's_12_day', name: '12h Dzień', startMinutes: 420, endMinutes: 1140, durationMinutes: 720, colorHex: 0xFF0F766E },
+    { id: 's_12_night', name: '12h Noc', startMinutes: 1140, endMinutes: 420, durationMinutes: 720, colorHex: 0xFF1E1B4B },
+    { id: 's_24h', name: '24h', startMinutes: 480, endMinutes: 480, durationMinutes: 1440, colorHex: 0xFFB45309 }
+  ];
+
+  // ---------- CRYPTO E2EE (100% zgodne bajt-w-bajt z Android SluzbaCrypto!) ----------
+  const te = new TextEncoder();
+  const td = new TextDecoder();
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function bytesToB64(bytes) {
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  async function deriveAesKey(password, saltBytes, iterations) {
+    const baseKey = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
+
+  async function encryptBackupWithPassword(plainJson, password) {
+    if (!password || password.length < 4) throw new Error('Hasło Sejfu musi mieć co najmniej 4 znaki.');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const iterations = 120000;
+    const key = await deriveAesKey(password, salt, iterations);
+    const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, te.encode(plainJson));
+    return JSON.stringify({
+      format: 'SLUZBAPRO_ENC_BACKUP_V1',
+      kdf: 'PBKDF2WithHmacSHA256',
+      iterations,
+      salt: bytesToB64(salt),
+      iv: bytesToB64(iv),
+      data: bytesToB64(new Uint8Array(cipherBuf))
+    }, null, 2);
+  }
+
+  async function decryptBackupWithPassword(envelopeText, password) {
+    const root = JSON.parse(envelopeText.replace(/^\uFEFF/, ''));
+    if (root.format !== 'SLUZBAPRO_ENC_BACKUP_V1') throw new Error('Nieprawidłowy format zaszyfrowanej kopii.');
+    const iterations = Math.min(600000, Math.max(10000, Number(root.iterations || 120000)));
+    const salt = b64ToBytes(root.salt);
+    const iv = b64ToBytes(root.iv);
+    const data = b64ToBytes(root.data);
+    const key = await deriveAesKey(password, salt, iterations);
+    try {
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, data);
+      return td.decode(plainBuf);
+    } catch {
+      throw new Error('Nieprawidłowe hasło Sejfu E2EE lub uszkodzony plik.');
+    }
+  }
+
+  // ---------- SUPABASE REST + AUTH CLIENT (Zero-Knowledge) ----------
+  async function supabaseSignIn(url, anonKey, email, password) {
+    const base = url.trim().replace(/\/+$/, '');
+    if (!base.startsWith('https://')) throw new Error('Adres Supabase musi zaczynać się od https://');
+    const resp = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: anonKey.trim(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim(), password })
+    });
+    const text = await resp.text();
+    if (!resp.ok) {
+      let msg = '';
+      try { const j = JSON.parse(text); msg = j.error_description || j.msg || j.message || ''; } catch {}
+      throw new Error(`Logowanie nie powiodło się (${resp.status}): ${msg || 'sprawdź dane logowania'}`);
+    }
+    const root = JSON.parse(text);
+    return { accessToken: root.access_token, userId: root.user.id, email: root.user.email || email.trim() };
+  }
+
+  async function supabasePullVault(url, anonKey, session) {
+    const base = url.trim().replace(/\/+$/, '');
+    const resp = await fetch(
+      `${base}/rest/v1/sluzbapro_vault?user_id=eq.${encodeURIComponent(session.userId)}&select=encrypted_payload,updated_at,revision&limit=1`,
+      {
+        headers: {
+          apikey: anonKey.trim(),
+          Authorization: `Bearer ${session.accessToken}`,
+          Accept: 'application/json'
+        }
+      }
+    );
+    if (!resp.ok) throw new Error(`Błąd pobierania sejfu (${resp.status})`);
+    const rows = await resp.json();
+    return rows.length > 0 ? rows[0] : null;
+  }
+
+  async function supabasePushVault(url, anonKey, session, encryptedPayload, nextRevision) {
+    const base = url.trim().replace(/\/+$/, '');
+    const nowIso = new Date().toISOString();
+    const resp = await fetch(`${base}/rest/v1/sluzbapro_vault?on_conflict=user_id`, {
+      method: 'POST',
+      headers: {
+        apikey: anonKey.trim(),
+        Authorization: `Bearer ${session.accessToken}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        user_id: session.userId,
+        encrypted_payload: encryptedPayload,
+        updated_at: nowIso,
+        revision: nextRevision
+      })
+    });
+    if (!resp.ok) throw new Error(`Błąd zapisu sejfu (${resp.status})`);
+    return { revision: nextRevision, updated_at: nowIso };
+  }
+
+  // ---------- LOGIKA USTAWY O POLICJI & ŚWIĘTA ----------
+  function easterSunday(year) {
+    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  function isoDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDays(d, n) {
+    const c = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    return c;
+  }
+
+  function polishHolidays(year) {
+    const map = {};
+    const put = (m, d, name) => { map[`${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`] = name; };
+    put(1, 1, 'Nowy Rok');
+    put(1, 6, 'Trzech Króli');
+    put(5, 1, 'Święto Pracy');
+    put(5, 3, 'Konstytucji 3 Maja');
+    put(8, 15, 'Wniebowzięcie NMP');
+    put(11, 1, 'Wszystkich Świętych');
+    put(11, 11, 'Święto Niepodległości');
+    if (year >= 2025) put(12, 24, 'Wigilia');
+    put(12, 25, 'Boże Narodzenie I');
+    put(12, 26, 'Boże Narodzenie II');
+    const easter = easterSunday(year);
+    map[isoDate(easter)] = 'Wielkanoc';
+    map[isoDate(addDays(easter, 1))] = 'Poniedziałek Wielk.';
+    map[isoDate(addDays(easter, 49))] = 'Zielone Świątki';
+    map[isoDate(addDays(easter, 60))] = 'Boże Ciało';
+    return map;
+  }
+
+  function fmtHours(mins, signed = false) {
+    const sign = mins < 0 ? '-' : (signed && mins > 0 ? '+' : '');
+    const abs = Math.abs(mins);
+    const h = Math.floor(abs / 60);
+    const m = abs % 60;
+    return m === 0 ? `${sign}${h}h` : `${sign}${h}h ${m}m`;
+  }
+
+  function fmtClock(min) {
+    const safe = ((min % 1440) + 1440) % 1440;
+    return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
+  }
+
+  function argbToCss(hexNum) {
+    if (typeof hexNum === 'string' && hexNum.startsWith('#')) return hexNum;
+    const n = Number(hexNum || 0xFF2196F3) & 0xFFFFFF;
+    return '#' + n.toString(16).padStart(6, '0');
+  }
+
+  function fmtPln(v) {
+    return `${Number(v || 0).toFixed(2).replace('.', ',')} zł`;
+  }
+
+  function additionalLeaveRecommendation(years, age) {
+    let byYears = 0;
+    if (years >= 25) byYears = 13;
+    else if (years >= 20) byYears = 9;
+    else if (years >= 15) byYears = 5;
+    let byAge = 0;
+    if (years >= 10) {
+      if (age >= 55) byAge = 13;
+      else if (age >= 45) byAge = 9;
+      else if (age >= 40) byAge = 5;
+    }
+    return Math.max(byYears, byAge);
+  }
+
+  // ---------- STAN APLIKACJI (WYŁĄCZNIE W PAMIĘCI RAM!) ----------
+  let appDb = null; // { schemaVersion, settings, templates, entriesMap, deadlines, rotations }
+  let activeYear = new Date().getFullYear();
+  let activeMonth = new Date().getMonth(); // 0..11
+  let editingDateIso = null;
+  let cloudCtx = null; // { url, anonKey, session, vaultPass, revision } — ZERO zapisu haseł!
+
+  function normalizeDb(raw) {
+    const settings = Object.assign({
+      dailyNormHours: 8,
+      serviceYears: 5,
+      officerAge: 35,
+      baseVacationDays: 26,
+      carryoverVacationDays: 0,
+      additionalVacationManualOverride: null,
+      openingOvertimeMinutes: 0,
+      monthlySalaryBrutto: 6500,
+      manualHourlyRate: null,
+      darkTheme: true
+    }, raw.settings || {});
+
+    const templates = (Array.isArray(raw.templates) && raw.templates.length > 0) ? raw.templates : DEFAULT_TEMPLATES.slice();
+    const entriesMap = {};
+    const arr = Array.isArray(raw.entries) ? raw.entries : Object.values(raw.entries || {});
+    for (const e of arr) {
+      if (e && e.dateIso) entriesMap[e.dateIso] = Object.assign({
+        dateIso: e.dateIso,
+        shiftTemplateId: null,
+        customShiftTitle: '',
+        leaveType: 'NONE',
+        overtimeEarnedMinutes: 0,
+        overtimeTakenMinutes: 0,
+        overtimePaidMinutes: 0,
+        note: ''
+      }, e);
+    }
+    return {
+      schemaVersion: raw.schemaVersion || 1,
+      settings,
+      templates,
+      entriesMap,
+      deadlines: Array.isArray(raw.deadlines) ? raw.deadlines.slice() : [],
+      rotations: Array.isArray(raw.rotations) ? raw.rotations.slice() : []
+    };
+  }
+
+  function serializeDbToAndroidJson(db) {
+    const entries = Object.values(db.entriesMap)
+      .filter(e => e.shiftTemplateId || e.customShiftTitle || (e.leaveType && e.leaveType !== 'NONE') || e.overtimeEarnedMinutes > 0 || e.overtimeTakenMinutes > 0 || e.overtimePaidMinutes > 0 || (e.note && e.note.trim()))
+      .sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+    return JSON.stringify({
+      schemaVersion: db.schemaVersion || 1,
+      settings: db.settings,
+      templates: db.templates,
+      entries,
+      deadlines: db.deadlines,
+      rotations: db.rotations
+    }, null, 2);
+  }
+
+  function effectiveTakenMin(e, normH) {
+    if (e.leaveType === 'OVERTIME_DAY_OFF') {
+      return e.overtimeTakenMinutes > 0 ? e.overtimeTakenMinutes : Math.round(normH * 60);
+    }
+    return e.overtimeTakenMinutes || 0;
+  }
+
+  function globalOvertimeBalanceMin(db) {
+    const normH = db.settings.dailyNormHours || 8;
+    let total = db.settings.openingOvertimeMinutes || 0;
+    for (const e of Object.values(db.entriesMap)) {
+      total += (e.overtimeEarnedMinutes || 0) - effectiveTakenMin(e, normH) - (e.overtimePaidMinutes || 0);
+    }
+    return total;
+  }
+
+  function hourlyRatePln(settings) {
+    if (settings.manualHourlyRate && settings.manualHourlyRate > 0) return settings.manualHourlyRate;
+    return (settings.monthlySalaryBrutto || 6500) / 172.0;
+  }
+
+  function calcMonthNormMin(year, monthIdx, normH) {
+    const holidays = polishHolidays(year);
+    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+    let workDays = 0;
+    let satHolidays = 0;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(year, monthIdx, day);
+      const dow = d.getDay(); // 0 Sun .. 6 Sat
+      const iso = isoDate(d);
+      const isHol = Boolean(holidays[iso]);
+      if (dow >= 1 && dow <= 5 && !isHol) workDays++;
+      if (dow === 6 && isHol) satHolidays++;
+    }
+    return Math.max(0, workDays - satHolidays) * Math.round(normH * 60);
+  }
+
+  // ---------- UI POMOCNICY ----------
+  const $ = id => document.getElementById(id);
+
+  function showToast(elId, msg, kind = '') {
+    const el = $(elId);
+    if (!msg) { el.classList.add('hidden'); return; }
+    el.textContent = msg;
+    el.className = `status-toast ${kind}`;
+    el.classList.remove('hidden');
+  }
+
+  function setTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (appDb) appDb.settings.darkTheme = dark;
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    setTheme(!isDark);
+  }
+
+  function enterApp(db, modeLabel) {
+    appDb = normalizeDb(db);
+    setTheme(appDb.settings.darkTheme !== false);
+    const now = new Date();
+    activeYear = now.getFullYear();
+    activeMonth = now.getMonth();
+
+    $('authView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('syncBadge').textContent = modeLabel;
+    $('cloudPullBtn').classList.toggle('hidden', !cloudCtx);
+    $('cloudPushBtn').classList.toggle('hidden', !cloudCtx);
+    showToast('appToast', '');
+    renderAll();
+  }
+
+  function logoutAndWipe() {
+    appDb = null;
+    cloudCtx = null;
+    editingDateIso = null;
+    $('sbPass').value = '';
+    $('vaultPass').value = '';
+    $('localFilePass').value = '';
+    $('appView').classList.add('hidden');
+    $('authView').classList.remove('hidden');
+    showToast('authToast', 'Wylogowano i wyczyszczono wszystkie dane oraz hasła z pamięci przeglądarki.', 'ok');
+  }
+
+  // ---------- RENDERING ----------
+  function renderAll() {
+    if (!appDb) return;
+    const bal = globalOvertimeBalanceMin(appDb);
+    const ngChip = $('globalNgChip');
+    ngChip.textContent = `NG ${fmtHours(bal, true)}`;
+    ngChip.className = `chip mono ${bal >= 0 ? 'green' : 'red'}`;
+
+    renderCalendar();
+    renderReports();
+    renderOvertime();
+    renderDeadlines();
+  }
+
+  function renderCalendar() {
+    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
+    const holidays = polishHolidays(activeYear);
+    const todayIso = isoDate(new Date());
+    $('monthTitle').textContent = `${MONTHS_PL[activeMonth]} ${activeYear}`;
+
+    const first = new Date(activeYear, activeMonth, 1);
+    const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
+    const leading = (first.getDay() + 6) % 7; // Mon=0 .. Sun=6
+    const totalCells = (leading + daysInMonth > 35) ? 42 : 35;
+    const gridStart = new Date(activeYear, activeMonth, 1 - leading);
+
+    let monthServiceMin = 0;
+    let monthEarnedMin = 0;
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < totalCells; i++) {
+      const d = addDays(gridStart, i);
+      const iso = isoDate(d);
+      const inMonth = d.getMonth() === activeMonth;
+      const dow = d.getDay();
+      const hol = holidays[iso];
+      const e = appDb.entriesMap[iso];
+      const tpl = e && e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
+
+      if (inMonth && e) {
+        if (tpl) monthServiceMin += tpl.durationMinutes;
+        else if (e.customShiftDurationMinutes) monthServiceMin += e.customShiftDurationMinutes;
+        if (e.overtimeEarnedMinutes > 0) {
+          monthServiceMin += e.overtimeEarnedMinutes;
+          monthEarnedMin += e.overtimeEarnedMinutes;
+        }
+      }
+
+      const cell = document.createElement('div');
+      cell.className = 'day-cell' + ((dow === 0 || dow === 6 || hol) ? ' weekend' : '') + (!inMonth ? ' other-month' : '');
+      cell.onclick = () => openDayModal(iso);
+
+      const top = document.createElement('div');
+      top.className = 'day-top';
+      const num = document.createElement('span');
+      num.className = 'day-num' + (iso === todayIso ? ' today' : '') + (dow === 0 || hol ? ' sun' : (dow === 6 ? ' sat' : ''));
+      num.textContent = d.getDate();
+      top.appendChild(num);
+      cell.appendChild(top);
+
+      if (hol && inMonth) {
+        const hDiv = document.createElement('div');
+        hDiv.className = 'day-holiday';
+        hDiv.textContent = hol;
+        cell.appendChild(hDiv);
+      } else if (e && e.note) {
+        const nDiv = document.createElement('div');
+        nDiv.className = 'day-note';
+        nDiv.textContent = e.note;
+        cell.appendChild(nDiv);
+      }
+
+      if (e && e.overtimeEarnedMinutes > 0) {
+        const b = document.createElement('div');
+        b.className = 'badge';
+        b.style.background = '#b91c1c';
+        b.textContent = `+${fmtHours(e.overtimeEarnedMinutes)} NG`;
+        cell.appendChild(b);
+      }
+
+      if (e && e.leaveType && e.leaveType !== 'NONE') {
+        const lt = LEAVE_TYPES[e.leaveType] || LEAVE_TYPES.VACATION_CURRENT;
+        const b = document.createElement('div');
+        b.className = 'badge';
+        b.style.background = lt.color;
+        b.textContent = e.leaveType === 'OVERTIME_DAY_OFF'
+          ? `O -${fmtHours(effectiveTakenMin(e, appDb.settings.dailyNormHours || 8))}`
+          : lt.badge;
+        cell.appendChild(b);
+      } else if (e && e.overtimeTakenMinutes > 0) {
+        const b = document.createElement('div');
+        b.className = 'badge';
+        b.style.background = '#65a30d';
+        b.textContent = `O -${fmtHours(e.overtimeTakenMinutes)}`;
+        cell.appendChild(b);
+      }
+
+      if (e && e.overtimePaidMinutes > 0) {
+        const b = document.createElement('div');
+        b.className = 'badge';
+        b.style.background = '#d97706';
+        b.textContent = `EKW ${fmtHours(e.overtimePaidMinutes)}`;
+        cell.appendChild(b);
+      }
+
+      if (tpl || (e && e.customShiftTitle)) {
+        const b = document.createElement('div');
+        b.className = 'badge';
+        b.style.background = tpl ? argbToCss(tpl.colorHex) : argbToCss(e.customShiftColorHex || 0xFF2196F3);
+        const title = tpl ? tpl.name : e.customShiftTitle;
+        const times = tpl ? `${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)}` : '';
+        b.innerHTML = `${escapeHtml(title)}${times ? `<small>${times}</small>` : ''}`;
+        cell.appendChild(b);
+      }
+
+      frag.appendChild(cell);
+    }
+
+    const grid = $('calendarGrid');
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+
+    const normMin = calcMonthNormMin(activeYear, activeMonth, appDb.settings.dailyNormHours || 8);
+    $('monthServiceChip').textContent = `Służba: ${fmtHours(monthServiceMin)} / norma ${fmtHours(normMin)}`;
+    const earnedEl = $('monthEarnedChip');
+    earnedEl.textContent = `W tym mies. NG: ${monthEarnedMin > 0 ? '+' + fmtHours(monthEarnedMin) : '0h'}`;
+    earnedEl.className = `chip ${monthEarnedMin > 0 ? 'red' : ''}`;
+  }
+
+  function renderReports() {
+    const s = appDb.settings;
+    const normH = s.dailyNormHours || 8;
+    const bal = globalOvertimeBalanceMin(appDb);
+    const rate = hourlyRatePln(s);
+    const estPln = Math.max(0, bal) / 60 * rate;
+
+    const yrPrefix = `${activeYear}-`;
+    let baseUsed = 0, carryUsed = 0, addUsed = 0, onDemandUsed = 0, childUsed = 0;
+    for (const e of Object.values(appDb.entriesMap)) {
+      if (!e.dateIso.startsWith(yrPrefix)) continue;
+      if (e.leaveType === 'VACATION_CURRENT') baseUsed++;
+      if (e.leaveType === 'VACATION_ON_DEMAND') { baseUsed++; onDemandUsed++; }
+      if (e.leaveType === 'VACATION_CARRYOVER') carryUsed++;
+      if (e.leaveType === 'VACATION_ADDITIONAL') addUsed++;
+      if (e.leaveType === 'CHILDCARE') childUsed++;
+    }
+    const addEnt = s.additionalVacationManualOverride != null
+      ? s.additionalVacationManualOverride
+      : additionalLeaveRecommendation(s.serviceYears || 5, s.officerAge || 35);
+    const baseRem = Math.max(0, (s.baseVacationDays || 26) - baseUsed);
+    const carryRem = Math.max(0, (s.carryoverVacationDays || 0) - carryUsed);
+    const addRem = Math.max(0, addEnt - addUsed);
+    const totalVacRem = baseRem + carryRem + addRem;
+
+    $('reportsKpiGrid').innerHTML = `
+      <div class="card">
+        <div class="kpi-label">Saldo nadgodzin (1:1)</div>
+        <div class="kpi-value mono" style="color:${bal >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(bal, true)}</div>
+        <div class="kpi-sub">≈ ${(bal / 60 / normH).toFixed(2)} dni wg normy ${normH}h</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Szacowany ekwiwalent (art. 33 — 1/172)</div>
+        <div class="kpi-value mono" style="color:var(--gold)">${fmtPln(estPln)}</div>
+        <div class="kpi-sub">Stawka: ${fmtPln(rate)} / h brutto</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Urlop wypoczynkowy pozostały (${activeYear})</div>
+        <div class="kpi-value" style="color:var(--primary)">${totalVacRem} dni</div>
+        <div class="kpi-sub">Bieżący: ${baseRem} • Zaległy: ${carryRem} • Dodatk.: ${addRem}</div>
+      </div>
+    `;
+
+    const poolRow = (label, used, total, color) => {
+      const rem = Math.max(0, total - used);
+      const pct = total > 0 ? Math.min(100, Math.round(used / total * 100)) : 0;
+      return `
+        <div class="progress-item">
+          <div class="progress-head"><span>${label}</span><strong style="color:${color}">${rem} / ${total} d</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>`;
+    };
+    $('leavePoolsBox').innerHTML =
+      poolRow(`Urlop bieżący (w tym UŻ: ${onDemandUsed}/4)`, baseUsed, s.baseVacationDays || 26, '#16a34a') +
+      poolRow('Urlop zaległy', carryUsed, s.carryoverVacationDays || 0, '#15803d') +
+      poolRow(`Urlop dodatkowy (staż ${s.serviceYears} l. / wiek ${s.officerAge} l.)`, addUsed, addEnt, '#0d9488') +
+      poolRow('Opieka nad dzieckiem (art. 188)', childUsed, 2, '#0284c7');
+
+    $('yearlyTableHeading').textContent = `Zestawienie roczne nadgodzin (${activeYear})`;
+    let cum = s.openingOvertimeMinutes || 0;
+    const rowsHtml = MONTHS_PL.map((mName, idx) => {
+      const pfx = `${activeYear}-${String(idx + 1).padStart(2, '0')}-`;
+      let earned = 0, taken = 0, paid = 0;
+      for (const e of Object.values(appDb.entriesMap)) {
+        if (!e.dateIso.startsWith(pfx)) continue;
+        earned += e.overtimeEarnedMinutes || 0;
+        taken += effectiveTakenMin(e, normH);
+        paid += e.overtimePaidMinutes || 0;
+      }
+      cum += earned - taken - paid;
+      return `
+        <tr class="${idx === activeMonth ? 'current-row' : ''}">
+          <td><strong>${mName}</strong></td>
+          <td class="num">${fmtHours(earned)}</td>
+          <td class="num">${fmtHours(taken)}</td>
+          <td class="num" style="color:var(--gold)">${fmtHours(paid)}</td>
+          <td class="num" style="font-weight:700;color:${cum >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(cum, true)}</td>
+        </tr>`;
+    }).join('');
+    $('yearlyTableBody').innerHTML = rowsHtml;
+  }
+
+  function renderOvertime() {
+    const normH = appDb.settings.dailyNormHours || 8;
+    const bal = globalOvertimeBalanceMin(appDb);
+    const rate = hourlyRatePln(appDb.settings);
+    $('otBigBalance').textContent = fmtHours(bal, true);
+    $('otBigBalance').style.color = bal >= 0 ? 'var(--green)' : 'var(--red)';
+    $('otBigEquiv').textContent = `${fmtPln(Math.max(0, bal) / 60 * rate)} brutto`;
+    $('otPayoutResetBtn').disabled = bal <= 0;
+
+    const list = Object.values(appDb.entriesMap)
+      .filter(e => e.overtimeEarnedMinutes > 0 || e.overtimeTakenMinutes > 0 || e.overtimePaidMinutes > 0 || e.leaveType === 'OVERTIME_DAY_OFF')
+      .sort((a, b) => b.dateIso.localeCompare(a.dateIso));
+
+    $('overtimeRegisterBody').innerHTML = list.length === 0
+      ? `<tr><td colspan="5" style="color:var(--text-muted);text-align:center;padding:20px">Brak wpisów nadgodzin. Kliknij dowolny dzień w Kalendarzu, aby dodać.</td></tr>`
+      : list.map(e => `
+          <tr style="cursor:pointer" data-edit-iso="${e.dateIso}">
+            <td class="mono"><strong>${e.dateIso}</strong></td>
+            <td class="num" style="color:var(--red)">${e.overtimeEarnedMinutes > 0 ? '+' + fmtHours(e.overtimeEarnedMinutes) : '—'}</td>
+            <td class="num" style="color:var(--green)">${effectiveTakenMin(e, normH) > 0 ? '-' + fmtHours(effectiveTakenMin(e, normH)) : '—'}</td>
+            <td class="num" style="color:var(--gold)">${e.overtimePaidMinutes > 0 ? fmtHours(e.overtimePaidMinutes) : '—'}</td>
+            <td>${escapeHtml(e.note || (e.leaveType === 'OVERTIME_DAY_OFF' ? 'Dzień wolny za NG' : ''))}</td>
+          </tr>`).join('');
+
+    $('overtimeRegisterBody').querySelectorAll('tr[data-edit-iso]').forEach(tr => {
+      tr.onclick = () => openDayModal(tr.getAttribute('data-edit-iso'));
+    });
+  }
+
+  function renderDeadlines() {
+    const box = $('deadlinesList');
+    const sorted = appDb.deadlines.slice().sort((a, b) => Number(a.completed) - Number(b.completed) || a.dueDateIso.localeCompare(b.dueDateIso));
+    if (sorted.length === 0) {
+      box.innerHTML = `<div class="card" style="color:var(--text-muted)">Brak zaplanowanych terminów. Kliknij „+ Nowy termin”.</div>`;
+      return;
+    }
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    box.innerHTML = sorted.map(dl => {
+      const due = new Date(dl.dueDateIso + 'T00:00:00');
+      const diff = Math.round((due - today) / 86400000);
+      const badge = dl.completed ? 'WYKONANE' : (diff < 0 ? `PO TERMINIE (${-diff} d)` : (diff === 0 ? 'DZISIAJ!' : `Za ${diff} dni`));
+      const badgeCls = dl.completed ? 'green' : (diff <= 14 ? 'red' : 'gold');
+      return `
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <input type="checkbox" ${dl.completed ? 'checked' : ''} data-dl-toggle="${escapeHtml(dl.id)}" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer" />
+            <div>
+              <div style="font-weight:700;${dl.completed ? 'text-decoration:line-through;opacity:0.6' : ''}">${escapeHtml(dl.title)}</div>
+              <div style="font-size:12px;color:var(--text-muted)">${dl.dueDateIso}${dl.notes ? ' • ' + escapeHtml(dl.notes) : ''}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="chip ${badgeCls}">${badge}</span>
+            <button class="btn btn-danger btn-sm" type="button" data-dl-del="${escapeHtml(dl.id)}">Usuń</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    box.querySelectorAll('[data-dl-toggle]').forEach(cb => {
+      cb.onchange = () => {
+        const id = cb.getAttribute('data-dl-toggle');
+        appDb.deadlines = appDb.deadlines.map(d => d.id === id ? Object.assign({}, d, { completed: !d.completed }) : d);
+        renderDeadlines();
+        markDirtyHint();
+      };
+    });
+    box.querySelectorAll('[data-dl-del]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.getAttribute('data-dl-del');
+        appDb.deadlines = appDb.deadlines.filter(d => d.id !== id);
+        renderDeadlines();
+        markDirtyHint();
+      };
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function markDirtyHint() {
+    if (cloudCtx) {
+      showToast('appToast', 'Wprowadzono zmiany lokalnie — kliknij „↑ Wyślij (E2EE)”, aby zsynchronizować z Androidem.');
+    }
+  }
+
+  // ---------- MODAL DNIA ----------
+  function openDayModal(iso) {
+    editingDateIso = iso;
+    const e = appDb.entriesMap[iso] || { dateIso: iso, shiftTemplateId: null, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
+    const hol = polishHolidays(Number(iso.slice(0, 4)))[iso];
+    $('modalDateTitle').textContent = iso;
+    $('modalDateSub').textContent = hol ? `Święto: ${hol}` : 'Edycja wpisu służby';
+
+    $('mShiftSelect').innerHTML = `<option value="">— Brak zmiany —</option>` +
+      appDb.templates.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)})</option>`).join('');
+    $('mShiftSelect').value = e.shiftTemplateId || '';
+
+    $('mLeaveSelect').innerHTML = Object.entries(LEAVE_TYPES)
+      .map(([k, v]) => `<option value="${k}">${escapeHtml(v.label)}</option>`).join('');
+    $('mLeaveSelect').value = e.leaveType || 'NONE';
+
+    $('mEarnedH').value = e.overtimeEarnedMinutes ? (e.overtimeEarnedMinutes / 60) : '';
+    $('mTakenH').value = e.overtimeTakenMinutes ? (e.overtimeTakenMinutes / 60) : '';
+    $('mPaidH').value = e.overtimePaidMinutes ? (e.overtimePaidMinutes / 60) : '';
+    $('mNote').value = e.note || '';
+    $('dayModal').classList.remove('hidden');
+  }
+
+  function closeDayModal() {
+    $('dayModal').classList.add('hidden');
+    editingDateIso = null;
+  }
+
+  // ---------- ZDARZENIA ----------
+  $('authThemeBtn').onclick = toggleTheme;
+  $('appThemeBtn').onclick = toggleTheme;
+  $('logoutWipeBtn').onclick = logoutAndWipe;
+
+  $('tabCloudBtn').onclick = () => {
+    $('tabCloudBtn').classList.add('active');
+    $('tabFileBtn').classList.remove('active');
+    $('cloudLoginForm').classList.remove('hidden');
+    $('fileLoginPanel').classList.add('hidden');
+  };
+  $('tabFileBtn').onclick = () => {
+    $('tabFileBtn').classList.add('active');
+    $('tabCloudBtn').classList.remove('active');
+    $('fileLoginPanel').classList.remove('hidden');
+    $('cloudLoginForm').classList.add('hidden');
+  };
+
+  // Opcjonalnie wczytaj zapamiętany URL/AnonKey (nigdy hasła!)
+  try {
+    const savedUrl = localStorage.getItem('sluzbapro_sb_url');
+    const savedKey = localStorage.getItem('sluzbapro_sb_key');
+    const savedEmail = localStorage.getItem('sluzbapro_sb_email');
+    if (savedUrl) { $('sbUrl').value = savedUrl; $('rememberEndpoint').checked = true; }
+    if (savedKey) $('sbKey').value = savedKey;
+    if (savedEmail) $('sbEmail').value = savedEmail;
+  } catch {}
+
+  $('cloudLoginForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const url = $('sbUrl').value.trim();
+    const anonKey = $('sbKey').value.trim();
+    const email = $('sbEmail').value.trim();
+    const pass = $('sbPass').value;
+    const vaultPass = $('vaultPass').value;
+
+    if (!url || !anonKey || !email || !pass || vaultPass.length < 4) {
+      showToast('authToast', 'Uzupełnij wszystkie pola (Hasło Sejfu min. 4 znaki).', 'err');
+      return;
+    }
+    try {
+      if ($('rememberEndpoint').checked) {
+        localStorage.setItem('sluzbapro_sb_url', url);
+        localStorage.setItem('sluzbapro_sb_key', anonKey);
+        localStorage.setItem('sluzbapro_sb_email', email);
+      } else {
+        localStorage.removeItem('sluzbapro_sb_url');
+        localStorage.removeItem('sluzbapro_sb_key');
+        localStorage.removeItem('sluzbapro_sb_email');
+      }
+    } catch {}
+
+    $('cloudLoginBtn').disabled = true;
+    showToast('authToast', 'Logowanie i odszyfrowywanie Sejfu AES-256-GCM...');
+    try {
+      const session = await supabaseSignIn(url, anonKey, email, pass);
+      const snap = await supabasePullVault(url, anonKey, session);
+      if (!snap) {
+        cloudCtx = { url, anonKey, session, vaultPass, revision: 0 };
+        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `Chmura E2EE (${email}) • Nowy sejf`);
+        showToast('appToast', 'Połączono z chmurą! Brak jeszcze zapisanego sejfu — dodaj wpisy lub wyślij bazę z Androida.', 'ok');
+      } else {
+        const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, vaultPass);
+        cloudCtx = { url, anonKey, session, vaultPass, revision: Number(snap.revision || 1) };
+        enterApp(JSON.parse(plainJson), `Chmura E2EE (${email}) • rev #${cloudCtx.revision}`);
+        showToast('appToast', `Odszyfrowano Sejf E2EE z chmury (rewizja #${cloudCtx.revision}).`, 'ok');
+      }
+    } catch (err) {
+      showToast('authToast', err.message || 'Błąd połączenia z chmurą.', 'err');
+    } finally {
+      $('cloudLoginBtn').disabled = false;
+    }
+  };
+
+  $('openLocalFileBtn').onclick = async () => {
+    const file = $('localFileInput').files[0];
+    if (!file) { showToast('authToast', 'Wybierz plik .json z dysku.', 'err'); return; }
+    if (file.size > 10 * 1024 * 1024) { showToast('authToast', 'Plik przekracza limit 10 MB.', 'err'); return; }
+    try {
+      const raw = await file.text();
+      const parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
+      let plainObj = parsed;
+      if (parsed.format === 'SLUZBAPRO_ENC_BACKUP_V1') {
+        const pass = $('localFilePass').value;
+        if (!pass) { showToast('authToast', 'Ten plik jest zaszyfrowany — wpisz hasło kopii powyżej.', 'err'); return; }
+        const decrypted = await decryptBackupWithPassword(raw, pass);
+        plainObj = JSON.parse(decrypted);
+      }
+      cloudCtx = null;
+      enterApp(plainObj, `Plik lokalny: ${file.name}`);
+    } catch (err) {
+      showToast('authToast', err.message || 'Nie udało się wczytać pliku.', 'err');
+    }
+  };
+
+  $('openDemoBtn').onclick = () => {
+    const now = new Date();
+    const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0');
+    cloudCtx = null;
+    enterApp({
+      schemaVersion: 1,
+      settings: { dailyNormHours: 8, serviceYears: 12, officerAge: 36, baseVacationDays: 26, carryoverVacationDays: 3, openingOvertimeMinutes: 600, monthlySalaryBrutto: 7200, darkTheme: true },
+      templates: DEFAULT_TEMPLATES,
+      entries: [
+        { dateIso: `${y}-${m}-01`, shiftTemplateId: 's_730_1530', overtimeEarnedMinutes: 300, note: 'Zabezpieczenie' },
+        { dateIso: `${y}-${m}-02`, shiftTemplateId: 's_730_1530' },
+        { dateIso: `${y}-${m}-03`, shiftTemplateId: 's_7_15' },
+        { dateIso: `${y}-${m}-04`, shiftTemplateId: 's_730_1530', overtimeTakenMinutes: 180, note: 'Odbiór 3h' },
+        { dateIso: `${y}-${m}-07`, shiftTemplateId: 's_12_20' },
+        { dateIso: `${y}-${m}-08`, shiftTemplateId: 's_22_6' },
+        { dateIso: `${y}-${m}-15`, leaveType: 'VACATION_CARRYOVER', note: '1/3 zaległy' },
+        { dateIso: `${y}-${m}-16`, leaveType: 'VACATION_CURRENT' },
+        { dateIso: `${y}-${m}-17`, leaveType: 'VACATION_CURRENT' }
+      ],
+      deadlines: [
+        { id: 'demo_1', title: 'Badania okresowe (MSWiA)', category: 'MEDICAL', dueDateIso: `${y}-${m}-28`, notes: 'Gabinet 12', completed: false },
+        { id: 'demo_2', title: 'Test sprawności fizycznej', category: 'FITNESS', dueDateIso: `${y + 1}-03-15`, notes: '', completed: false }
+      ]
+    }, 'Tryb Demo (podgląd Windows)');
+  };
+
+  // Nawigacja zakładek
+  document.querySelectorAll('.nav-pill').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-tab');
+      ['calendar', 'reports', 'overtime', 'deadlines'].forEach(t => {
+        $(`tab-${t}`).classList.toggle('hidden', t !== target);
+      });
+    };
+  });
+
+  $('prevMonthBtn').onclick = () => {
+    activeMonth--;
+    if (activeMonth < 0) { activeMonth = 11; activeYear--; }
+    renderAll();
+  };
+  $('nextMonthBtn').onclick = () => {
+    activeMonth++;
+    if (activeMonth > 11) { activeMonth = 0; activeYear++; }
+    renderAll();
+  };
+  $('todayBtn').onclick = () => {
+    const n = new Date();
+    activeYear = n.getFullYear();
+    activeMonth = n.getMonth();
+    renderAll();
+  };
+
+  // Zapis dnia
+  $('closeDayModalBtn').onclick = closeDayModal;
+  $('cancelDayBtn').onclick = closeDayModal;
+  $('clearDayBtn').onclick = () => {
+    if (!editingDateIso) return;
+    delete appDb.entriesMap[editingDateIso];
+    closeDayModal();
+    renderAll();
+    markDirtyHint();
+  };
+  $('saveDayBtn').onclick = () => {
+    if (!editingDateIso) return;
+    const prev = appDb.entriesMap[editingDateIso] || { dateIso: editingDateIso };
+    const next = Object.assign({}, prev, {
+      dateIso: editingDateIso,
+      shiftTemplateId: $('mShiftSelect').value || null,
+      leaveType: $('mLeaveSelect').value || 'NONE',
+      overtimeEarnedMinutes: Math.max(0, Math.round((Number($('mEarnedH').value) || 0) * 60)),
+      overtimeTakenMinutes: Math.max(0, Math.round((Number($('mTakenH').value) || 0) * 60)),
+      overtimePaidMinutes: Math.max(0, Math.round((Number($('mPaidH').value) || 0) * 60)),
+      note: $('mNote').value.trim()
+    });
+    appDb.entriesMap[editingDateIso] = next;
+    closeDayModal();
+    renderAll();
+    markDirtyHint();
+  };
+
+  // 1-klik Wypłać i wyzeruj saldo
+  $('otPayoutResetBtn').onclick = () => {
+    const bal = globalOvertimeBalanceMin(appDb);
+    if (bal <= 0) return;
+    if (!confirm(`Rozliczyć całe saldo (${fmtHours(bal)}) jako wypłacony ekwiwalent i wyzerować licznik NG?`)) return;
+    const todayIso = isoDate(new Date());
+    const cur = appDb.entriesMap[todayIso] || { dateIso: todayIso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
+    cur.overtimePaidMinutes = (cur.overtimePaidMinutes || 0) + bal;
+    cur.note = cur.note ? `${cur.note}; Wypłata ekwiwalentu — wyzerowanie salda` : 'Wypłata ekwiwalentu — wyzerowanie salda';
+    appDb.entriesMap[todayIso] = cur;
+    renderAll();
+    showToast('appToast', `Rozliczono ${fmtHours(bal)} jako ekwiwalent. Saldo NG = 0h.`, 'ok');
+  };
+
+  // Terminarz modal
+  $('addDeadlineBtn').onclick = () => {
+    $('dlTitle').value = '';
+    $('dlDate').value = isoDate(addDays(new Date(), 14));
+    $('dlNotes').value = '';
+    $('deadlineModal').classList.remove('hidden');
+  };
+  $('closeDlModalBtn').onclick = () => $('deadlineModal').classList.add('hidden');
+  $('cancelDlBtn').onclick = () => $('deadlineModal').classList.add('hidden');
+  $('saveDlBtn').onclick = () => {
+    const title = $('dlTitle').value.trim();
+    const due = $('dlDate').value;
+    if (!title || !due) return;
+    appDb.deadlines.push({
+      id: 'dl_' + Date.now().toString(36),
+      title,
+      category: $('dlCat').value,
+      dueDateIso: due,
+      notes: $('dlNotes').value.trim(),
+      completed: false
+    });
+    $('deadlineModal').classList.add('hidden');
+    renderDeadlines();
+    markDirtyHint();
+  };
+
+  // Synchronizacja z Chmurą E2EE (Push / Pull)
+  $('cloudPushBtn').onclick = async () => {
+    if (!cloudCtx || !appDb) return;
+    $('cloudPushBtn').disabled = true;
+    showToast('appToast', 'Szyfrowanie AES-256-GCM i wysyłanie do chmury...');
+    try {
+      const plain = serializeDbToAndroidJson(appDb);
+      const encrypted = await encryptBackupWithPassword(plain, cloudCtx.vaultPass);
+      const nextRev = (cloudCtx.revision || 0) + 1;
+      await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session, encrypted, nextRev);
+      cloudCtx.revision = nextRev;
+      $('syncBadge').textContent = `Chmura E2EE (${cloudCtx.session.email}) • rev #${nextRev}`;
+      showToast('appToast', `Zaszyfrowano i wysłano do chmury (rewizja #${nextRev})! Zmiany są gotowe do pobrania na Androidzie.`, 'ok');
+    } catch (err) {
+      showToast('appToast', err.message || 'Błąd wysyłania do chmury.', 'err');
+    } finally {
+      $('cloudPushBtn').disabled = false;
+    }
+  };
+
+  $('cloudPullBtn').onclick = async () => {
+    if (!cloudCtx) return;
+    $('cloudPullBtn').disabled = true;
+    showToast('appToast', 'Pobieranie i odszyfrowywanie najnowszej wersji z chmury...');
+    try {
+      const snap = await supabasePullVault(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session);
+      if (!snap) { showToast('appToast', 'Brak danych w chmurze.', 'err'); return; }
+      const plain = await decryptBackupWithPassword(snap.encrypted_payload, cloudCtx.vaultPass);
+      appDb = normalizeDb(JSON.parse(plain));
+      cloudCtx.revision = Number(snap.revision || 1);
+      $('syncBadge').textContent = `Chmura E2EE (${cloudCtx.session.email}) • rev #${cloudCtx.revision}`;
+      renderAll();
+      showToast('appToast', `Pobrano i odszyfrowano rewizję #${cloudCtx.revision} z chmury!`, 'ok');
+    } catch (err) {
+      showToast('appToast', err.message || 'Błąd pobierania z chmury.', 'err');
+    } finally {
+      $('cloudPullBtn').disabled = false;
+    }
+  };
+
+  // Eksport zaszyfrowanej kopii JSON (kompatybilnej z Androidem!)
+  $('exportEncBtn').onclick = async () => {
+    if (!appDb) return;
+    const pass = prompt('Podaj hasło do zaszyfrowania kopii JSON (min. 4 znaki) lub zostaw puste dla zwykłego JSON:', cloudCtx ? cloudCtx.vaultPass : '');
+    if (pass === null) return;
+    try {
+      const plain = serializeDbToAndroidJson(appDb);
+      const content = pass.trim().length >= 4 ? await encryptBackupWithPassword(plain, pass.trim()) : plain;
+      const blob = new Blob([content], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SluzbaPro_Backup_${isoDate(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('appToast', pass.trim().length >= 4 ? 'Zapisano zaszyfrowaną kopię JSON (AES-256-GCM).' : 'Zapisano kopię JSON.', 'ok');
+    } catch (err) {
+      showToast('appToast', err.message || 'Błąd eksportu.', 'err');
+    }
+  };
+})();
+</script>
+</body>
+</html>
