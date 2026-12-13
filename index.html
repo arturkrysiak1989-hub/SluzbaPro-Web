@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SłużbaPro Web — Ewidencja Służby (Windows / E2EE)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://svklemqiotceumicwxjp.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SłużbaPro Web — Ewidencja Służby (Windows)</title>
   <meta name="description" content="Prywatna, szyfrowana End-to-End (AES-256-GCM) aplikacja webowa i PWA na Windows zsynchronizowana z SłużbaPro na Androida." />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -676,6 +680,41 @@
       border-radius: 12px;
     }
 
+    details.accordion-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    details.accordion-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 18px;
+      font-weight: 800;
+      font-size: 14.5px;
+      user-select: none;
+    }
+    details.accordion-card > summary::-webkit-details-marker { display: none; }
+    details.accordion-card > summary::after {
+      content: '▾';
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+    details.accordion-card[open] > summary::after { transform: rotate(180deg); }
+    details.accordion-card .acc-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .border-blue { border-color: rgba(56, 189, 248, 0.55) !important; }
+    .border-green { border-color: rgba(34, 197, 94, 0.55) !important; }
+    .border-emerald { border-color: rgba(16, 185, 129, 0.55) !important; }
+    .border-purple { border-color: rgba(168, 85, 247, 0.55) !important; }
+    .border-gold { border-color: rgba(245, 158, 11, 0.55) !important; }
+
     @media (max-width: 780px) {
       .day-cell { min-height: 84px; padding: 5px 4px; }
       .badge { font-size: 9.5px; padding: 3px 4px; }
@@ -692,10 +731,10 @@
     <section class="auth-card">
       <div class="brand-row">
         <div class="brand-left">
-          <div class="shield-mark">SP</div>
+          <img src="data:image/jpeg;base64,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" alt="SłużbaPro" style="width:44px;height:44px;border-radius:12px;object-fit:cover;box-shadow:0 4px 14px rgba(56,189,248,0.28)" />
           <div>
-            <h1 class="brand-title">SłużbaPro Web <span style="font-size:12px;font-weight:700;color:var(--primary)">v2.4</span></h1>
-            <div class="brand-sub">Windows / Przeglądarka • Zero-Knowledge E2EE (AES-256-GCM)</div>
+            <h1 class="brand-title">SłużbaPro Web <span style="font-size:12px;font-weight:700;color:var(--primary)">v2.9.6</span></h1>
+            <div class="brand-sub">Windows / Przeglądarka • Prywatne szyfrowanie AES-256-GCM</div>
           </div>
         </div>
         <button id="authThemeBtn" class="btn btn-outline btn-sm" type="button" title="Przełącz motyw">☀ / ☾</button>
@@ -709,7 +748,7 @@
         <button id="tabFileBtn" class="mode-tab" type="button">Plik (.json)</button>
       </div>
 
-      <!-- Tryb 1: Konto SłużbaPro (1 hasło Zero-Knowledge / Załóż konto / Google) -->
+      <!-- Tryb 1: Konto SłużbaPro (1 hasło Zero-Knowledge / Załóż konto / Google PKCE) -->
       <form id="cloudLoginForm">
         <div style="display:flex;gap:6px;margin-bottom:12px">
           <button id="subSignInBtn" class="btn btn-primary btn-sm" style="flex:1" type="button">Zaloguj się</button>
@@ -721,12 +760,12 @@
           <input id="sbEmail" type="email" placeholder="twoj@email.pl" autocomplete="username" />
         </div>
         <div class="field">
-          <label id="sbPassLabel" for="sbPass">Hasło</label>
+          <label id="sbPassLabel" for="sbPass">Hasło (min. 10 znaków)</label>
           <input id="sbPass" type="password" placeholder="••••••••" autocomplete="current-password" />
         </div>
         <div id="sbPassConfirmWrap" class="field hidden">
           <label for="sbPassConfirm">Powtórz hasło</label>
-          <input id="sbPassConfirm" type="password" placeholder="Powtórz hasło (min. 6 znaków)" autocomplete="new-password" />
+          <input id="sbPassConfirm" type="password" placeholder="Powtórz hasło (min. 10 znaków)" autocomplete="new-password" />
         </div>
 
         <label class="check-row">
@@ -735,7 +774,7 @@
         </label>
         <label class="check-row">
           <input id="keepSessionInTab" type="checkbox" />
-          <span>Utrzymuj sesję do zamknięcia przeglądarki (F5 nie wyloguje — tylko na własnym Windowsie)</span>
+          <span>Utrzymuj sesję w tej karcie po F5 (max 8h, bez tokena odświeżania — tylko na własnym Windowsie)</span>
         </label>
 
         <button id="cloudLoginBtn" class="btn btn-primary btn-full" type="submit">Zaloguj się i włącz auto-sync</button>
@@ -746,7 +785,24 @@
           <span>Kontynuuj z Google</span>
         </button>
 
-        <details style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+        <details id="legacySp1Details" style="margin-top:10px;font-size:12px;color:var(--text-muted)">
+          <summary style="cursor:pointer;user-select:none">Mam starsze konto (sprzed v2.9) — jednorazowa migracja</summary>
+          <div style="margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px">
+            <label id="legacySp1Wrap" class="check-row" style="padding:4px 4px;border-radius:8px;border:1px solid transparent">
+              <input id="legacySp1Checkbox" type="checkbox" />
+              <span>Zaloguj starsze konto i zmigruj jednorazowo do SP2 (600k)</span>
+            </label>
+            <div id="legacySp1ModeWrap" class="field hidden" style="margin-top:6px;margin-bottom:4px">
+              <label for="legacySp1ModeSelect" style="font-size:11px;color:var(--gold)">Wersja konta do migracji:</label>
+              <select id="legacySp1ModeSelect">
+                <option value="sp1">Konto z v2.5–v2.8 (SP1 120k) → zmigruj do SP2</option>
+                <option value="pre_sp1">Najstarsze konto (sprzed v2.5, zwykłe hasło) → zmigruj do SP2</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <details style="margin-top:8px;font-size:12px;color:var(--text-muted)">
           <summary style="cursor:pointer;user-select:none">Zaawansowane: własny serwer Supabase (opcjonalnie)</summary>
           <div style="margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:12px">
             <div class="field">
@@ -761,22 +817,21 @@
         </details>
       </form>
 
-      <!-- Tryb 2: Opcja C — Natychmiastowe logowanie kodem QR z telefonu (ZERO wpisywania hasła na PC!) -->
+      <!-- Tryb 2: Opcja C — Natychmiastowe logowanie kodem QR v3 (ECDH P-256 + kryptograficzny SAS + potwierdzenie konta PC!) -->
       <div id="qrLoginPanel" class="hidden" style="text-align:center">
         <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.45">
-          Otwórz <strong>SłużbaPro</strong> na telefonie → kliknij ikonę <strong>QR</strong> w prawym górnym rogu (lub w Ustawieniach) i zeskanuj ten ekran. <strong>Bez wpisywania żadnego hasła na komputerze!</strong>
+          Otwórz <strong>SłużbaPro</strong> na telefonie → kliknij ikonę <strong>QR</strong>, zeskanuj ekran i potwierdź biometrią. Następnie na obu ekranach pojawi się <strong>kryptograficzny kod SAS</strong> oraz Twój e-mail do potwierdzenia.
         </div>
-        <div id="qrSvgHost" style="display:inline-flex;align-items:center;justify-content:center;background:#ffffff;padding:14px;border-radius:16px;min-width:210px;min-height:210px;box-shadow:0 8px 24px rgba(0,0,0,0.22);margin-bottom:10px">
+        <div id="qrSvgHost" style="display:inline-flex;align-items:center;justify-content:center;background:#ffffff;padding:14px;border-radius:16px;min-width:220px;min-height:220px;box-shadow:0 8px 24px rgba(0,0,0,0.22);margin-bottom:10px">
           <span style="color:#334155;font-size:12px">Generowanie szyfrowanego kodu QR...</span>
         </div>
         <div id="qrStatusText" style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:10px">Oczekiwanie na zeskanowanie telefonem...</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
           <button id="qrRefreshBtn" class="btn btn-outline btn-sm" type="button">⟳ Odśwież kod QR</button>
-          <button id="qrCopyCodeBtn" class="btn btn-outline btn-sm" type="button">Kopiuj kod tekstowy</button>
         </div>
         <label class="check-row" style="justify-content:center">
           <input id="qrKeepInTab" type="checkbox" />
-          <span>Utrzymuj sesję do zamknięcia przeglądarki (odznacz na cudzym komputerze)</span>
+          <span>Utrzymuj sesję w tej karcie po F5 (max 8h — odznacz na cudzym komputerze)</span>
         </label>
       </div>
 
@@ -788,17 +843,17 @@
         </div>
         <div class="field">
           <label for="localFilePass">Hasło kopii (jeśli plik został zaszyfrowany w SłużbaPro v2.0+)</label>
-          <input id="localFilePass" type="password" placeholder="Zostaw puste dla zwykłego JSON" />
+          <input id="localFilePass" type="password" placeholder="Zostaw puste dla zwykłego JSON" autocomplete="off" />
         </div>
         <button id="openLocalFileBtn" class="btn btn-primary btn-full" type="button">Otwórz kopię w przeglądarce</button>
       </div>
 
       <div class="security-note">
-        <strong>Ochrona Zero-Knowledge:</strong> Dane są szyfrowane i deszyfrowane lokalnie w przeglądarce (WebCrypto PBKDF2-SHA256 120&nbsp;000 iteracji + AES-256-GCM). Przy logowaniu kodem QR klucz szyfrujący nigdy nie trafia na serwer. Po kliknięciu <em>Wyloguj i wyczyść</em> nic nie zostaje na komputerze.
+        <strong>Ochrona prywatności v2.9.6:</strong> Ścisłe CSP (<code>script-src 'self'</code> bez inline JS), logowanie SP2 Zero-Knowledge (PBKDF2-SHA256 600&nbsp;000 iteracji + NFKC), szyfrowanie AES-256-GCM oraz QR v3 (ECDH P-256 + SAS).
       </div>
 
       <div class="auth-footer" style="flex-wrap:wrap;gap:8px">
-        <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none">⬇ Pobierz aplikację Android (.apk)</a>
+        <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none">⬇ Pobierz aplikację Android (.apk)</a>
         <button id="openDemoBtn" class="btn btn-outline btn-sm" type="button">Otwórz podgląd Demo</button>
       </div>
     </section>
@@ -809,9 +864,9 @@
     <header class="topbar">
       <div class="topbar-left">
         <div class="brand-left">
-          <div class="shield-mark" style="width:36px;height:36px;font-size:15px;border-radius:10px">SP</div>
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8xQMe1WLOzn1CcQ20TTSHnao/U+g9zTbW2kvrqOCIZd22jPT6mvR9KsINMtlhgHHVnPVz6n/DtX1tOHO/I8WpU5F5nO2vgG7lUGe6hgJ/hUFz+YwKtL8PHPH9oIP+2J/xrqlbIqVXrsVGHY8916nc5MfDp8f8hFP+/J/xp4+Hbj/mIp/35P8AjXWrJt5rrfBnw71fxnIskMf2TT/4r2dSEPsg6ufpx6kVpGhGTskZyxNRK7Z5N/wr11HOoJ/35P8AjR/wgTAf8hBD/wBsT/jXoWr6BdaXuk2me2H/AC2Qfd/3h/D/AC96x2kz3pOjBdAVeo+pyn/CEOv/AC/L/wB+T/jUc3hG4jB8q5ilPowKf4iuqZqhd+KXs49C1VmcNNbS2kvlzxtG47HuPUeooA4rq7yCO7gMUoyvUEdUPqP881zDwtbzPE+NynBx0PvWbjY0TurkPhGAfbp5e8ceB+Jx/IGuwjfPSuR8Kttluv8AdX+Zrpo5MYqKXwGlbWR3HhT4da74vtGu9Pt41tQxQTXEojViOu3ucewrtNN+AGoyEG/1e0tl7rbxtK35naK6DwHq8mk/Bu2vIQrTW1lPKgccFlaQjPtmvK7z4teMNUT59Z+yAjlbKBIv1wT+tetajTjFzu20eRerUlJRskmey2Hw48HeCLcXupvHO0fP2jVZVCA+ycL+hrC8WfH6EQyWvhq3+0SgbRf3CFYUH+wnVvbOB9a8eutN1O9dry9t9QupANxuLmORyB67mHAqK1t7i9YpbQS3DgZKwxs5A9TgUpYiSXLTXL+Y1RV7zd/yNrQ/ikpZYtWjNvJ0+1QAlG/3l6r+GRXQPpOi+IYvtFt5Z3f8trFwB+K8r+gryO6s7iycJc281sxGQs0bISPUZAqa30XVIcXNtZ6hCSNwmhhkXI9dwHIrjVSS0krnW6Ud07HoNz4CkyTbahE49J42U/muRWDrPhu/0eDz51jkhyAZIX3BSemehFY9t441+yXC6j54A4FxGr/r1rv9evHu/AclzJgSTW8TsF6ZJUnFWnGadlYm0oNX1POpHrG1ZR9oicfxJg/gf8DWjJJk+9ZupHc8H/Av6VztnSjN8OHZLcj2X+ZrfSTGK53RDtkn91X+tbKv0zWNP4TaoryPoTwvPj4IYzz/AGdc8fjJXjGl3Cx6hYu7KqLPEWLdAN65z7YrodL+G1pf+Cf+EgbULhJfs0k/kLGNuV3cZz0O39a421U3c8MAIBldY+eg3ED+tdtSUmoXXQ4acUnKzvqfaNxqyBJXaYBMMxZn+Xb6ntjFeQ/s8aikVvr6CRVdpIWwGwSuH5+maxpPgPYqjhdauC4BALQLtJ9xu6VyvgDwDB43W+ee9ezW1KoBEgYsWz6kYHFd86tR1INx116nDClTVOSUtNOh3H7St/HND4dRpFaRZZm2k5ITCZP0zXtMGrxtHE6XCmIhSHV/l29iD0xivkvx74KsPB99Ba2Wq/2jcOpM0EiBZIu6k4JGCD068e9T/Cv4T6x8U/FVpoekWxeaY5Z3JEUEf8Tueyj9TgDk1lHEzhVl7urt17BXjRp4dTqTtGN3dnOaqPM1K+dNpRriVlK9Cu9sEe1b934lvdX8OmxsbFzYWlvGt5csuduNo7cKCcdeT6V7X+0NL4F+HngO2+G3hLTbbVb+xuVn1bxQ8QMz3IUgwxuOi88qDgAAcnca5jXRHa/BIxwxJCrWMDsI1ChmJQljjqSe/WuVU3eSvsgwmOWMpRrKDSb0v2728+zPFXf8TVO75eH/AIF/SpGk61BKdzx/j/SuU9i1kZulNiSX6D+daayVk2B2ySfQVeD1lDY3krs9x8NTl/hFsXkmxuBj3y9eOW941tJBMmC0brIAehIIP9K9M+FGsR3Xhy406U7mt5WBX1jfn+e4V51eac+g6+LK5UbYbhBlujpuGD9CK7Kr5oQkuxx0lac4vuemSfHd2idhoUwYgkFpxtB9fu9K5fwH8QZPBi3sf2Fr4XRVv3cm0qVz7HI5r1SXUCVfeTswQQ33cen0xXnnwguxHFqxXAYvHyOuMN+lbyU+eN5d+hhHk5JWj26nZfB/4neFovE/iK08W6HFPoPiQqJ5rlA9xZsPusjgZC5PO3kYB5xg9145+K/hv4MeE5/B/wAOLtbrUL8btR8QQurSFTnEaOvGQDjI4XJx8xJHjPxVle/k0aNMtcNJIiH+Ig7cD866Pwz+zrq8UovfF1zB4W0mL5prm9mTeB6IgJyfr+vSuml7eSlSpRvb7Vtr+eyPksywmX060cVi6rSlryXupOOidt3bTRb6XWh03iMQj9jrSpLyGOO7m8UTSWz7QGkQQlXJPU4xjn0Fcz4mnMfwh8tuD9htx+qVX+Lnj+2+IuqaD4O8NRNbeF9IQ2tkjfeYHmWd/cgZ5/mazvivrEdn4bt9OjODcSqAvpGnP89orGbjHn5XdJWv3Z6eU0KsaSlVVnOTlbsm9F62387nlrSUxTvkWomkp9qd0v0rzFufUyVo3M23OJH+lWN59aqj5ZPYin7sVktjc2fDniGbw1q0V6gMkeNk0QP30PUfUdR9K9I8RaNZeO9KhvLWZPPCfuJ/4WHdH/H8Qfxrx/d9K09A8TXnhu4L25EkDnMlu5+Vvceh963hUUVyy2ZjUpuT5o7ojv7e+06d7W8a5ikXgxPI2CPbnBHuOKriRkOY3eI4xlGKnH4V6Zb6xo3ji1EEqrJIoz5Evyyxn1Uj+Y49a57Vfh5NEWfTrhbhP+eUxCOPoeh/Sm6XWGqFGqtp6M5aO4kSQOZHdx0LsWI/OtgaxrHiO4itRLcX054RXkLkD1yTwPerml+A5ZcPqFwsC/8APKEh3P49B+tdDPrOj+DLQwxIschGfJi+aWQ+rH+p49KqEGl7zsjOfJNq0btGl4f0mz8E6ZPeX06NclczXHZR/cT15/EmvN/EXiGbxLq0l7ICkeNkMRP3EHT8T1NQ694lvPEk6tct5duhzHboflX3Pqfes3dUTqKS5Y7GlOnyvmluSmQ1b0/5nNZ2RWjpKfeY9zUQ1kiqukGZsqHqOtRh8+1XDHke9QSW+TxxWbi1qi4zRHuozTTE47Zo8t/SpubXQHhlYEqwOQwOCD7Gt/TfHOq6eAsrLfRDtNw//fQ/rmsDyn9KcIH7002noTLlkrM2tQ8aanfZWJlsYz2i5f8A76P9MVh5+YsSWYnJZjkn604Wrml+yNTbctWJckVZDS9G+pPsb/SpItOZj3oSbDniiGMNKwVa6HT7fy0UYqCzsBHjjmtWGLbXXRpu92efXrc2iP/Z" alt="SłużbaPro" style="width:36px;height:36px;border-radius:10px;object-fit:cover;box-shadow:0 2px 10px rgba(56,189,248,0.24)" />
           <div>
-            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web <span style="font-size:11px;font-weight:600;color:var(--primary)">v2.4</span></div>
+            <div style="font-weight:800;font-size:15px;line-height:1.1">SłużbaPro Web <span style="font-size:11px;font-weight:600;color:var(--primary)">v2.9.6</span></div>
             <div id="syncBadge" style="font-size:11px;color:var(--text-muted)">Tryb lokalny</div>
           </div>
         </div>
@@ -857,7 +912,7 @@
         <div id="quickPaintBar" class="quick-paint-bar hidden"></div>
 
         <div class="cal-grid-wrap">
-          <div class="dow-row">
+          <div id="calDowRow" class="dow-row">
             <div class="dow-cell">Pon.</div>
             <div class="dow-cell">Wt.</div>
             <div class="dow-cell">Śr.</div>
@@ -901,6 +956,13 @@
             </table>
           </div>
         </div>
+        <div class="card border-green" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <h3 id="leaveRegisterHeading" style="margin:0">Rejestr urlopów (dokładne daty)</h3>
+            <div id="leaveRegisterFilters" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          </div>
+          <div id="leaveRegisterBox" style="display:grid;gap:10px"></div>
+        </div>
       </section>
 
       <!-- ZAKŁADKA 3: NADGODZINY -->
@@ -937,98 +999,204 @@
 
       <!-- ZAKŁADKA 4: TERMINARZ -->
       <section id="tab-deadlines" class="hidden">
-        <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div>
-            <h2 style="margin:0 0 4px">Terminarz mundurowy</h2>
-            <div style="font-size:12px;color:var(--text-muted)">Badania okresowe, testy sprawnościowe, strzelania, umundurowanie, szkolenia.</div>
-          </div>
+        <div class="card border-blue" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 style="margin:0">Terminarz mundurowy</h2>
           <button id="addDeadlineBtn" class="btn btn-primary btn-sm" type="button">+ Nowy termin</button>
         </div>
         <div id="deadlinesList" style="display:grid;gap:10px"></div>
       </section>
 
-      <!-- ZAKŁADKA 5: USTAWIENIA (1:1 z Androidem — Ustawa o Policji + Szablony zmian + Eksport) -->
+      <!-- ZAKŁADKA 5: USTAWIENIA (zwijane, kolorowe karty 1:1 z Android v2.6.1) -->
       <section id="tab-settings" class="hidden">
         <div class="split-2">
-          <div class="card">
-            <h3>Parametry Ustawy o Policji (synchronizowane z Androidem)</h3>
-            <div class="field-grid">
-              <div class="field">
-                <label for="setServiceYears">Staż służby [lata]</label>
-                <input id="setServiceYears" type="number" min="0" max="50" />
-              </div>
-              <div class="field">
-                <label for="setOfficerAge">Wiek funkcjonariusza [lata]</label>
-                <input id="setOfficerAge" type="number" min="18" max="75" />
-              </div>
-              <div class="field">
-                <label for="setBaseVac">Wymiar urlopu bazowego [dni]</label>
-                <input id="setBaseVac" type="number" min="0" max="60" />
-              </div>
-              <div class="field">
-                <label for="setCarryVac">Urlop zaległy z poprz. roku [dni]</label>
-                <input id="setCarryVac" type="number" min="0" max="60" />
-              </div>
-              <div class="field">
-                <label for="setAddVacOverride">Nadpisanie urlopu dod. (puste = auto)</label>
-                <input id="setAddVacOverride" type="number" min="0" max="30" placeholder="Auto wg stażu/wieku" />
-              </div>
-              <div class="field">
-                <label for="setDailyNorm">Dobowa norma czasu służby [h]</label>
-                <input id="setDailyNorm" type="number" step="0.5" min="4" max="24" />
-              </div>
-              <div class="field">
-                <label for="setOpeningOt">Bilans otwarcia NG [godz.]</label>
-                <input id="setOpeningOt" type="number" step="0.5" min="-500" max="2000" />
-              </div>
-              <div class="field">
-                <label for="setSalaryBrutto">Uposażenie brutto [zł] (art. 33 — 1/172)</label>
-                <input id="setSalaryBrutto" type="number" step="100" min="0" max="50000" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="setManualRate">Własna stawka godzinowa [zł/h] (zostaw puste = automatyczna 1/172)</label>
-              <input id="setManualRate" type="number" step="0.5" min="0" max="1000" placeholder="Auto: uposażenie / 172" />
-            </div>
-            <button id="saveSettingsBtn" class="btn btn-primary btn-full" type="button">Zapisz parametry (auto-sync)</button>
-          </div>
-
-          <div style="display:grid;gap:16px;align-content:start">
-            <div class="card">
-              <h3>Szablony zmian (synchronizowane z Androidem)</h3>
-              <div id="settingsTemplatesList" style="display:grid;gap:8px;margin-bottom:14px"></div>
-              <div style="border-top:1px solid var(--border);padding-top:12px">
-                <div style="font-size:12px;font-weight:700;margin-bottom:8px">+ Dodaj nowy szablon zmiany</div>
+          <div style="display:grid;gap:14px;align-content:start">
+            <!-- 1. Wygląd i kalendarz -->
+            <details name="settings-acc" class="card accordion-card border-blue">
+              <summary style="color:var(--primary)">Wygląd i kalendarz</summary>
+              <div class="acc-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+                  <span style="font-size:12.5px;font-weight:700">Motyw aplikacji (Ciemny / Jasny)</span>
+                  <button id="settingsThemeBtn" class="btn btn-outline btn-sm" type="button">☀ / ☾ Przełącz</button>
+                </div>
                 <div class="field-grid">
                   <div class="field">
-                    <label for="newTplName">Nazwa (np. 8-16, Nocka)</label>
-                    <input id="newTplName" type="text" maxlength="32" placeholder="np. 8-16" />
+                    <label for="setShiftDisplayMode">Zmiany w kalendarzu</label>
+                    <select id="setShiftDisplayMode">
+                      <option value="0">Początek i Koniec (07:00–15:00)</option>
+                      <option value="1">Czas trwania (08:00)</option>
+                      <option value="2">Kompaktowy (tylko nazwa)</option>
+                    </select>
                   </div>
                   <div class="field">
-                    <label for="newTplColor">Kolor kafelka</label>
-                    <input id="newTplColor" type="color" value="#2196F3" style="height:40px;padding:4px" />
+                    <label for="setExtraDisplayMode">Dodatkowe wpisy (NG / Odbiór)</label>
+                    <select id="setExtraDisplayMode">
+                      <option value="0">Czas trwania (+4h / O -8h)</option>
+                      <option value="1">Kompaktowy (+NG / O)</option>
+                    </select>
                   </div>
                   <div class="field">
-                    <label for="newTplStart">Start (GG:MM)</label>
-                    <input id="newTplStart" type="time" value="08:00" />
+                    <label for="setOtherMonthsMode">Inne miesiące</label>
+                    <select id="setOtherMonthsMode">
+                      <option value="0">Wyłączone (ukryj wpisy)</option>
+                      <option value="1">Dyskretnie</option>
+                      <option value="2">Dobrze widoczne</option>
+                      <option value="3">W pełni widoczne</option>
+                    </select>
                   </div>
                   <div class="field">
-                    <label for="newTplEnd">Koniec (GG:MM)</label>
-                    <input id="newTplEnd" type="time" value="16:00" />
+                    <label for="setTodayIndicator">Wskaźnik dzisiejszy</label>
+                    <select id="setTodayIndicator">
+                      <option value="0">Pigułka</option>
+                      <option value="1">Ramka numeru</option>
+                      <option value="2">Ramka komórki</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setDateFormat">Format daty</label>
+                    <select id="setDateFormat">
+                      <option value="dd-MM-yyyy">DD-MM-RRRR</option>
+                      <option value="dd.MM.yyyy">DD.MM.RRRR</option>
+                      <option value="yyyy-MM-dd">RRRR-MM-DD</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setWeekStart">Początek tygodnia</label>
+                    <select id="setWeekStart">
+                      <option value="mon">Poniedziałek</option>
+                      <option value="sun">Niedziela</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setClockFormat">Zegar</label>
+                    <select id="setClockFormat">
+                      <option value="24h">24h (15:30)</option>
+                      <option value="12h">12h (3:30 PM)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setAccentColor">Kolor akcentu</label>
+                    <select id="setAccentColor">
+                      <option value="#38bdf8">Policyjny błękit</option>
+                      <option value="#3b82f6">Królewski niebieski</option>
+                      <option value="#10b981">Szmaragd</option>
+                      <option value="#f59e0b">Złoty</option>
+                      <option value="#a855f7">Fiolet</option>
+                      <option value="#ef4444">Rubin</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="setHolidayColor">Kolor świąt</label>
+                    <select id="setHolidayColor">
+                      <option value="#f87171">Czerwony</option>
+                      <option value="#38bdf8">Niebieski</option>
+                      <option value="#f59e0b">Złoty</option>
+                      <option value="#a855f7">Fiolet</option>
+                      <option value="#10b981">Szmaragd</option>
+                    </select>
                   </div>
                 </div>
-                <button id="addTemplateBtn" class="btn btn-outline btn-full btn-sm" type="button">+ Dodaj szablon</button>
+                <label class="check-row" style="margin-bottom:6px">
+                  <input id="setShowNotes" type="checkbox" checked />
+                  <span>Notatki w komórkach</span>
+                </label>
+                <label class="check-row" style="margin-bottom:10px">
+                  <input id="setShowHolidays" type="checkbox" checked />
+                  <span>Nazwy świąt w komórkach</span>
+                </label>
+                <button id="saveMoreSettingsBtn" class="btn btn-primary btn-full btn-sm" type="button">Zastosuj wygląd</button>
               </div>
-            </div>
+            </details>
 
-            <div class="card">
-              <h3>Kopia zapasowa i Aplikacja Android</h3>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button id="exportEncBtn" class="btn btn-primary btn-sm" type="button">⬇ Eksport zaszyfrowany JSON</button>
-                <button id="exportCsvBtn" class="btn btn-outline btn-sm" type="button">⬇ Eksport CSV (Excel)</button>
-                <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none">📱 Pobierz APK na Androida</a>
+            <!-- 2. Parametry służby -->
+            <details name="settings-acc" class="card accordion-card border-emerald">
+              <summary style="color:#10b981">Parametry służby (Ustawa o Policji)</summary>
+              <div class="acc-body">
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="setServiceYears">Staż [lata]</label>
+                    <input id="setServiceYears" type="number" min="0" max="50" />
+                  </div>
+                  <div class="field">
+                    <label for="setOfficerAge">Wiek [lata]</label>
+                    <input id="setOfficerAge" type="number" min="18" max="75" />
+                  </div>
+                  <div class="field">
+                    <label for="setBaseVac">Urlop bieżący [dni]</label>
+                    <input id="setBaseVac" type="number" min="0" max="60" />
+                  </div>
+                  <div class="field">
+                    <label for="setCarryVac">Urlop zaległy [dni]</label>
+                    <input id="setCarryVac" type="number" min="0" max="60" />
+                  </div>
+                  <div class="field">
+                    <label for="setAddVacOverride">Urlop dod. (puste = auto)</label>
+                    <input id="setAddVacOverride" type="number" min="0" max="30" placeholder="Auto" />
+                  </div>
+                  <div class="field">
+                    <label for="setDailyNorm">Norma dobowa [h]</label>
+                    <input id="setDailyNorm" type="number" step="0.5" min="4" max="24" />
+                  </div>
+                  <div class="field">
+                    <label for="setOpeningOt">Bilans otwarcia NG [h]</label>
+                    <input id="setOpeningOt" type="number" step="0.5" min="-500" max="2000" />
+                  </div>
+                  <div class="field">
+                    <label for="setSalaryBrutto">Uposażenie 1/172 [zł]</label>
+                    <input id="setSalaryBrutto" type="number" step="100" min="0" max="50000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="setManualRate">Własna stawka [zł/h] (puste = auto)</label>
+                  <input id="setManualRate" type="number" step="0.5" min="0" max="1000" placeholder="Auto: 1/172" />
+                </div>
+                <button id="saveSettingsBtn" class="btn btn-primary btn-full btn-sm" type="button">Zapisz parametry</button>
               </div>
-            </div>
+            </details>
+          </div>
+
+          <div style="display:grid;gap:14px;align-content:start">
+            <!-- 3. Konto, synchronizacja i kopie -->
+            <details name="settings-acc" class="card accordion-card border-green">
+              <summary style="color:var(--green)">Konto, synchronizacja i kopie</summary>
+              <div class="acc-body">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button id="settingsSyncBtn" class="btn btn-green btn-sm" type="button">⟳ Synchronizuj teraz</button>
+                  <button id="exportEncBtn" class="btn btn-primary btn-sm" type="button">⬇ Kopia JSON</button>
+                  <button id="exportCsvBtn" class="btn btn-outline btn-sm" type="button">⬇ Eksport CSV</button>
+                  <a href="https://github.com/arturkrysiak1989-hub/SluzbaPro-Web/releases/latest/download/SluzbaPro.apk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none">📱 Pobierz APK</a>
+                </div>
+              </div>
+            </details>
+
+            <!-- 4. Szablony zmian -->
+            <details name="settings-acc" class="card accordion-card border-purple">
+              <summary style="color:#a855f7">Szablony zmian</summary>
+              <div class="acc-body">
+                <div id="settingsTemplatesList" style="display:grid;gap:8px;margin-bottom:14px"></div>
+                <div style="border-top:1px solid var(--border);padding-top:12px">
+                  <div style="font-size:12px;font-weight:700;margin-bottom:8px">+ Nowy szablon</div>
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="newTplName">Nazwa</label>
+                      <input id="newTplName" type="text" maxlength="32" placeholder="np. 8-16" />
+                    </div>
+                    <div class="field">
+                      <label for="newTplColor">Kolor</label>
+                      <input id="newTplColor" type="color" value="#2196F3" style="height:40px;padding:4px" />
+                    </div>
+                    <div class="field">
+                      <label for="newTplStart">Start</label>
+                      <input id="newTplStart" type="time" value="08:00" />
+                    </div>
+                    <div class="field">
+                      <label for="newTplEnd">Koniec</label>
+                      <input id="newTplEnd" type="time" value="16:00" />
+                    </div>
+                  </div>
+                  <button id="addTemplateBtn" class="btn btn-outline btn-full btn-sm" type="button">+ Dodaj szablon</button>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -1077,10 +1245,25 @@
         </details>
       </div>
 
-      <!-- Pod-zakładka 2: Urlop / Wolne / L4 (kafelki 1-klik!) -->
+      <!-- Pod-zakładka 2: Urlop / Wolne / L4 (kafelki 1-klik + ręczny odbiór godzin NG!) -->
       <div id="mtab-leave" class="hidden">
         <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px">Wybierz rodzaj urlopu, odbioru lub zwolnienia:</div>
         <div id="mLeaveTiles" class="picker-grid"></div>
+        <div style="margin-top:12px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid rgba(132,204,22,0.45)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <label for="mLeaveTakenH" style="margin:0;font-size:12px;font-weight:700;color:#84cc16">Odbiór nadgodzin — własna liczba godzin [h]</label>
+            <span style="font-size:11px;color:var(--text-muted)">zamiast całego dnia 8h</span>
+          </div>
+          <input id="mLeaveTakenH" type="number" step="0.25" min="0" max="24" placeholder="np. 2, 3.5 lub 4" />
+          <div class="mini-pills" style="margin-top:6px">
+            <button type="button" class="mini-pill" data-set-leave-taken="1">1h</button>
+            <button type="button" class="mini-pill" data-set-leave-taken="2">2h</button>
+            <button type="button" class="mini-pill" data-set-leave-taken="3">3h</button>
+            <button type="button" class="mini-pill" data-set-leave-taken="4">4h</button>
+            <button type="button" class="mini-pill" data-set-leave-taken="6">6h</button>
+            <button type="button" class="mini-pill" data-set-leave-taken="0" style="color:var(--red)">Wyczyść</button>
+          </div>
+        </div>
       </div>
 
       <!-- Pod-zakładka 3: Nadgodziny (szybkie pigułki +1h/+2h/+4h/+8h) & Notatka -->
@@ -1176,6 +1359,51 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL HASŁA SEJFU GOOGLE (MASKOWANY — F-07) ==================== -->
+  <div id="googleVaultModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="googleVaultTitle">Odblokuj Sejf (Google)</h3>
+        <button id="cancelGoogleVaultBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div id="googleVaultDesc" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.45"></div>
+      <div class="field">
+        <label for="googleVaultPassInput">Hasło lub PIN Sejfu (min. 4 znaki)</label>
+        <input id="googleVaultPassInput" type="password" autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <label class="check-row" style="margin-bottom:12px">
+        <input id="googleVaultKeepInTab" type="checkbox" />
+        <span>Utrzymuj sesję do zamknięcia przeglądarki (tylko na własnym komputerze)</span>
+      </label>
+      <div class="modal-actions" style="justify-content:flex-end">
+        <button id="dismissGoogleVaultBtn" class="btn btn-outline btn-sm" type="button">Anuluj</button>
+        <button id="confirmGoogleVaultBtn" class="btn btn-primary btn-sm" type="button">Odblokuj Sejf</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL POTWIERDZENIA KONTA I KODU SAS PO QR v3 (#3 & #4) ==================== -->
+  <div id="qrConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center">
+      <div class="modal-head">
+        <h3>Potwierdź logowanie QR</h3>
+        <button id="closeQrConfirmBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;line-height:1.45">
+        Sprawdź, czy poniższy <strong>adres e-mail</strong> oraz <strong>kod weryfikacyjny ECDH</strong> są identyczne z ekranem Twojego telefonu:
+      </div>
+      <div id="qrConfirmEmail" style="padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-strong);font-weight:800;font-size:14px;margin-bottom:10px;word-break:break-all"></div>
+      <div id="qrConfirmSas" class="mono" style="display:inline-block;padding:10px 24px;border-radius:14px;background:rgba(52,211,153,0.14);border:1.5px solid rgba(52,211,153,0.7);color:var(--green);font-weight:800;font-size:26px;letter-spacing:4px;margin-bottom:10px"></div>
+      <div style="font-size:11px;color:var(--red);margin-bottom:14px;line-height:1.4">
+        Jeśli adres e-mail nie należy do Ciebie lub kod SAS różni się od telefonu — NATYCHMIAST kliknij Anuluj!
+      </div>
+      <div class="modal-actions" style="justify-content:center;gap:10px">
+        <button id="rejectQrConfirmBtn" class="btn btn-danger btn-sm" type="button">✕ Anuluj i odrzuć</button>
+        <button id="acceptQrConfirmBtn" class="btn btn-green btn-sm" type="button">✓ Potwierdzam, otwórz grafik</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL NOWEGO TERMINU ==================== -->
   <div id="deadlineModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -1215,2325 +1443,6 @@
     </div>
   </div>
 
-<script>
-(() => {
-  'use strict';
-
-  const MONTHS_PL = [
-    'Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec',
-    'Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'
-  ];
-
-  const LEAVE_TYPES = {
-    NONE: { label: '— Brak —', badge: '', color: '#64748b' },
-    VACATION_CURRENT: { label: 'Urlop wypoczynkowy bieżący', badge: 'Urlop', color: '#16a34a' },
-    VACATION_CARRYOVER: { label: 'Urlop wypoczynkowy zaległy', badge: 'Zaległy', color: '#15803d' },
-    VACATION_ADDITIONAL: { label: 'Urlop dodatkowy (staż / wiek)', badge: 'Dodatk.', color: '#0d9488' },
-    VACATION_ON_DEMAND: { label: 'Urlop na żądanie (UŻ)', badge: 'UŻ', color: '#059669' },
-    OVERTIME_DAY_OFF: { label: 'Dzień wolny za nadgodziny', badge: 'Odbiór', color: '#65a30d' },
-    CHILDCARE: { label: 'Opieka nad dzieckiem (art. 188)', badge: 'Opieka', color: '#0284c7' },
-    SPECIAL_OCCASIONAL: { label: 'Urlop okolicznościowy', badge: 'Okolicz.', color: '#6366f1' },
-    REWARD_LEAVE: { label: 'Urlop nagrodowy', badge: 'Nagrod.', color: '#8b5cf6' },
-    BLOOD_DONATION: { label: 'Krwiodawstwo (HDK)', badge: 'HDK', color: '#e11d48' },
-    SICK_80: { label: 'Zwolnienie lekarskie L4 (80%)', badge: 'L4 80%', color: '#ea580c' },
-    SICK_100: { label: 'Zwolnienie lekarskie L4 (100%)', badge: 'L4 100%', color: '#dc2626' },
-    DELEGATION: { label: 'Delegacja służbowa', badge: 'Deleg.', color: '#0369a1' }
-  };
-
-  const DEFAULT_TEMPLATES = [
-    { id: 's_7_15', name: '7-15', startMinutes: 420, endMinutes: 900, durationMinutes: 480, colorHex: 0xFF2196F3 },
-    { id: 's_730_1530', name: '7:30-15:30', startMinutes: 450, endMinutes: 930, durationMinutes: 480, colorHex: 0xFF1E88E5 },
-    { id: 's_6_14', name: '6-14', startMinutes: 360, endMinutes: 840, durationMinutes: 480, colorHex: 0xFF0284C7 },
-    { id: 's_5_13', name: '5-13', startMinutes: 300, endMinutes: 780, durationMinutes: 480, colorHex: 0xFF0369A1 },
-    { id: 's_12_20', name: '12-20', startMinutes: 720, endMinutes: 1200, durationMinutes: 480, colorHex: 0xFFD946EF },
-    { id: 's_14_22', name: '14-22', startMinutes: 840, endMinutes: 1320, durationMinutes: 480, colorHex: 0xFF9333EA },
-    { id: 's_22_6', name: '22-6', startMinutes: 1320, endMinutes: 360, durationMinutes: 480, colorHex: 0xFF312E81 },
-    { id: 's_12_day', name: '12h Dzień', startMinutes: 420, endMinutes: 1140, durationMinutes: 720, colorHex: 0xFF0F766E },
-    { id: 's_12_night', name: '12h Noc', startMinutes: 1140, endMinutes: 420, durationMinutes: 720, colorHex: 0xFF1E1B4B },
-    { id: 's_24h', name: '24h', startMinutes: 480, endMinutes: 480, durationMinutes: 1440, colorHex: 0xFFB45309 }
-  ];
-
-  // ---------- CRYPTO E2EE (100% zgodne bajt-w-bajt z Android SluzbaCrypto!) ----------
-  const te = new TextEncoder();
-  const td = new TextDecoder();
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const arr = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return arr;
-  }
-
-  function bytesToB64(bytes) {
-    let bin = '';
-    const chunk = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunk) {
-      bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
-    }
-    return btoa(bin);
-  }
-
-  async function deriveAesKey(password, saltBytes, iterations) {
-    const baseKey = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
-      baseKey,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['encrypt', 'decrypt']
-    );
-  }
-
-  async function encryptBackupWithPassword(plainJson, password) {
-    if (!password || password.length < 4) throw new Error('Hasło Sejfu musi mieć co najmniej 4 znaki.');
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const iterations = 120000;
-    const key = await deriveAesKey(password, salt, iterations);
-    const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, te.encode(plainJson));
-    return JSON.stringify({
-      format: 'SLUZBAPRO_ENC_BACKUP_V1',
-      kdf: 'PBKDF2WithHmacSHA256',
-      iterations,
-      salt: bytesToB64(salt),
-      iv: bytesToB64(iv),
-      data: bytesToB64(new Uint8Array(cipherBuf))
-    }, null, 2);
-  }
-
-  async function decryptBackupWithPassword(envelopeText, password) {
-    const root = JSON.parse(envelopeText.replace(/^\uFEFF/, ''));
-    if (root.format !== 'SLUZBAPRO_ENC_BACKUP_V1') throw new Error('Nieprawidłowy format zaszyfrowanej kopii.');
-    const iterations = Math.min(600000, Math.max(10000, Number(root.iterations || 120000)));
-    const salt = b64ToBytes(root.salt);
-    const iv = b64ToBytes(root.iv);
-    const data = b64ToBytes(root.data);
-    const key = await deriveAesKey(password, salt, iterations);
-    try {
-      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, data);
-      return td.decode(plainBuf);
-    } catch {
-      throw new Error('Nieprawidłowe hasło Sejfu E2EE lub uszkodzony plik.');
-    }
-  }
-
-  function bytesToB64Url(bytes) {
-    return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-  }
-  function b64UrlToBytes(str) {
-    const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
-    return b64ToBytes(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
-  }
-
-  // Jedno hasło Zero-Knowledge (bit-w-bit identyczne z Android SluzbaCrypto.deriveSinglePasswordKeys!)
-  async function deriveSinglePasswordKeys(email, masterPassword) {
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    const salt = te.encode(`sluzbapro:v1:master:${normalizedEmail}`);
-    const baseKey = await crypto.subtle.importKey('raw', te.encode(masterPassword), 'PBKDF2', false, ['deriveBits']);
-    const masterBits = await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
-      baseKey,
-      256
-    );
-    const hmacKey = await crypto.subtle.importKey('raw', masterBits, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    const authMac = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, te.encode('supabase-auth-v1')));
-    const vaultMac = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, te.encode('vault-e2ee-v1')));
-    return {
-      authPassword: 'SP1_' + bytesToB64Url(authMac),
-      vaultPassphrase: bytesToB64Url(vaultMac)
-    };
-  }
-
-  async function decryptQrHandoffPayload(envelopeJson, keyBase64Url) {
-    const root = JSON.parse(envelopeJson);
-    const keyBytes = b64UrlToBytes(keyBase64Url);
-    const iv = b64UrlToBytes(root.iv);
-    const data = b64UrlToBytes(root.data);
-    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
-    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, data);
-    return td.decode(plainBuf);
-  }
-
-  // ---------- GENERATOR KODU QR (ISO/IEC 18004 Wersja 5-L, 37x37, 100% lokalny Pure-JS) ----------
-  function generateQrSvg(text) {
-    const bytes = te.encode(text);
-    if (bytes.length > 106) throw new Error('Za długi tekst dla kodu QR V5-L.');
-    const N = 37;
-    const DATA_CW = 108;
-    const EC_CW = 26;
-
-    // 1) Zakoduj strumień bitów (Tryb Byte 0100 + długość 8 bitów + dane + terminator + padding)
-    const bits = [];
-    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-    pushBits(0b0100, 4);
-    pushBits(bytes.length, 8);
-    for (const b of bytes) pushBits(b, 8);
-    pushBits(0, Math.min(4, DATA_CW * 8 - bits.length));
-    while (bits.length % 8 !== 0) bits.push(0);
-    const dataCw = [];
-    for (let i = 0; i < bits.length; i += 8) {
-      let v = 0;
-      for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-      dataCw.push(v);
-    }
-    const pads = [0xEC, 0x11];
-    let pIdx = 0;
-    while (dataCw.length < DATA_CW) dataCw.push(pads[pIdx++ & 1]);
-
-    // 2) Reed-Solomon GF(256), poly 0x11D, 26 bajtów korekcji błędów
-    const gfExp = new Uint8Array(512);
-    const gfLog = new Uint8Array(256);
-    let x = 1;
-    for (let i = 0; i < 255; i++) {
-      gfExp[i] = x;
-      gfLog[x] = i;
-      x <<= 1;
-      if (x & 0x100) x ^= 0x11D;
-    }
-    for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
-    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : gfExp[gfLog[a] + gfLog[b]];
-
-    let gen = [1];
-    for (let i = 0; i < EC_CW; i++) {
-      const next = new Array(gen.length + 1).fill(0);
-      const factor = gfExp[i];
-      for (let j = 0; j < gen.length; j++) {
-        next[j] ^= gen[j];
-        next[j + 1] ^= gfMul(gen[j], factor);
-      }
-      gen = next;
-    }
-    const rem = new Uint8Array(EC_CW);
-    for (const cw of dataCw) {
-      const factor = cw ^ rem[0];
-      for (let i = 0; i < EC_CW - 1; i++) rem[i] = rem[i + 1] ^ gfMul(gen[i + 1], factor);
-      rem[EC_CW - 1] = gfMul(gen[EC_CW], factor);
-    }
-
-    const allCw = dataCw.concat(Array.from(rem));
-    const allBits = [];
-    for (const cw of allCw) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
-    for (let i = 0; i < 7; i++) allBits.push(0); // 7 remainder bits dla Wersji 5
-
-    // 3) Zbuduj matrycę wzorców funkcyjnych
-    const mod = Array.from({ length: N }, () => new Int8Array(N)); // 0=białe, 1=czarne
-    const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
-    const setFunc = (r, c, dark) => {
-      if (r >= 0 && r < N && c >= 0 && c < N) {
-        mod[r][c] = dark ? 1 : 0;
-        isFunc[r][c] = 1;
-      }
-    };
-    const drawFinder = (r0, c0) => {
-      for (let dr = -1; dr <= 7; dr++) {
-        for (let dc = -1; dc <= 7; dc++) {
-          const dist = Math.max(Math.abs(dr - 3), Math.abs(dc - 3));
-          setFunc(r0 + dr, c0 + dc, dist !== 2 && dist !== 4);
-        }
-      }
-    };
-    drawFinder(0, 0);
-    drawFinder(0, N - 7);
-    drawFinder(N - 7, 0);
-    // Wzorzec wyrównania Wersji 5: (30, 30)
-    for (let dr = -2; dr <= 2; dr++) {
-      for (let dc = -2; dc <= 2; dc++) {
-        setFunc(30 + dr, 30 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-      }
-    }
-    // Timing patterns
-    for (let i = 8; i < N - 8; i++) {
-      setFunc(6, i, (i & 1) === 0);
-      setFunc(i, 6, (i & 1) === 0);
-    }
-    // Zarezerwuj format info + dark module
-    for (let i = 0; i <= 8; i++) {
-      if (i !== 6) { setFunc(8, i, false); setFunc(i, 8, false); }
-    }
-    for (let i = N - 8; i < N; i++) { setFunc(8, i, false); setFunc(i, 8, false); }
-    setFunc(N - 8, 8, true);
-
-    // 4) Wpisz bity danych zygzakiem (prawo -> lewo, góra/dół)
-    let bIdx = 0;
-    let upward = true;
-    for (let right = N - 1; right >= 1; right -= 2) {
-      if (right === 6) right = 5;
-      for (let step = 0; step < N; step++) {
-        const r = upward ? (N - 1 - step) : step;
-        for (let dx = 0; dx < 2; dx++) {
-          const c = right - dx;
-          if (!isFunc[r][c]) {
-            mod[r][c] = bIdx < allBits.length ? allBits[bIdx++] : 0;
-          }
-        }
-      }
-      upward = !upward;
-    }
-
-    // 5) Wybierz najlepszą z 8 masek + zapisz BCH format info (EC Level L = 01)
-    const maskCond = [
-      (r, c) => ((r + c) % 2) === 0,
-      (r, c) => (r % 2) === 0,
-      (r, c) => (c % 3) === 0,
-      (r, c) => ((r + c) % 3) === 0,
-      (r, c) => ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0,
-      (r, c) => (((r * c) % 2) + ((r * c) % 3)) === 0,
-      (r, c) => ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0,
-      (r, c) => ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0
-    ];
-
-    const writeFormat = (grid, mask) => {
-      const data5 = (0b01 << 3) | mask;
-      let rem10 = data5;
-      for (let i = 0; i < 10; i++) rem10 = (rem10 << 1) ^ (((rem10 >> 9) & 1) * 0x537);
-      const fmt = ((data5 << 10) | rem10) ^ 0x5412;
-      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
-      grid[8][7] = (fmt >> 8) & 1;
-      grid[8][8] = (fmt >> 7) & 1;
-      grid[7][8] = (fmt >> 6) & 1;
-      for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >> (14 - i)) & 1;
-      for (let i = 0; i < 8; i++) grid[8][N - 1 - i] = (fmt >> i) & 1;
-      for (let i = 8; i < 15; i++) grid[N - 15 + i][8] = (fmt >> i) & 1;
-      grid[N - 8][8] = 1;
-    };
-
-    const penalty = (g) => {
-      let score = 0;
-      for (let r = 0; r < N; r++) {
-        let runH = 1, runV = 1;
-        for (let c = 1; c < N; c++) {
-          if (g[r][c] === g[r][c - 1]) { runH++; if (runH === 5) score += 3; else if (runH > 5) score += 1; } else runH = 1;
-          if (g[c][r] === g[c - 1][r]) { runV++; if (runV === 5) score += 3; else if (runV > 5) score += 1; } else runV = 1;
-        }
-      }
-      for (let r = 0; r < N - 1; r++) {
-        for (let c = 0; c < N - 1; c++) {
-          const v = g[r][c];
-          if (v === g[r][c + 1] && v === g[r + 1][c] && v === g[r + 1][c + 1]) score += 3;
-        }
-      }
-      return score;
-    };
-
-    let bestGrid = null;
-    let bestScore = Infinity;
-    for (let m = 0; m < 8; m++) {
-      const g = mod.map((row, r) => {
-        const copy = new Int8Array(row);
-        for (let c = 0; c < N; c++) if (!isFunc[r][c] && maskCond[m](r, c)) copy[c] ^= 1;
-        return copy;
-      });
-      writeFormat(g, m);
-      const sc = penalty(g);
-      if (sc < bestScore) { bestScore = sc; bestGrid = g; }
-    }
-
-    const quiet = 4;
-    const total = N + quiet * 2;
-    let rects = '';
-    for (let r = 0; r < N; r++) {
-      for (let c = 0; c < N; c++) {
-        if (bestGrid[r][c]) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
-      }
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="210" height="210" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#0b1220">${rects}</g></svg>`;
-  }
-
-  // ---------- SUPABASE REST + AUTH CLIENT (Zero-Knowledge + Domyślny serwer SłużbaPro) ----------
-  const DEFAULT_SUPABASE_URL = 'https://svklemqiotceumicwxjp.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2a2xlbXFpb3RjZXVtaWN3eGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNTIzNTksImV4cCI6MjExMTkyODM1OX0.jwRDXGWfVMs7Ru6DaQcxhZzE4ip3v2Rk5oEFdU0OJjk';
-
-  function effectiveSupabaseUrl(rawUrl) {
-    const clean = String(rawUrl || '').trim();
-    return normalizeSupabaseUrl(clean || DEFAULT_SUPABASE_URL);
-  }
-
-  function effectiveSupabaseKey(rawKey) {
-    const clean = String(rawKey || '').replace(/\s+/g, '');
-    return clean || DEFAULT_SUPABASE_ANON_KEY;
-  }
-
-  function normalizeSupabaseUrl(rawUrl) {
-    let clean = String(rawUrl || '').trim();
-    if (!clean) return DEFAULT_SUPABASE_URL;
-    if (/^http:\/\//i.test(clean)) throw new Error('Adres Supabase musi używać szyfrowanego połączenia https://');
-    if (!clean.includes('://')) clean = 'https://' + clean;
-    if (!/^https:\/\//i.test(clean)) throw new Error('Adres Supabase musi zaczynać się od https://');
-    const dashMatch = clean.match(/^https:\/\/(?:app\.)?supabase\.com\/dashboard\/project\/([a-z0-9]{10,40})(?:\/.*)?$/i);
-    if (dashMatch) return `https://${dashMatch[1].toLowerCase()}.supabase.co`;
-    let parsed;
-    try { parsed = new URL(clean); } catch { throw new Error('Nieprawidłowy adres URL projektu Supabase.'); }
-    if (!parsed.hostname || !parsed.hostname.includes('.')) throw new Error('Brak poprawnej nazwy hosta w adresie Supabase.');
-    return parsed.origin;
-  }
-
-  async function safeFetch(url, options) {
-    try {
-      return await fetch(url, options);
-    } catch (err) {
-      throw new Error('Brak połączenia z serwerem (Failed to fetch) — sprawdź internet, AdBlock/Brave Shields lub zaporę sieci służbowej.');
-    }
-  }
-
-  async function supabaseSignUp(url, anonKey, email, authPassword) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(`${base}/auth/v1/signup`, {
-      method: 'POST',
-      headers: { apikey: key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password: authPassword })
-    });
-    const text = await resp.text();
-    if (!resp.ok) {
-      let msg = '';
-      try { const j = JSON.parse(text); msg = j.msg || j.error_description || j.message || ''; } catch {}
-      if (/already registered/i.test(msg)) msg = 'Konto z tym adresem e-mail już istnieje — kliknij „Zaloguj się”.';
-      throw new Error(`Rejestracja nie powiodła się (${resp.status}): ${msg || 'sprawdź dane'}`);
-    }
-    const root = JSON.parse(text);
-    if (root.access_token && root.user) {
-      return {
-        emailConfirmationRequired: false,
-        session: {
-          accessToken: root.access_token,
-          refreshToken: root.refresh_token || '',
-          userId: root.user.id,
-          email: root.user.email || email.trim(),
-          obtainedAt: Date.now()
-        }
-      };
-    }
-    return { emailConfirmationRequired: true, session: null };
-  }
-
-  async function supabaseFetchUser(url, anonKey, accessToken, refreshToken = '') {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(`${base}/auth/v1/user`, {
-      headers: { apikey: key, Authorization: `Bearer ${accessToken}` }
-    });
-    if (!resp.ok) throw new Error(`Nie udało się zweryfikować konta Google (${resp.status})`);
-    const user = await resp.json();
-    return {
-      accessToken,
-      refreshToken,
-      userId: user.id,
-      email: user.email || '',
-      obtainedAt: Date.now()
-    };
-  }
-
-  async function supabaseCreateQrChannel(url, anonKey, channelId) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(`${base}/rest/v1/sluzbapro_qr_handoff`, {
-      method: 'POST',
-      headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ channel_id: channelId, encrypted_session: null })
-    });
-    if (!resp.ok) {
-      throw new Error(`Nie można utworzyć kanału QR (${resp.status}). Upewnij się, że uruchomiłeś supabase_schema.sql v2.3 w Supabase SQL Editor.`);
-    }
-  }
-
-  async function supabasePollQrChannel(url, anonKey, channelId) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(
-      `${base}/rest/v1/sluzbapro_qr_handoff?channel_id=eq.${encodeURIComponent(channelId)}&select=encrypted_session,expires_at&limit=1`,
-      { headers: { apikey: key, Accept: 'application/json' } }
-    );
-    if (!resp.ok) return null;
-    const rows = await resp.json();
-    return rows.length > 0 ? rows[0] : null;
-  }
-
-  async function supabaseDeleteQrChannel(url, anonKey, channelId) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    try {
-      await fetch(`${base}/rest/v1/sluzbapro_qr_handoff?channel_id=eq.${encodeURIComponent(channelId)}`, {
-        method: 'DELETE',
-        headers: { apikey: key }
-      });
-    } catch {}
-  }
-
-  async function supabaseSignIn(url, anonKey, email, password) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(`${base}/auth/v1/token?grant_type=password`, {
-      method: 'POST',
-      headers: { apikey: key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password })
-    });
-    const text = await resp.text();
-    if (!resp.ok) {
-      let msg = '';
-      try { const j = JSON.parse(text); msg = j.error_description || j.msg || j.message || ''; } catch {}
-      if (/Invalid login credentials/i.test(msg)) msg = 'Nieprawidłowy e-mail lub hasło.';
-      else if (/Email not confirmed/i.test(msg)) msg = 'Konto nie jest potwierdzone — sprawdź skrzynkę e-mail.';
-      else if (/Invalid API key/i.test(msg) || resp.status === 401) msg = 'Nieprawidłowy klucz API Supabase.';
-      throw new Error(`Logowanie nie powiodło się (${resp.status}): ${msg || 'sprawdź dane logowania'}`);
-    }
-    const root = JSON.parse(text);
-    return {
-      accessToken: root.access_token,
-      refreshToken: root.refresh_token || '',
-      userId: root.user.id,
-      email: root.user.email || email.trim(),
-      obtainedAt: Date.now()
-    };
-  }
-
-  async function supabaseRefreshSession(url, anonKey, refreshToken) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(`${base}/auth/v1/token?grant_type=refresh_token`, {
-      method: 'POST',
-      headers: { apikey: key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: refreshToken })
-    });
-    if (!resp.ok) throw new Error(`Odświeżenie sesji nie powiodło się (${resp.status})`);
-    const root = await resp.json();
-    return {
-      accessToken: root.access_token,
-      refreshToken: root.refresh_token || refreshToken,
-      userId: root.user.id,
-      email: root.user.email || '',
-      obtainedAt: Date.now()
-    };
-  }
-
-  async function supabaseFetchMeta(url, anonKey, session) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(
-      `${base}/rest/v1/sluzbapro_vault?user_id=eq.${encodeURIComponent(session.userId)}&select=updated_at,revision&limit=1`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${session.accessToken}`,
-          Accept: 'application/json'
-        }
-      }
-    );
-    if (!resp.ok) throw new Error(`Błąd sprawdzania rewizji (${resp.status})`);
-    const rows = await resp.json();
-    return rows.length > 0 ? rows[0] : null;
-  }
-
-  async function supabasePullVault(url, anonKey, session) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const resp = await safeFetch(
-      `${base}/rest/v1/sluzbapro_vault?user_id=eq.${encodeURIComponent(session.userId)}&select=encrypted_payload,updated_at,revision&limit=1`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${session.accessToken}`,
-          Accept: 'application/json'
-        }
-      }
-    );
-    if (!resp.ok) throw new Error(`Błąd pobierania sejfu (${resp.status})`);
-    const rows = await resp.json();
-    return rows.length > 0 ? rows[0] : null;
-  }
-
-  async function supabasePushVault(url, anonKey, session, encryptedPayload, nextRevision) {
-    const base = effectiveSupabaseUrl(url);
-    const key = effectiveSupabaseKey(anonKey);
-    const nowIso = new Date().toISOString();
-    const resp = await safeFetch(`${base}/rest/v1/sluzbapro_vault?on_conflict=user_id`, {
-      method: 'POST',
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${session.accessToken}`,
-        'Content-Type': 'application/json',
-        Prefer: 'resolution=merge-duplicates,return=minimal'
-      },
-      body: JSON.stringify({
-        user_id: session.userId,
-        encrypted_payload: encryptedPayload,
-        updated_at: nowIso,
-        revision: nextRevision
-      })
-    });
-    if (!resp.ok) throw new Error(`Błąd zapisu sejfu (${resp.status})`);
-    return { revision: nextRevision, updated_at: nowIso };
-  }
-
-  // ---------- LOGIKA USTAWY O POLICJI & ŚWIĘTA ----------
-  function easterSunday(year) {
-    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-    const g = Math.floor((b - f + 1) / 3);
-    const h = (19 * a + b - d - g + 15) % 30;
-    const i = Math.floor(c / 4), k = c % 4;
-    const l = (32 + 2 * e + 2 * i - h - k) % 7;
-    const m = Math.floor((a + 11 * h + 22 * l) / 451);
-    const month = Math.floor((h + l - 7 * m + 114) / 31);
-    const day = ((h + l - 7 * m + 114) % 31) + 1;
-    return new Date(year, month - 1, day);
-  }
-
-  function isoDate(d) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
-
-  function addDays(d, n) {
-    const c = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-    return c;
-  }
-
-  function polishHolidays(year) {
-    const map = {};
-    const put = (m, d, name) => { map[`${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`] = name; };
-    put(1, 1, 'Nowy Rok');
-    put(1, 6, 'Trzech Króli');
-    put(5, 1, 'Święto Pracy');
-    put(5, 3, 'Konstytucji 3 Maja');
-    put(8, 15, 'Wniebowzięcie NMP');
-    put(11, 1, 'Wszystkich Świętych');
-    put(11, 11, 'Święto Niepodległości');
-    if (year >= 2025) put(12, 24, 'Wigilia');
-    put(12, 25, 'Boże Narodzenie I');
-    put(12, 26, 'Boże Narodzenie II');
-    const easter = easterSunday(year);
-    map[isoDate(easter)] = 'Wielkanoc';
-    map[isoDate(addDays(easter, 1))] = 'Poniedziałek Wielk.';
-    map[isoDate(addDays(easter, 49))] = 'Zielone Świątki';
-    map[isoDate(addDays(easter, 60))] = 'Boże Ciało';
-    return map;
-  }
-
-  function fmtHours(mins, signed = false) {
-    const sign = mins < 0 ? '-' : (signed && mins > 0 ? '+' : '');
-    const abs = Math.abs(mins);
-    const h = Math.floor(abs / 60);
-    const m = abs % 60;
-    return m === 0 ? `${sign}${h}h` : `${sign}${h}h ${m}m`;
-  }
-
-  function fmtClock(min) {
-    const safe = ((min % 1440) + 1440) % 1440;
-    return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
-  }
-
-  function argbToCss(hexNum) {
-    if (typeof hexNum === 'string' && hexNum.startsWith('#')) return hexNum;
-    const n = Number(hexNum || 0xFF2196F3) & 0xFFFFFF;
-    return '#' + n.toString(16).padStart(6, '0');
-  }
-
-  function fmtPln(v) {
-    return `${Number(v || 0).toFixed(2).replace('.', ',')} zł`;
-  }
-
-  function additionalLeaveRecommendation(years, age) {
-    let byYears = 0;
-    if (years >= 25) byYears = 13;
-    else if (years >= 20) byYears = 9;
-    else if (years >= 15) byYears = 5;
-    let byAge = 0;
-    if (years >= 10) {
-      if (age >= 55) byAge = 13;
-      else if (age >= 45) byAge = 9;
-      else if (age >= 40) byAge = 5;
-    }
-    return Math.max(byYears, byAge);
-  }
-
-  // ---------- STAN APLIKACJI (WYŁĄCZNIE W PAMIĘCI RAM!) ----------
-  let appDb = null; // { schemaVersion, settings, templates, entriesMap, deadlines, rotations }
-  let activeYear = new Date().getFullYear();
-  let activeMonth = new Date().getMonth(); // 0..11
-  let editingDateIso = null;
-  let cloudCtx = null; // { url, anonKey, session, vaultPass, revision } — ZERO zapisu haseł!
-
-  function normalizeDb(raw) {
-    const settings = Object.assign({
-      dailyNormHours: 8,
-      serviceYears: 5,
-      officerAge: 35,
-      baseVacationDays: 26,
-      carryoverVacationDays: 0,
-      additionalVacationManualOverride: null,
-      openingOvertimeMinutes: 0,
-      monthlySalaryBrutto: 6500,
-      manualHourlyRate: null,
-      darkTheme: true
-    }, raw.settings || {});
-
-    const templates = (Array.isArray(raw.templates) && raw.templates.length > 0) ? raw.templates : DEFAULT_TEMPLATES.slice();
-    const entriesMap = {};
-    const arr = Array.isArray(raw.entries) ? raw.entries : Object.values(raw.entries || {});
-    for (const e of arr) {
-      if (e && e.dateIso) entriesMap[e.dateIso] = Object.assign({
-        dateIso: e.dateIso,
-        shiftTemplateId: null,
-        customShiftTitle: '',
-        leaveType: 'NONE',
-        overtimeEarnedMinutes: 0,
-        overtimeTakenMinutes: 0,
-        overtimePaidMinutes: 0,
-        note: ''
-      }, e);
-    }
-    return {
-      schemaVersion: raw.schemaVersion || 1,
-      settings,
-      templates,
-      entriesMap,
-      deadlines: Array.isArray(raw.deadlines) ? raw.deadlines.slice() : [],
-      rotations: Array.isArray(raw.rotations) ? raw.rotations.slice() : []
-    };
-  }
-
-  function serializeDbToAndroidJson(db) {
-    const entries = Object.values(db.entriesMap)
-      .filter(e => e.shiftTemplateId || e.customShiftTitle || (e.leaveType && e.leaveType !== 'NONE') || e.overtimeEarnedMinutes > 0 || e.overtimeTakenMinutes > 0 || e.overtimePaidMinutes > 0 || (e.note && e.note.trim()))
-      .sort((a, b) => a.dateIso.localeCompare(b.dateIso));
-    return JSON.stringify({
-      schemaVersion: db.schemaVersion || 1,
-      settings: db.settings,
-      templates: db.templates,
-      entries,
-      deadlines: db.deadlines,
-      rotations: db.rotations
-    }, null, 2);
-  }
-
-  function effectiveTakenMin(e, normH) {
-    if (e.leaveType === 'OVERTIME_DAY_OFF') {
-      return e.overtimeTakenMinutes > 0 ? e.overtimeTakenMinutes : Math.round(normH * 60);
-    }
-    return e.overtimeTakenMinutes || 0;
-  }
-
-  function globalOvertimeBalanceMin(db) {
-    const normH = db.settings.dailyNormHours || 8;
-    let total = db.settings.openingOvertimeMinutes || 0;
-    for (const e of Object.values(db.entriesMap)) {
-      total += (e.overtimeEarnedMinutes || 0) - effectiveTakenMin(e, normH) - (e.overtimePaidMinutes || 0);
-    }
-    return total;
-  }
-
-  function hourlyRatePln(settings) {
-    if (settings.manualHourlyRate && settings.manualHourlyRate > 0) return settings.manualHourlyRate;
-    return (settings.monthlySalaryBrutto || 6500) / 172.0;
-  }
-
-  function calcMonthNormMin(year, monthIdx, normH) {
-    const holidays = polishHolidays(year);
-    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-    let workDays = 0;
-    let satHolidays = 0;
-    for (let day = 1; day <= daysInMonth; day++) {
-      const d = new Date(year, monthIdx, day);
-      const dow = d.getDay(); // 0 Sun .. 6 Sat
-      const iso = isoDate(d);
-      const isHol = Boolean(holidays[iso]);
-      if (dow >= 1 && dow <= 5 && !isHol) workDays++;
-      if (dow === 6 && isHol) satHolidays++;
-    }
-    return Math.max(0, workDays - satHolidays) * Math.round(normH * 60);
-  }
-
-  // ---------- UI POMOCNICY ----------
-  const $ = id => document.getElementById(id);
-
-  function showToast(elId, msg, kind = '') {
-    const el = $(elId);
-    if (!msg) { el.classList.add('hidden'); return; }
-    el.textContent = msg;
-    el.className = `status-toast ${kind}`;
-    el.classList.remove('hidden');
-  }
-
-  function setTheme(dark) {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    if (appDb) appDb.settings.darkTheme = dark;
-  }
-
-  function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    setTheme(!isDark);
-  }
-
-  let autoSyncTimer = null;
-  let autoPushTimer = null;
-  let syncInProgress = false;
-  let hasUnsyncedWebChanges = false;
-  let lastSyncedEntriesJson = null;
-
-  function formatSyncClock(d = new Date()) {
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  }
-
-  function updateSyncBadge(text, colorVar = 'var(--text-muted)') {
-    const el = $('syncBadge');
-    el.textContent = text;
-    el.style.color = colorVar;
-  }
-
-  function snapshotEntriesMap(map) {
-    const out = {};
-    for (const [k, v] of Object.entries(map || {})) out[k] = JSON.stringify(v);
-    return out;
-  }
-
-  function mergeEntriesThreeWayWeb(baseSnap, localMap, cloudMap) {
-    const allDates = new Set([
-      ...Object.keys(localMap || {}),
-      ...Object.keys(cloudMap || {}),
-      ...Object.keys(baseSnap || {})
-    ]);
-    const merged = {};
-    for (const d of allDates) {
-      const bStr = baseSnap ? (baseSnap[d] || null) : null;
-      const lObj = localMap[d] || null;
-      const cObj = cloudMap[d] || null;
-      const lStr = lObj ? JSON.stringify(lObj) : null;
-      const cStr = cObj ? JSON.stringify(cObj) : null;
-      let chosen = null;
-      if (lStr === cStr) chosen = lObj;
-      else if (!baseSnap) chosen = lObj || cObj;
-      else if (lStr === bStr) chosen = cObj;
-      else if (cStr === bStr) chosen = lObj;
-      else chosen = lObj || cObj;
-      if (chosen) merged[d] = chosen;
-    }
-    return merged;
-  }
-
-  function enterApp(db, modeLabel) {
-    appDb = normalizeDb(db);
-    setTheme(appDb.settings.darkTheme !== false);
-    const now = new Date();
-    activeYear = now.getFullYear();
-    activeMonth = now.getMonth();
-
-    $('authView').classList.add('hidden');
-    $('appView').classList.remove('hidden');
-    updateSyncBadge(modeLabel, cloudCtx ? 'var(--green)' : 'var(--text-muted)');
-    $('cloudSyncNowBtn').classList.toggle('hidden', !cloudCtx);
-    showToast('appToast', '');
-    hasUnsyncedWebChanges = false;
-    lastSyncedEntriesJson = cloudCtx ? snapshotEntriesMap(appDb.entriesMap) : null;
-    renderAll();
-    if (cloudCtx) startAutoSyncLoop();
-  }
-
-  function stopAutoSyncLoop() {
-    if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
-    if (autoPushTimer) { clearTimeout(autoPushTimer); autoPushTimer = null; }
-  }
-
-  function logoutAndWipe() {
-    stopAutoSyncLoop();
-    if (typeof stopQrLoginPolling === 'function') stopQrLoginPolling();
-    appDb = null;
-    cloudCtx = null;
-    editingDateIso = null;
-    hasUnsyncedWebChanges = false;
-    lastSyncedEntriesJson = null;
-    try { sessionStorage.removeItem('sluzbapro_active_session'); } catch {}
-    if ($('sbPass')) $('sbPass').value = '';
-    if ($('sbPassConfirm')) $('sbPassConfirm').value = '';
-    if ($('localFilePass')) $('localFilePass').value = '';
-    $('appView').classList.add('hidden');
-    $('authView').classList.remove('hidden');
-    showToast('authToast', 'Wylogowano i wyczyszczono wszystkie dane, sesję oraz hasła z pamięci przeglądarki.', 'ok');
-  }
-
-  // ---------- STAN SZYBKIEGO WSTAWIANIA, OKRESÓW I COFANIA ----------
-  let quickPaintOpen = false;
-  let activeBrush = null; // null | { type:'shift', id } | { type:'leave', key } | { type:'clear' }
-  let activeReportPeriod = 'MONTH'; // MONTH | QUARTER | HALF_YEAR | YEAR
-  let undoEntriesSnapshot = null;
-
-  function saveUndoSnapshot() {
-    undoEntriesSnapshot = JSON.parse(JSON.stringify(appDb.entriesMap));
-    $('undoBatchBtn').classList.remove('hidden');
-  }
-
-  function applyQuickPaintToDay(iso) {
-    if (!activeBrush || !appDb) return;
-    if (activeBrush.type === 'clear') {
-      delete appDb.entriesMap[iso];
-    } else if (activeBrush.type === 'shift') {
-      const prev = appDb.entriesMap[iso] || { dateIso: iso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
-      if (prev.shiftTemplateId === activeBrush.id) {
-        prev.shiftTemplateId = null;
-      } else {
-        prev.shiftTemplateId = activeBrush.id;
-        prev.customShiftTitle = '';
-        prev.customShiftStartMinutes = null;
-        prev.customShiftEndMinutes = null;
-        prev.customShiftDurationMinutes = null;
-      }
-      appDb.entriesMap[iso] = prev;
-    } else if (activeBrush.type === 'leave') {
-      const prev = appDb.entriesMap[iso] || { dateIso: iso, shiftTemplateId: null, overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
-      if (prev.leaveType === activeBrush.key) {
-        prev.leaveType = 'NONE';
-      } else {
-        prev.leaveType = activeBrush.key;
-        prev.shiftTemplateId = null;
-        prev.customShiftTitle = '';
-      }
-      appDb.entriesMap[iso] = prev;
-    }
-    renderAll();
-    markDirtyHint();
-  }
-
-  function renderQuickPaintBar() {
-    const bar = $('quickPaintBar');
-    const toggleBtn = $('toggleQuickPaintBtn');
-    const grid = $('calendarGrid');
-    bar.classList.toggle('hidden', !quickPaintOpen);
-    toggleBtn.className = quickPaintOpen ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-    grid.classList.toggle('paint-mode', quickPaintOpen && activeBrush !== null);
-    if (!quickPaintOpen || !appDb) return;
-
-    const isAct = (t, v) => activeBrush && activeBrush.type === t && (t === 'clear' || activeBrush.id === v || activeBrush.key === v);
-    const tplChips = appDb.templates.map(t => {
-      const col = argbToCss(t.colorHex);
-      return `<button type="button" class="brush-chip ${isAct('shift', t.id) ? 'active' : ''}" data-brush-shift="${escapeHtml(t.id)}"><span class="brush-dot" style="background:${col}"></span>${escapeHtml(t.name)}</button>`;
-    }).join('');
-    const quickLeaves = ['VACATION_CURRENT', 'VACATION_CARRYOVER', 'VACATION_ON_DEMAND', 'OVERTIME_DAY_OFF', 'SICK_80', 'DELEGATION'];
-    const lvChips = quickLeaves.map(k => {
-      const lt = LEAVE_TYPES[k];
-      return `<button type="button" class="brush-chip ${isAct('leave', k) ? 'active' : ''}" data-brush-leave="${k}"><span class="brush-dot" style="background:${lt.color}"></span>${escapeHtml(lt.badge)}</button>`;
-    }).join('');
-
-    bar.innerHTML =
-      `<span style="font-size:11px;font-weight:800;color:var(--primary);margin-right:4px">Wybierz szablon i klikaj dni:</span>` +
-      tplChips + lvChips +
-      `<button type="button" class="brush-chip ${isAct('clear') ? 'active' : ''}" data-brush-clear="1" style="border-color:var(--red);color:var(--red)">✕ Wyczyść dzień</button>`;
-
-    bar.querySelectorAll('[data-brush-shift]').forEach(btn => {
-      btn.onclick = () => {
-        const id = btn.getAttribute('data-brush-shift');
-        activeBrush = (activeBrush && activeBrush.type === 'shift' && activeBrush.id === id) ? null : { type: 'shift', id };
-        renderQuickPaintBar();
-      };
-    });
-    bar.querySelectorAll('[data-brush-leave]').forEach(btn => {
-      btn.onclick = () => {
-        const key = btn.getAttribute('data-brush-leave');
-        activeBrush = (activeBrush && activeBrush.type === 'leave' && activeBrush.key === key) ? null : { type: 'leave', key };
-        renderQuickPaintBar();
-      };
-    });
-    const clr = bar.querySelector('[data-brush-clear]');
-    if (clr) {
-      clr.onclick = () => {
-        activeBrush = (activeBrush && activeBrush.type === 'clear') ? null : { type: 'clear' };
-        renderQuickPaintBar();
-      };
-    }
-  }
-
-  // ---------- RENDERING ----------
-  function renderAll() {
-    if (!appDb) return;
-    const bal = globalOvertimeBalanceMin(appDb);
-    const ngChip = $('globalNgChip');
-    ngChip.textContent = `NG ${fmtHours(bal, true)}`;
-    ngChip.className = `chip mono ${bal >= 0 ? 'green' : 'red'}`;
-
-    renderQuickPaintBar();
-    renderCalendar();
-    renderReports();
-    renderOvertime();
-    renderDeadlines();
-    renderSettings();
-  }
-
-  function renderCalendar() {
-    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
-    const holidays = polishHolidays(activeYear);
-    const todayIso = isoDate(new Date());
-    $('monthTitle').textContent = `${MONTHS_PL[activeMonth]} ${activeYear}`;
-
-    const first = new Date(activeYear, activeMonth, 1);
-    const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
-    const leading = (first.getDay() + 6) % 7; // Mon=0 .. Sun=6
-    const totalCells = (leading + daysInMonth > 35) ? 42 : 35;
-    const gridStart = new Date(activeYear, activeMonth, 1 - leading);
-
-    let monthServiceMin = 0;
-    let monthEarnedMin = 0;
-
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < totalCells; i++) {
-      const d = addDays(gridStart, i);
-      const iso = isoDate(d);
-      const inMonth = d.getMonth() === activeMonth;
-      const dow = d.getDay();
-      const hol = holidays[iso];
-      const e = appDb.entriesMap[iso];
-      const tpl = e && e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
-
-      if (inMonth && e) {
-        if (tpl) monthServiceMin += tpl.durationMinutes;
-        else if (e.customShiftDurationMinutes) monthServiceMin += e.customShiftDurationMinutes;
-        if (e.overtimeEarnedMinutes > 0) {
-          monthServiceMin += e.overtimeEarnedMinutes;
-          monthEarnedMin += e.overtimeEarnedMinutes;
-        }
-      }
-
-      const cell = document.createElement('div');
-      cell.className = 'day-cell' + ((dow === 0 || dow === 6 || hol) ? ' weekend' : '') + (!inMonth ? ' other-month' : '');
-      cell.onclick = () => {
-        if (quickPaintOpen && activeBrush) {
-          applyQuickPaintToDay(iso);
-        } else {
-          openDayModal(iso);
-        }
-      };
-
-      const top = document.createElement('div');
-      top.className = 'day-top';
-      const num = document.createElement('span');
-      num.className = 'day-num' + (iso === todayIso ? ' today' : '') + (dow === 0 || hol ? ' sun' : (dow === 6 ? ' sat' : ''));
-      num.textContent = d.getDate();
-      top.appendChild(num);
-      cell.appendChild(top);
-
-      if (hol && inMonth) {
-        const hDiv = document.createElement('div');
-        hDiv.className = 'day-holiday';
-        hDiv.textContent = hol;
-        cell.appendChild(hDiv);
-      } else if (e && e.note) {
-        const nDiv = document.createElement('div');
-        nDiv.className = 'day-note';
-        nDiv.textContent = e.note;
-        cell.appendChild(nDiv);
-      }
-
-      if (e && e.overtimeEarnedMinutes > 0) {
-        const b = document.createElement('div');
-        b.className = 'badge';
-        b.style.background = '#b91c1c';
-        b.textContent = `+${fmtHours(e.overtimeEarnedMinutes)} NG`;
-        cell.appendChild(b);
-      }
-
-      if (e && e.leaveType && e.leaveType !== 'NONE') {
-        const lt = LEAVE_TYPES[e.leaveType] || LEAVE_TYPES.VACATION_CURRENT;
-        const b = document.createElement('div');
-        b.className = 'badge';
-        b.style.background = lt.color;
-        b.textContent = e.leaveType === 'OVERTIME_DAY_OFF'
-          ? `O -${fmtHours(effectiveTakenMin(e, appDb.settings.dailyNormHours || 8))}`
-          : lt.badge;
-        cell.appendChild(b);
-      } else if (e && e.overtimeTakenMinutes > 0) {
-        const b = document.createElement('div');
-        b.className = 'badge';
-        b.style.background = '#65a30d';
-        b.textContent = `O -${fmtHours(e.overtimeTakenMinutes)}`;
-        cell.appendChild(b);
-      }
-
-      if (e && e.overtimePaidMinutes > 0) {
-        const b = document.createElement('div');
-        b.className = 'badge';
-        b.style.background = '#d97706';
-        b.textContent = `EKW ${fmtHours(e.overtimePaidMinutes)}`;
-        cell.appendChild(b);
-      }
-
-      if (tpl || (e && (e.customShiftTitle || e.customShiftDurationMinutes > 0))) {
-        const b = document.createElement('div');
-        b.className = 'badge';
-        b.style.background = tpl ? argbToCss(tpl.colorHex) : argbToCss(e.customShiftColorHex || 0xFF0284C7);
-        const title = tpl ? tpl.name : (e.customShiftTitle || 'Służba');
-        const times = tpl
-          ? `${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)}`
-          : (e.customShiftStartMinutes != null && e.customShiftEndMinutes != null
-              ? `${fmtClock(e.customShiftStartMinutes)}–${fmtClock(e.customShiftEndMinutes)}` : '');
-        b.innerHTML = `${escapeHtml(title)}${times ? `<small>${times}</small>` : ''}`;
-        cell.appendChild(b);
-      }
-
-      frag.appendChild(cell);
-    }
-
-    const grid = $('calendarGrid');
-    grid.innerHTML = '';
-    grid.appendChild(frag);
-    grid.classList.toggle('paint-mode', quickPaintOpen && activeBrush !== null);
-
-    const normMin = calcMonthNormMin(activeYear, activeMonth, appDb.settings.dailyNormHours || 8);
-    $('monthServiceChip').textContent = `Służba: ${fmtHours(monthServiceMin)} / norma ${fmtHours(normMin)}`;
-    const earnedEl = $('monthEarnedChip');
-    earnedEl.textContent = `W tym mies. NG: ${monthEarnedMin > 0 ? '+' + fmtHours(monthEarnedMin) : '0h'}`;
-    earnedEl.className = `chip ${monthEarnedMin > 0 ? 'red' : ''}`;
-
-    // Pigułka pozostałego urlopu w nagłówku kalendarza
-    const s = appDb.settings;
-    const yrPrefix = `${activeYear}-`;
-    let baseUsed = 0, carryUsed = 0, addUsed = 0;
-    for (const e of Object.values(appDb.entriesMap)) {
-      if (!e.dateIso.startsWith(yrPrefix)) continue;
-      if (e.leaveType === 'VACATION_CURRENT' || e.leaveType === 'VACATION_ON_DEMAND') baseUsed++;
-      if (e.leaveType === 'VACATION_CARRYOVER') carryUsed++;
-      if (e.leaveType === 'VACATION_ADDITIONAL') addUsed++;
-    }
-    const addEnt = s.additionalVacationManualOverride != null
-      ? s.additionalVacationManualOverride
-      : additionalLeaveRecommendation(s.serviceYears || 5, s.officerAge || 35);
-    const totalEnt = (s.baseVacationDays || 26) + (s.carryoverVacationDays || 0) + addEnt;
-    const totalRem = Math.max(0, totalEnt - baseUsed - carryUsed - addUsed);
-    if ($('monthVacChip')) $('monthVacChip').textContent = `Urlop: ${totalRem}/${totalEnt} d`;
-  }
-
-  function getReportMonthRange() {
-    if (activeReportPeriod === 'YEAR') return { startM: 0, endM: 11, label: `Rok ${activeYear}` };
-    if (activeReportPeriod === 'HALF_YEAR') {
-      const h = activeMonth < 6 ? 0 : 6;
-      return { startM: h, endM: h + 5, label: `${h === 0 ? 'I' : 'II'} półrocze ${activeYear}` };
-    }
-    if (activeReportPeriod === 'QUARTER') {
-      const q = Math.floor(activeMonth / 3);
-      return { startM: q * 3, endM: q * 3 + 2, label: `Q${q + 1} ${activeYear}` };
-    }
-    return { startM: activeMonth, endM: activeMonth, label: `${MONTHS_PL[activeMonth]} ${activeYear}` };
-  }
-
-  function renderReports() {
-    const s = appDb.settings;
-    const normH = s.dailyNormHours || 8;
-    const bal = globalOvertimeBalanceMin(appDb);
-    const rate = hourlyRatePln(s);
-    const estPln = Math.max(0, bal) / 60 * rate;
-
-    const range = getReportMonthRange();
-    if ($('reportPeriodLabel')) $('reportPeriodLabel').textContent = range.label;
-    document.querySelectorAll('.rep-period-btn').forEach(b => {
-      const isCur = b.getAttribute('data-period') === activeReportPeriod;
-      b.className = isCur ? 'btn btn-primary btn-sm rep-period-btn' : 'btn btn-outline btn-sm rep-period-btn';
-    });
-
-    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
-    let periodNormMin = 0, periodWorkMin = 0, periodEarnedMin = 0, periodTakenMin = 0;
-    for (let m = range.startM; m <= range.endM; m++) {
-      periodNormMin += calcMonthNormMin(activeYear, m, normH);
-      const pfx = `${activeYear}-${String(m + 1).padStart(2, '0')}-`;
-      for (const e of Object.values(appDb.entriesMap)) {
-        if (!e.dateIso.startsWith(pfx)) continue;
-        const tpl = e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
-        if (tpl) periodWorkMin += tpl.durationMinutes;
-        else if (e.customShiftDurationMinutes) periodWorkMin += e.customShiftDurationMinutes;
-        periodWorkMin += (e.overtimeEarnedMinutes || 0);
-        periodEarnedMin += (e.overtimeEarnedMinutes || 0);
-        periodTakenMin += effectiveTakenMin(e, normH);
-      }
-    }
-
-    const yrPrefix = `${activeYear}-`;
-    let baseUsed = 0, carryUsed = 0, addUsed = 0, onDemandUsed = 0, childUsed = 0, sickDays = 0;
-    for (const e of Object.values(appDb.entriesMap)) {
-      if (!e.dateIso.startsWith(yrPrefix)) continue;
-      if (e.leaveType === 'VACATION_CURRENT') baseUsed++;
-      if (e.leaveType === 'VACATION_ON_DEMAND') { baseUsed++; onDemandUsed++; }
-      if (e.leaveType === 'VACATION_CARRYOVER') carryUsed++;
-      if (e.leaveType === 'VACATION_ADDITIONAL') addUsed++;
-      if (e.leaveType === 'CHILDCARE') childUsed++;
-      if (e.leaveType === 'SICK_80' || e.leaveType === 'SICK_100') sickDays++;
-    }
-    const addEnt = s.additionalVacationManualOverride != null
-      ? s.additionalVacationManualOverride
-      : additionalLeaveRecommendation(s.serviceYears || 5, s.officerAge || 35);
-    const baseRem = Math.max(0, (s.baseVacationDays || 26) - baseUsed);
-    const carryRem = Math.max(0, (s.carryoverVacationDays || 0) - carryUsed);
-    const addRem = Math.max(0, addEnt - addUsed);
-    const totalVacRem = baseRem + carryRem + addRem;
-
-    $('reportsKpiGrid').innerHTML = `
-      <div class="card">
-        <div class="kpi-label">Czas służby (${range.label})</div>
-        <div class="kpi-value mono" style="color:var(--primary)">${fmtHours(periodWorkMin)}</div>
-        <div class="kpi-sub">Norma okresu: ${fmtHours(periodNormMin)} • NG +${fmtHours(periodEarnedMin)} / -${fmtHours(periodTakenMin)}</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Globalne saldo NG (1:1)</div>
-        <div class="kpi-value mono" style="color:${bal >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(bal, true)}</div>
-        <div class="kpi-sub">≈ ${(bal / 60 / normH).toFixed(2)} dni • Ekwiwalent: <strong style="color:var(--gold)">${fmtPln(estPln)}</strong></div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Urlop pozostały (${activeYear})</div>
-        <div class="kpi-value" style="color:var(--green)">${totalVacRem} dni</div>
-        <div class="kpi-sub">Bieżący: ${baseRem} • Zaległy: ${carryRem} • Dodatk.: ${addRem}${sickDays > 0 ? ` • L4: ${sickDays} d` : ''}</div>
-      </div>
-    `;
-
-    const poolRow = (label, used, total, color) => {
-      const rem = Math.max(0, total - used);
-      const pct = total > 0 ? Math.min(100, Math.round(used / total * 100)) : 0;
-      return `
-        <div class="progress-item">
-          <div class="progress-head"><span>${label}</span><strong style="color:${color}">${rem} / ${total} d</strong></div>
-          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
-        </div>`;
-    };
-    $('leavePoolsBox').innerHTML =
-      poolRow(`Urlop bieżący (w tym UŻ: ${onDemandUsed}/4)`, baseUsed, s.baseVacationDays || 26, '#16a34a') +
-      poolRow('Urlop zaległy', carryUsed, s.carryoverVacationDays || 0, '#15803d') +
-      poolRow(`Urlop dodatkowy (staż ${s.serviceYears} l. / wiek ${s.officerAge} l.)`, addUsed, addEnt, '#0d9488') +
-      poolRow('Opieka nad dzieckiem (art. 188)', childUsed, 2, '#0284c7');
-
-    $('yearlyTableHeading').textContent = `Zestawienie roczne nadgodzin (${activeYear})`;
-    let cum = s.openingOvertimeMinutes || 0;
-    const rowsHtml = MONTHS_PL.map((mName, idx) => {
-      const pfx = `${activeYear}-${String(idx + 1).padStart(2, '0')}-`;
-      let earned = 0, taken = 0, paid = 0;
-      for (const e of Object.values(appDb.entriesMap)) {
-        if (!e.dateIso.startsWith(pfx)) continue;
-        earned += e.overtimeEarnedMinutes || 0;
-        taken += effectiveTakenMin(e, normH);
-        paid += e.overtimePaidMinutes || 0;
-      }
-      cum += earned - taken - paid;
-      return `
-        <tr class="${idx === activeMonth ? 'current-row' : ''}">
-          <td><strong>${mName}</strong></td>
-          <td class="num">${fmtHours(earned)}</td>
-          <td class="num">${fmtHours(taken)}</td>
-          <td class="num" style="color:var(--gold)">${fmtHours(paid)}</td>
-          <td class="num" style="font-weight:700;color:${cum >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtHours(cum, true)}</td>
-        </tr>`;
-    }).join('');
-    $('yearlyTableBody').innerHTML = rowsHtml;
-  }
-
-  function renderOvertime() {
-    const normH = appDb.settings.dailyNormHours || 8;
-    const bal = globalOvertimeBalanceMin(appDb);
-    const rate = hourlyRatePln(appDb.settings);
-    $('otBigBalance').textContent = fmtHours(bal, true);
-    $('otBigBalance').style.color = bal >= 0 ? 'var(--green)' : 'var(--red)';
-    $('otBigEquiv').textContent = `${fmtPln(Math.max(0, bal) / 60 * rate)} brutto`;
-    $('otPayoutResetBtn').disabled = bal <= 0;
-
-    const list = Object.values(appDb.entriesMap)
-      .filter(e => e.overtimeEarnedMinutes > 0 || e.overtimeTakenMinutes > 0 || e.overtimePaidMinutes > 0 || e.leaveType === 'OVERTIME_DAY_OFF')
-      .sort((a, b) => b.dateIso.localeCompare(a.dateIso));
-
-    $('overtimeRegisterBody').innerHTML = list.length === 0
-      ? `<tr><td colspan="5" style="color:var(--text-muted);text-align:center;padding:20px">Brak wpisów nadgodzin. Kliknij dowolny dzień w Kalendarzu, aby dodać.</td></tr>`
-      : list.map(e => `
-          <tr style="cursor:pointer" data-edit-iso="${e.dateIso}">
-            <td class="mono"><strong>${e.dateIso}</strong></td>
-            <td class="num" style="color:var(--red)">${e.overtimeEarnedMinutes > 0 ? '+' + fmtHours(e.overtimeEarnedMinutes) : '—'}</td>
-            <td class="num" style="color:var(--green)">${effectiveTakenMin(e, normH) > 0 ? '-' + fmtHours(effectiveTakenMin(e, normH)) : '—'}</td>
-            <td class="num" style="color:var(--gold)">${e.overtimePaidMinutes > 0 ? fmtHours(e.overtimePaidMinutes) : '—'}</td>
-            <td>${escapeHtml(e.note || (e.leaveType === 'OVERTIME_DAY_OFF' ? 'Dzień wolny za NG' : ''))}</td>
-          </tr>`).join('');
-
-    $('overtimeRegisterBody').querySelectorAll('tr[data-edit-iso]').forEach(tr => {
-      tr.onclick = () => openDayModal(tr.getAttribute('data-edit-iso'));
-    });
-  }
-
-  function renderDeadlines() {
-    const box = $('deadlinesList');
-    const sorted = appDb.deadlines.slice().sort((a, b) => Number(a.completed) - Number(b.completed) || a.dueDateIso.localeCompare(b.dueDateIso));
-    if (sorted.length === 0) {
-      box.innerHTML = `<div class="card" style="color:var(--text-muted)">Brak zaplanowanych terminów. Kliknij „+ Nowy termin”.</div>`;
-      return;
-    }
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    box.innerHTML = sorted.map(dl => {
-      const due = new Date(dl.dueDateIso + 'T00:00:00');
-      const diff = Math.round((due - today) / 86400000);
-      const badge = dl.completed ? 'WYKONANE' : (diff < 0 ? `PO TERMINIE (${-diff} d)` : (diff === 0 ? 'DZISIAJ!' : `Za ${diff} dni`));
-      const badgeCls = dl.completed ? 'green' : (diff <= 14 ? 'red' : 'gold');
-      return `
-        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
-          <div style="display:flex;align-items:center;gap:12px">
-            <input type="checkbox" ${dl.completed ? 'checked' : ''} data-dl-toggle="${escapeHtml(dl.id)}" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer" />
-            <div>
-              <div style="font-weight:700;${dl.completed ? 'text-decoration:line-through;opacity:0.6' : ''}">${escapeHtml(dl.title)}</div>
-              <div style="font-size:12px;color:var(--text-muted)">${dl.dueDateIso}${dl.notes ? ' • ' + escapeHtml(dl.notes) : ''}</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="chip ${badgeCls}">${badge}</span>
-            <button class="btn btn-danger btn-sm" type="button" data-dl-del="${escapeHtml(dl.id)}">Usuń</button>
-          </div>
-        </div>`;
-    }).join('');
-
-    box.querySelectorAll('[data-dl-toggle]').forEach(cb => {
-      cb.onchange = () => {
-        const id = cb.getAttribute('data-dl-toggle');
-        appDb.deadlines = appDb.deadlines.map(d => d.id === id ? Object.assign({}, d, { completed: !d.completed }) : d);
-        renderDeadlines();
-        markDirtyHint();
-      };
-    });
-    box.querySelectorAll('[data-dl-del]').forEach(btn => {
-      btn.onclick = () => {
-        const id = btn.getAttribute('data-dl-del');
-        appDb.deadlines = appDb.deadlines.filter(d => d.id !== id);
-        renderDeadlines();
-        markDirtyHint();
-      };
-    });
-  }
-
-  function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  }
-
-  function markDirtyHint() {
-    if (!cloudCtx) return;
-    hasUnsyncedWebChanges = true;
-    updateSyncBadge('⟳ Zapisywanie w chmurze...', 'var(--primary)');
-    if (autoPushTimer) clearTimeout(autoPushTimer);
-    autoPushTimer = setTimeout(() => {
-      syncWebWithCloud({ silent: true, pushIfDirty: true });
-    }, 700);
-  }
-
-  function persistTabSessionIfAllowed() {
-    if (!cloudCtx || !cloudCtx.keepInTab) return;
-    try {
-      sessionStorage.setItem('sluzbapro_active_session', JSON.stringify({
-        url: cloudCtx.url,
-        anonKey: cloudCtx.anonKey,
-        session: cloudCtx.session,
-        vaultPass: cloudCtx.vaultPass,
-        revision: cloudCtx.revision
-      }));
-    } catch {}
-  }
-
-  async function ensureFreshWebSession() {
-    if (!cloudCtx || !cloudCtx.session) throw new Error('Brak aktywnej sesji chmury.');
-    const ageMs = Date.now() - (cloudCtx.session.obtainedAt || 0);
-    if (ageMs < 45 * 60 * 1000) return cloudCtx.session;
-    if (cloudCtx.session.refreshToken) {
-      const fresh = await supabaseRefreshSession(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session.refreshToken);
-      cloudCtx.session = fresh;
-      persistTabSessionIfAllowed();
-      return fresh;
-    }
-    return cloudCtx.session;
-  }
-
-  async function syncWebWithCloud({ silent = true, pushIfDirty = true } = {}) {
-    if (!cloudCtx || !appDb || syncInProgress) return;
-    syncInProgress = true;
-    const syncBtn = $('cloudSyncNowBtn');
-    if (syncBtn) syncBtn.disabled = true;
-    if (!silent) updateSyncBadge('⟳ Synchronizacja...', 'var(--primary)');
-
-    try {
-      let session = await ensureFreshWebSession();
-      let meta;
-      try {
-        meta = await supabaseFetchMeta(cloudCtx.url, cloudCtx.anonKey, session);
-      } catch (e) {
-        if (cloudCtx.session.refreshToken && /401|403/.test(String(e.message || ''))) {
-          session = await supabaseRefreshSession(cloudCtx.url, cloudCtx.anonKey, cloudCtx.session.refreshToken);
-          cloudCtx.session = session;
-          persistTabSessionIfAllowed();
-          meta = await supabaseFetchMeta(cloudCtx.url, cloudCtx.anonKey, session);
-        } else {
-          throw e;
-        }
-      }
-
-      const remoteRev = meta ? Number(meta.revision || 0) : 0;
-
-      // 1) Brak sejfu w chmurze lub mamy lokalne zmiany przy tej samej rewizji -> Auto-Push!
-      if (!meta || (hasUnsyncedWebChanges && pushIfDirty && remoteRev <= cloudCtx.revision)) {
-        const nextRev = remoteRev + 1;
-        const plain = serializeDbToAndroidJson(appDb);
-        const encrypted = await encryptBackupWithPassword(plain, cloudCtx.vaultPass);
-        await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, session, encrypted, nextRev);
-        cloudCtx.revision = nextRev;
-        hasUnsyncedWebChanges = false;
-        lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
-        persistTabSessionIfAllowed();
-        updateSyncBadge(`✓ Auto-sync #${nextRev} • ${formatSyncClock()}`, 'var(--green)');
-        if (!silent) showToast('appToast', `Zaszyfrowano i zsynchronizowano z chmurą (#${nextRev}).`, 'ok');
-        return;
-      }
-
-      // 2) W chmurze pojawiła się nowsza rewizja (zmiana z telefonu!)
-      if (remoteRev > cloudCtx.revision) {
-        // Nie przerywaj otwartego okna edycji — dociągniemy po zamknięciu modala
-        if (editingDateIso !== null || !$('deadlineModal').classList.contains('hidden')) {
-          return;
-        }
-        const snap = await supabasePullVault(cloudCtx.url, cloudCtx.anonKey, session);
-        if (!snap) return;
-        const plain = await decryptBackupWithPassword(snap.encrypted_payload, cloudCtx.vaultPass);
-        const remoteDb = normalizeDb(JSON.parse(plain));
-
-        if (!hasUnsyncedWebChanges) {
-          appDb = remoteDb;
-          cloudCtx.revision = Number(snap.revision || remoteRev);
-          lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
-          persistTabSessionIfAllowed();
-          renderAll();
-          updateSyncBadge(`✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`, 'var(--green)');
-          showToast('appToast', `Zsynchronizowano nowe zmiany z telefonu (#${cloudCtx.revision}).`, 'ok');
-        } else {
-          // 3-way merge równoległych zmian telefon + Windows
-          const mergedEntries = mergeEntriesThreeWayWeb(lastSyncedEntriesJson, appDb.entriesMap, remoteDb.entriesMap);
-          appDb = Object.assign({}, remoteDb, { entriesMap: mergedEntries });
-          const nextRev = Number(snap.revision || remoteRev) + 1;
-          const encrypted = await encryptBackupWithPassword(serializeDbToAndroidJson(appDb), cloudCtx.vaultPass);
-          await supabasePushVault(cloudCtx.url, cloudCtx.anonKey, session, encrypted, nextRev);
-          cloudCtx.revision = nextRev;
-          hasUnsyncedWebChanges = false;
-          lastSyncedEntriesJson = snapshotEntriesMap(appDb.entriesMap);
-          persistTabSessionIfAllowed();
-          renderAll();
-          updateSyncBadge(`✓ Auto-sync #${nextRev} • ${formatSyncClock()}`, 'var(--green)');
-          showToast('appToast', `Połączono zmiany z telefonu i Windows (#${nextRev}).`, 'ok');
-        }
-        return;
-      }
-
-      // 3) Wszystko aktualne
-      updateSyncBadge(`✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`, 'var(--green)');
-      if (!silent) showToast('appToast', `Grafik jest aktualny (rewizja #${cloudCtx.revision}).`, 'ok');
-    } catch (err) {
-      updateSyncBadge(`⚠ Błąd sync (kliknij ⟳)`, 'var(--red)');
-      if (!silent) showToast('appToast', err.message || 'Błąd synchronizacji z chmurą.', 'err');
-    } finally {
-      syncInProgress = false;
-      if (syncBtn) syncBtn.disabled = false;
-    }
-  }
-
-  function startAutoSyncLoop() {
-    stopAutoSyncLoop();
-    autoSyncTimer = setInterval(() => {
-      if (document.visibilityState === 'visible' && cloudCtx && appDb) {
-        syncWebWithCloud({ silent: true, pushIfDirty: true });
-      }
-    }, 12000);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && cloudCtx && appDb) {
-      syncWebWithCloud({ silent: true, pushIfDirty: true });
-    }
-  });
-  window.addEventListener('focus', () => {
-    if (cloudCtx && appDb) {
-      syncWebWithCloud({ silent: true, pushIfDirty: true });
-    }
-  });
-
-  // ---------- RENDEROWANIE USTAWIEŃ (1:1 z Androidem) ----------
-  function renderSettings() {
-    if (!appDb) return;
-    const s = appDb.settings;
-    if ($('setServiceYears')) $('setServiceYears').value = s.serviceYears ?? 5;
-    if ($('setOfficerAge')) $('setOfficerAge').value = s.officerAge ?? 35;
-    if ($('setBaseVac')) $('setBaseVac').value = s.baseVacationDays ?? 26;
-    if ($('setCarryVac')) $('setCarryVac').value = s.carryoverVacationDays ?? 0;
-    if ($('setAddVacOverride')) $('setAddVacOverride').value = s.additionalVacationManualOverride != null ? s.additionalVacationManualOverride : '';
-    if ($('setDailyNorm')) $('setDailyNorm').value = s.dailyNormHours ?? 8;
-    if ($('setOpeningOt')) $('setOpeningOt').value = ((s.openingOvertimeMinutes || 0) / 60);
-    if ($('setSalaryBrutto')) $('setSalaryBrutto').value = s.monthlySalaryBrutto ?? 6500;
-    if ($('setManualRate')) $('setManualRate').value = s.manualHourlyRate != null ? s.manualHourlyRate : '';
-
-    const box = $('settingsTemplatesList');
-    if (!box) return;
-    box.innerHTML = appDb.templates.map(t => {
-      const col = argbToCss(t.colorHex);
-      return `
-        <div class="tpl-row">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="brush-dot" style="width:14px;height:14px;background:${col}"></span>
-            <div>
-              <div style="font-weight:800;font-size:13px">${escapeHtml(t.name)}</div>
-              <div style="font-size:11px;color:var(--text-muted)">${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)} (${fmtHours(t.durationMinutes)})</div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-danger btn-sm" data-del-tpl="${escapeHtml(t.id)}">Usuń</button>
-        </div>`;
-    }).join('');
-    box.querySelectorAll('[data-del-tpl]').forEach(btn => {
-      btn.onclick = () => {
-        if (appDb.templates.length <= 1) { showToast('appToast', 'Musi pozostać co najmniej 1 szablon zmiany.', 'err'); return; }
-        const id = btn.getAttribute('data-del-tpl');
-        appDb.templates = appDb.templates.filter(t => t.id !== id);
-        renderAll();
-        markDirtyHint();
-      };
-    });
-  }
-
-  function parseTimeToMin(hhmm) {
-    if (!hhmm || !hhmm.includes(':')) return null;
-    const [h, m] = hhmm.split(':').map(Number);
-    if (Number.isNaN(h) || Number.isNaN(m)) return null;
-    return h * 60 + m;
-  }
-
-  function hexCssToArgbLong(hex) {
-    const clean = String(hex || '#2196F3').replace('#', '');
-    return parseInt('FF' + clean.padStart(6, '0'), 16);
-  }
-
-  // ---------- ERGONOMICZNY MODAL DNIA (1:1 jak w Android v1.8+) ----------
-  let modalSelectedShiftId = null;
-  let modalSelectedLeave = 'NONE';
-
-  function setDayModalTab(tab) {
-    document.querySelectorAll('.picker-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-mtab') === tab));
-    ['shift', 'leave', 'ot'].forEach(t => $(`mtab-${t}`).classList.toggle('hidden', t !== tab));
-  }
-
-  function updateModalSelectionPreview() {
-    const parts = [];
-    const tpl = modalSelectedShiftId ? appDb.templates.find(t => t.id === modalSelectedShiftId) : null;
-    const customTitle = $('mCustomTitle').value.trim();
-    const cs = parseTimeToMin($('mCustomStart').value);
-    const ce = parseTimeToMin($('mCustomEnd').value);
-    if (tpl) parts.push(`Zmiana: <strong>${escapeHtml(tpl.name)}</strong> (${fmtClock(tpl.startMinutes)}–${fmtClock(tpl.endMinutes)})`);
-    else if (customTitle || (cs != null && ce != null)) parts.push(`Własna służba: <strong>${escapeHtml(customTitle || 'Służba')}</strong>${cs != null && ce != null ? ` (${fmtClock(cs)}–${fmtClock(ce)})` : ''}`);
-    if (modalSelectedLeave && modalSelectedLeave !== 'NONE') {
-      parts.push(`Urlop/Wolne: <strong>${escapeHtml((LEAVE_TYPES[modalSelectedLeave] || {}).label || modalSelectedLeave)}</strong>`);
-    }
-    const eH = Number($('mEarnedH').value) || 0;
-    const tH = Number($('mTakenH').value) || 0;
-    const pH = Number($('mPaidH').value) || 0;
-    if (eH > 0) parts.push(`<span style="color:var(--red)">+${eH}h NG</span>`);
-    if (tH > 0) parts.push(`<span style="color:var(--green)">-${tH}h odbiór</span>`);
-    if (pH > 0) parts.push(`<span style="color:var(--gold)">${pH}h ekwiwalent</span>`);
-    $('mSelectionPreview').innerHTML = parts.length > 0 ? `Wybrano: ${parts.join(' • ')}` : 'Brak wpisu na ten dzień (wybierz zmianę, urlop lub nadgodziny powyżej).';
-  }
-
-  function renderDayModalTiles() {
-    $('mShiftTiles').innerHTML = appDb.templates.map(t => {
-      const col = argbToCss(t.colorHex);
-      const sel = modalSelectedShiftId === t.id;
-      return `
-        <button type="button" class="picker-tile ${sel ? 'selected' : ''}" data-pick-shift="${escapeHtml(t.id)}">
-          <div class="pt-title"><span class="brush-dot" style="background:${col}"></span>${escapeHtml(t.name)}${sel ? ' ✓' : ''}</div>
-          <div class="pt-sub">${fmtClock(t.startMinutes)}–${fmtClock(t.endMinutes)} • ${fmtHours(t.durationMinutes)}</div>
-        </button>`;
-    }).join('');
-    $('mShiftTiles').querySelectorAll('[data-pick-shift]').forEach(btn => {
-      btn.onclick = () => {
-        const id = btn.getAttribute('data-pick-shift');
-        modalSelectedShiftId = (modalSelectedShiftId === id) ? null : id;
-        if (modalSelectedShiftId) {
-          $('mCustomTitle').value = '';
-          $('mCustomStart').value = '';
-          $('mCustomEnd').value = '';
-        }
-        renderDayModalTiles();
-        updateModalSelectionPreview();
-      };
-    });
-
-    $('mLeaveTiles').innerHTML = Object.entries(LEAVE_TYPES).map(([k, v]) => {
-      const sel = modalSelectedLeave === k;
-      return `
-        <button type="button" class="picker-tile ${sel ? 'selected' : ''}" data-pick-leave="${k}">
-          <div class="pt-title"><span class="brush-dot" style="background:${v.color}"></span>${escapeHtml(v.badge || 'Brak')}${sel ? ' ✓' : ''}</div>
-          <div class="pt-sub">${escapeHtml(v.label)}</div>
-        </button>`;
-    }).join('');
-    $('mLeaveTiles').querySelectorAll('[data-pick-leave]').forEach(btn => {
-      btn.onclick = () => {
-        const k = btn.getAttribute('data-pick-leave');
-        modalSelectedLeave = (modalSelectedLeave === k && k !== 'NONE') ? 'NONE' : k;
-        if (modalSelectedLeave !== 'NONE') {
-          modalSelectedShiftId = null;
-        }
-        renderDayModalTiles();
-        updateModalSelectionPreview();
-      };
-    });
-  }
-
-  function openDayModal(iso, initialTab = 'shift') {
-    editingDateIso = iso;
-    const e = appDb.entriesMap[iso] || { dateIso: iso, shiftTemplateId: null, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
-    const hol = polishHolidays(Number(iso.slice(0, 4)))[iso];
-    const dObj = new Date(iso + 'T00:00:00');
-    const dowNames = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
-    $('modalDateTitle').textContent = `${iso} (${dowNames[dObj.getDay()]})`;
-    $('modalDateSub').textContent = hol ? `Święto: ${hol}` : 'Edycja wpisu służby, urlopu i nadgodzin';
-
-    modalSelectedShiftId = e.shiftTemplateId || null;
-    modalSelectedLeave = e.leaveType || 'NONE';
-
-    $('mCustomTitle').value = e.customShiftTitle || '';
-    $('mCustomStart').value = e.customShiftStartMinutes != null ? fmtClock(e.customShiftStartMinutes) : '';
-    $('mCustomEnd').value = e.customShiftEndMinutes != null ? fmtClock(e.customShiftEndMinutes) : '';
-    $('mCustomShiftBox').open = Boolean(e.customShiftTitle || e.customShiftStartMinutes != null);
-
-    $('mEarnedH').value = e.overtimeEarnedMinutes ? (e.overtimeEarnedMinutes / 60) : '';
-    $('mTakenH').value = e.overtimeTakenMinutes ? (e.overtimeTakenMinutes / 60) : '';
-    $('mPaidH').value = e.overtimePaidMinutes ? (e.overtimePaidMinutes / 60) : '';
-    $('mNote').value = e.note || '';
-
-    renderDayModalTiles();
-    setDayModalTab(initialTab);
-    updateModalSelectionPreview();
-    $('dayModal').classList.remove('hidden');
-  }
-
-  function closeDayModal() {
-    $('dayModal').classList.add('hidden');
-    editingDateIso = null;
-  }
-
-  // ---------- ZDARZENIA ----------
-  $('authThemeBtn').onclick = toggleTheme;
-  $('appThemeBtn').onclick = toggleTheme;
-  $('logoutWipeBtn').onclick = logoutAndWipe;
-
-  let isWebRegisterMode = false;
-  let qrPollTimer = null;
-  let qrCountdownTimer = null;
-  let qrCurrentCodeText = '';
-  let qrActiveChannelId = null;
-
-  function stopQrLoginPolling() {
-    if (qrPollTimer) { clearInterval(qrPollTimer); qrPollTimer = null; }
-    if (qrCountdownTimer) { clearInterval(qrCountdownTimer); qrCountdownTimer = null; }
-    qrActiveChannelId = null;
-  }
-
-  function setAuthModeTab(tab) {
-    $('tabCloudBtn').classList.toggle('active', tab === 'cloud');
-    $('tabQrBtn').classList.toggle('active', tab === 'qr');
-    $('tabFileBtn').classList.toggle('active', tab === 'file');
-    $('cloudLoginForm').classList.toggle('hidden', tab !== 'cloud');
-    $('qrLoginPanel').classList.toggle('hidden', tab !== 'qr');
-    $('fileLoginPanel').classList.toggle('hidden', tab !== 'file');
-    if (tab === 'qr') {
-      startQrLoginFlow();
-    } else {
-      stopQrLoginPolling();
-    }
-  }
-
-  $('tabCloudBtn').onclick = () => setAuthModeTab('cloud');
-  $('tabQrBtn').onclick = () => setAuthModeTab('qr');
-  $('tabFileBtn').onclick = () => setAuthModeTab('file');
-
-  function setCloudSubMode(registerMode) {
-    isWebRegisterMode = registerMode;
-    $('subSignInBtn').className = registerMode ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
-    $('subSignUpBtn').className = registerMode ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-    $('sbPassConfirmWrap').classList.toggle('hidden', !registerMode);
-    $('sbPassLabel').textContent = registerMode ? 'Hasło główne (min. 6 znaków — 1 hasło do konta i szyfrowania)' : 'Hasło';
-    $('cloudLoginBtn').textContent = registerMode ? 'Załóż konto i włącz auto-sync' : 'Zaloguj się i włącz auto-sync';
-  }
-  $('subSignInBtn').onclick = () => setCloudSubMode(false);
-  $('subSignUpBtn').onclick = () => setCloudSubMode(true);
-
-  async function startQrLoginFlow() {
-    stopQrLoginPolling();
-    const url = effectiveSupabaseUrl($('sbUrl').value);
-    const anonKey = effectiveSupabaseKey($('sbKey').value);
-    $('qrSvgHost').innerHTML = '<span style="color:#334155;font-size:12px">Generowanie szyfrowanego kodu QR...</span>';
-    $('qrStatusText').textContent = 'Tworzenie bezpiecznego kanału QR...';
-    $('qrStatusText').style.color = 'var(--primary)';
-
-    try {
-      const chanBytes = crypto.getRandomValues(new Uint8Array(16));
-      const channelId = Array.from(chanBytes, b => b.toString(16).padStart(2, '0')).join('');
-      const keyBytes = crypto.getRandomValues(new Uint8Array(32));
-      const keyB64Url = bytesToB64Url(keyBytes);
-      qrCurrentCodeText = `SLUZBAQR:${channelId}:${keyB64Url}`;
-      qrActiveChannelId = channelId;
-
-      await supabaseCreateQrChannel(url, anonKey, channelId);
-      $('qrSvgHost').innerHTML = generateQrSvg(qrCurrentCodeText);
-
-      let secondsLeft = 115;
-      $('qrStatusText').textContent = `Zeskanuj telefonem (ważny jeszcze ${secondsLeft}s)...`;
-      qrCountdownTimer = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-          stopQrLoginPolling();
-          supabaseDeleteQrChannel(url, anonKey, channelId);
-          $('qrStatusText').textContent = 'Kod QR wygasł — kliknij „Odśwież kod QR”.';
-          $('qrStatusText').style.color = 'var(--red)';
-        } else {
-          $('qrStatusText').textContent = `Zeskanuj telefonem (ważny jeszcze ${secondsLeft}s)...`;
-        }
-      }, 1000);
-
-      qrPollTimer = setInterval(async () => {
-        if (qrActiveChannelId !== channelId) return;
-        try {
-          const row = await supabasePollQrChannel(url, anonKey, channelId);
-          if (!row || !row.encrypted_session) return;
-          stopQrLoginPolling();
-          $('qrStatusText').textContent = 'Odebrano! Odszyfrowywanie sesji E2EE...';
-          $('qrStatusText').style.color = 'var(--green)';
-
-          // Natychmiastowe skasowanie jednorazowego rekordu (burn-after-reading)
-          await supabaseDeleteQrChannel(url, anonKey, channelId);
-
-          const handoffPlain = await decryptQrHandoffPayload(row.encrypted_session, keyB64Url);
-          const payload = JSON.parse(handoffPlain);
-          const hUrl = effectiveSupabaseUrl(payload.url || url);
-          const hKey = effectiveSupabaseKey(payload.anonKey || anonKey);
-          let session = {
-            accessToken: payload.accessToken,
-            refreshToken: payload.refreshToken || '',
-            userId: payload.userId,
-            email: payload.email || '',
-            obtainedAt: Date.now()
-          };
-          // Odśwież token po stronie PC, żeby mieć własną świeżą sesję
-          if (session.refreshToken) {
-            try { session = await supabaseRefreshSession(hUrl, hKey, session.refreshToken); } catch {}
-          }
-          const snap = await supabasePullVault(hUrl, hKey, session);
-          const keepInTab = $('qrKeepInTab').checked;
-          if (!snap) {
-            cloudCtx = { url: hUrl, anonKey: hKey, session, vaultPass: payload.vaultPass, revision: 0, keepInTab };
-            persistTabSessionIfAllowed();
-            enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync QR • Nowy sejf`);
-          } else {
-            const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, payload.vaultPass);
-            cloudCtx = { url: hUrl, anonKey: hKey, session, vaultPass: payload.vaultPass, revision: Number(snap.revision || 1), keepInTab };
-            persistTabSessionIfAllowed();
-            enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
-            showToast('appToast', `Zalogowano błyskawicznie kodem QR (${session.email})! Auto-synchronizacja aktywna.`, 'ok');
-          }
-        } catch (err) {
-          stopQrLoginPolling();
-          $('qrStatusText').textContent = err.message || 'Błąd logowania QR — kliknij Odśwież.';
-          $('qrStatusText').style.color = 'var(--red)';
-        }
-      }, 2000);
-    } catch (err) {
-      $('qrSvgHost').innerHTML = '<span style="color:#dc2626;font-size:12px;padding:10px">Błąd generowania QR</span>';
-      $('qrStatusText').textContent = err.message || 'Nie udało się uruchomić parowania QR.';
-      $('qrStatusText').style.color = 'var(--red)';
-    }
-  }
-
-  $('qrRefreshBtn').onclick = () => startQrLoginFlow();
-  $('qrCopyCodeBtn').onclick = async () => {
-    if (!qrCurrentCodeText) return;
-    try {
-      await navigator.clipboard.writeText(qrCurrentCodeText);
-      showToast('authToast', 'Skopiowano kod parowania do schowka.', 'ok');
-    } catch {
-      prompt('Skopiuj kod parowania:', qrCurrentCodeText);
-    }
-  };
-
-  // Opcjonalnie wczytaj zapamiętany e-mail i własny serwer (nigdy hasła!)
-  try {
-    const savedUrl = localStorage.getItem('sluzbapro_sb_url');
-    const savedKey = localStorage.getItem('sluzbapro_sb_key');
-    const savedEmail = localStorage.getItem('sluzbapro_sb_email');
-    if (savedEmail) { $('sbEmail').value = savedEmail; $('rememberEndpoint').checked = true; }
-    if (savedUrl && savedUrl !== DEFAULT_SUPABASE_URL) $('sbUrl').value = savedUrl;
-    if (savedKey && savedKey !== DEFAULT_SUPABASE_ANON_KEY) $('sbKey').value = savedKey;
-  } catch {}
-
-  // Obsługa powrotu z logowania Google (#access_token=...) ORAZ przywracanie sesji F5 (sessionStorage)
-  (async function handleBootAuth() {
-    // 1) Sprawdź powrót po Google OAuth w hashu URL
-    if (window.location.hash && window.location.hash.includes('access_token=')) {
-      const hashParams = new URLSearchParams(window.location.hash.slice(1));
-      const accessToken = hashParams.get('access_token') || '';
-      const refreshToken = hashParams.get('refresh_token') || '';
-      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
-      if (accessToken) {
-        const url = effectiveSupabaseUrl($('sbUrl').value);
-        const anonKey = effectiveSupabaseKey($('sbKey').value);
-        showToast('authToast', 'Weryfikacja konta Google...');
-        try {
-          const session = await supabaseFetchUser(url, anonKey, accessToken, refreshToken);
-          const snap = await supabasePullVault(url, anonKey, session);
-          const promptMsg = snap
-            ? `Zalogowano przez Google (${session.email}).\nPodaj swoje Hasło / PIN Sejfu E2EE, aby odszyfrować grafik lokalnie:`
-            : `Zalogowano przez Google (${session.email}).\nWymyśl Hasło / PIN Sejfu E2EE (min. 4 znaki) do lokalnego szyfrowania Twojego grafiku:`;
-          const vaultPass = prompt(promptMsg, '');
-          if (!vaultPass || vaultPass.length < 4) {
-            showToast('authToast', 'Anulowano lub za krótkie Hasło Sejfu (min. 4 znaki).', 'err');
-            return;
-          }
-          if (!snap) {
-            cloudCtx = { url, anonKey, session, vaultPass, revision: 0, keepInTab: true };
-            persistTabSessionIfAllowed();
-            enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Google E2EE • Nowy sejf`);
-            showToast('appToast', `Połączono konto Google (${session.email})!`, 'ok');
-          } else {
-            const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, vaultPass);
-            cloudCtx = { url, anonKey, session, vaultPass, revision: Number(snap.revision || 1), keepInTab: true };
-            persistTabSessionIfAllowed();
-            enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
-            showToast('appToast', `Odszyfrowano Sejf Google (${session.email})! Auto-sync aktywny.`, 'ok');
-          }
-          return;
-        } catch (err) {
-          showToast('authToast', err.message || 'Błąd logowania Google.', 'err');
-          return;
-        }
-      }
-    }
-
-    // 2) Opcjonalne przywrócenie sesji bieżącej karty po F5 (jeśli zaznaczono)
-    try {
-      const raw = sessionStorage.getItem('sluzbapro_active_session');
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || !saved.url || !saved.anonKey || !saved.session || !saved.vaultPass) return;
-      $('keepSessionInTab').checked = true;
-      showToast('authToast', 'Przywracanie aktywnej sesji E2EE...');
-      let session = saved.session;
-      if (session.refreshToken && (Date.now() - (session.obtainedAt || 0) > 40 * 60 * 1000)) {
-        session = await supabaseRefreshSession(saved.url, saved.anonKey, session.refreshToken);
-      }
-      const snap = await supabasePullVault(saved.url, saved.anonKey, session);
-      if (!snap) return;
-      const plainJson = await decryptBackupWithPassword(snap.encrypted_payload, saved.vaultPass);
-      cloudCtx = {
-        url: saved.url,
-        anonKey: saved.anonKey,
-        session,
-        vaultPass: saved.vaultPass,
-        revision: Number(snap.revision || 1),
-        keepInTab: true
-      };
-      persistTabSessionIfAllowed();
-      enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
-    } catch {
-      try { sessionStorage.removeItem('sluzbapro_active_session'); } catch {}
-      showToast('authToast', '');
-    }
-  })();
-
-  $('googleLoginBtn').onclick = () => {
-    const base = effectiveSupabaseUrl($('sbUrl').value);
-    const redirectTo = window.location.origin + window.location.pathname;
-    if (window.location.protocol === 'file:') {
-      showToast('authToast', 'Logowanie przez Google działa przez adres https:// (np. Twoją zakładkę na GitHub Pages).', 'err');
-      return;
-    }
-    window.location.href = `${base}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
-  };
-
-  $('cloudLoginForm').onsubmit = async (ev) => {
-    ev.preventDefault();
-    const url = effectiveSupabaseUrl($('sbUrl').value);
-    const anonKey = effectiveSupabaseKey($('sbKey').value);
-    const email = $('sbEmail').value.trim();
-    const pass = $('sbPass').value;
-    const passConfirm = $('sbPassConfirm').value;
-    const keepInTab = $('keepSessionInTab').checked;
-
-    if (!email || !email.includes('@')) {
-      showToast('authToast', 'Podaj poprawny adres e-mail.', 'err');
-      return;
-    }
-    if (isWebRegisterMode) {
-      if (pass.length < 6) { showToast('authToast', 'Hasło musi mieć co najmniej 6 znaków.', 'err'); return; }
-      if (pass !== passConfirm) { showToast('authToast', 'Hasła nie są identyczne.', 'err'); return; }
-    } else if (pass.length < 4) {
-      showToast('authToast', 'Podaj hasło konta.', 'err');
-      return;
-    }
-
-    try {
-      if ($('rememberEndpoint').checked) {
-        localStorage.setItem('sluzbapro_sb_email', email);
-        if ($('sbUrl').value.trim()) localStorage.setItem('sluzbapro_sb_url', $('sbUrl').value.trim());
-        else localStorage.removeItem('sluzbapro_sb_url');
-        if ($('sbKey').value.trim()) localStorage.setItem('sluzbapro_sb_key', $('sbKey').value.trim());
-        else localStorage.removeItem('sluzbapro_sb_key');
-      } else {
-        localStorage.removeItem('sluzbapro_sb_url');
-        localStorage.removeItem('sluzbapro_sb_key');
-        localStorage.removeItem('sluzbapro_sb_email');
-      }
-    } catch {}
-
-    $('cloudLoginBtn').disabled = true;
-    showToast('authToast', isWebRegisterMode ? 'Tworzenie konta Zero-Knowledge E2EE...' : 'Logowanie i odszyfrowywanie Sejfu AES-256-GCM...');
-    try {
-      if (isWebRegisterMode) {
-        const derived = await deriveSinglePasswordKeys(email, pass);
-        const reg = await supabaseSignUp(url, anonKey, email, derived.authPassword);
-        if (reg.emailConfirmationRequired || !reg.session) {
-          showToast('authToast', `Konto utworzone! Kliknij link potwierdzający wysłany na ${email}, a potem zaloguj się.`, 'ok');
-          setCloudSubMode(false);
-          return;
-        }
-        cloudCtx = { url, anonKey, session: reg.session, vaultPass: derived.vaultPassphrase, revision: 0, keepInTab };
-        persistTabSessionIfAllowed();
-        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync aktywny • Nowe konto`);
-        await syncWebWithCloud({ silent: true, pushIfDirty: true });
-        showToast('appToast', `Konto utworzone i zaszyfrowane (AES-256-GCM)! Zaloguj się tym samym e-mailem i hasłem w telefonie.`, 'ok');
-        return;
-      }
-
-      // LOGOWANIE: 1-hasłowe Zero-Knowledge + automatyczny fallback dla starszego konta
-      const derived = pass.length >= 6 ? await deriveSinglePasswordKeys(email, pass) : null;
-      let session;
-      if (derived) {
-        try {
-          session = await supabaseSignIn(url, anonKey, email, derived.authPassword);
-        } catch {
-          session = await supabaseSignIn(url, anonKey, email, pass);
-        }
-      } else {
-        session = await supabaseSignIn(url, anonKey, email, pass);
-      }
-
-      const snap = await supabasePullVault(url, anonKey, session);
-      if (!snap) {
-        const vaultPass = derived ? derived.vaultPassphrase : pass;
-        cloudCtx = { url, anonKey, session, vaultPass, revision: 0, keepInTab };
-        persistTabSessionIfAllowed();
-        enterApp({ settings: {}, templates: DEFAULT_TEMPLATES, entries: [], deadlines: [] }, `✓ Auto-sync aktywny • Nowy sejf`);
-        showToast('appToast', 'Połączono z chmurą! Każda zmiana w kalendarzu będzie zapisywać się automatycznie.', 'ok');
-      } else {
-        const candidates = derived ? [derived.vaultPassphrase, pass] : [pass];
-        let matchedVaultPass = null;
-        let plainJson = null;
-        for (const cand of candidates) {
-          try {
-            plainJson = await decryptBackupWithPassword(snap.encrypted_payload, cand);
-            matchedVaultPass = cand;
-            break;
-          } catch {}
-        }
-        if (!matchedVaultPass) {
-          const legacyPass = prompt('Zalogowano! Twoje konto było wcześniej szyfrowane osobnym Hasłem Sejfu E2EE — wpisz je teraz:', '');
-          if (!legacyPass) throw new Error('Anulowano odszyfrowanie Sejfu.');
-          plainJson = await decryptBackupWithPassword(snap.encrypted_payload, legacyPass);
-          matchedVaultPass = legacyPass;
-        }
-        cloudCtx = { url, anonKey, session, vaultPass: matchedVaultPass, revision: Number(snap.revision || 1), keepInTab };
-        persistTabSessionIfAllowed();
-        enterApp(JSON.parse(plainJson), `✓ Auto-sync #${cloudCtx.revision} • ${formatSyncClock()}`);
-        showToast('appToast', `Odszyfrowano Sejf E2EE (#${cloudCtx.revision}). Auto-synchronizacja z telefonem aktywna!`, 'ok');
-      }
-    } catch (err) {
-      showToast('authToast', err.message || 'Błąd połączenia z chmurą.', 'err');
-    } finally {
-      $('cloudLoginBtn').disabled = false;
-    }
-  };
-
-  $('openLocalFileBtn').onclick = async () => {
-    const file = $('localFileInput').files[0];
-    if (!file) { showToast('authToast', 'Wybierz plik .json z dysku.', 'err'); return; }
-    if (file.size > 10 * 1024 * 1024) { showToast('authToast', 'Plik przekracza limit 10 MB.', 'err'); return; }
-    try {
-      const raw = await file.text();
-      const parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
-      let plainObj = parsed;
-      if (parsed.format === 'SLUZBAPRO_ENC_BACKUP_V1') {
-        const pass = $('localFilePass').value;
-        if (!pass) { showToast('authToast', 'Ten plik jest zaszyfrowany — wpisz hasło kopii powyżej.', 'err'); return; }
-        const decrypted = await decryptBackupWithPassword(raw, pass);
-        plainObj = JSON.parse(decrypted);
-      }
-      cloudCtx = null;
-      enterApp(plainObj, `Plik lokalny: ${file.name}`);
-    } catch (err) {
-      showToast('authToast', err.message || 'Nie udało się wczytać pliku.', 'err');
-    }
-  };
-
-  $('openDemoBtn').onclick = () => {
-    const now = new Date();
-    const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0');
-    cloudCtx = null;
-    enterApp({
-      schemaVersion: 1,
-      settings: { dailyNormHours: 8, serviceYears: 12, officerAge: 36, baseVacationDays: 26, carryoverVacationDays: 3, openingOvertimeMinutes: 600, monthlySalaryBrutto: 7200, darkTheme: true },
-      templates: DEFAULT_TEMPLATES,
-      entries: [
-        { dateIso: `${y}-${m}-01`, shiftTemplateId: 's_730_1530', overtimeEarnedMinutes: 300, note: 'Zabezpieczenie' },
-        { dateIso: `${y}-${m}-02`, shiftTemplateId: 's_730_1530' },
-        { dateIso: `${y}-${m}-03`, shiftTemplateId: 's_7_15' },
-        { dateIso: `${y}-${m}-04`, shiftTemplateId: 's_730_1530', overtimeTakenMinutes: 180, note: 'Odbiór 3h' },
-        { dateIso: `${y}-${m}-07`, shiftTemplateId: 's_12_20' },
-        { dateIso: `${y}-${m}-08`, shiftTemplateId: 's_22_6' },
-        { dateIso: `${y}-${m}-15`, leaveType: 'VACATION_CARRYOVER', note: '1/3 zaległy' },
-        { dateIso: `${y}-${m}-16`, leaveType: 'VACATION_CURRENT' },
-        { dateIso: `${y}-${m}-17`, leaveType: 'VACATION_CURRENT' }
-      ],
-      deadlines: [
-        { id: 'demo_1', title: 'Badania okresowe (MSWiA)', category: 'MEDICAL', dueDateIso: `${y}-${m}-28`, notes: 'Gabinet 12', completed: false },
-        { id: 'demo_2', title: 'Test sprawności fizycznej', category: 'FITNESS', dueDateIso: `${y + 1}-03-15`, notes: '', completed: false }
-      ]
-    }, 'Tryb Demo (podgląd Windows)');
-  };
-
-  // Nawigacja 5 zakładek (1:1 jak na Androidzie)
-  document.querySelectorAll('.nav-pill').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const target = btn.getAttribute('data-tab');
-      ['calendar', 'reports', 'overtime', 'deadlines', 'settings'].forEach(t => {
-        $(`tab-${t}`).classList.toggle('hidden', t !== target);
-      });
-    };
-  });
-
-  // Okresy w zakładce Ewidencja
-  document.querySelectorAll('.rep-period-btn').forEach(btn => {
-    btn.onclick = () => {
-      activeReportPeriod = btn.getAttribute('data-period') || 'MONTH';
-      renderReports();
-    };
-  });
-
-  $('prevMonthBtn').onclick = () => {
-    activeMonth--;
-    if (activeMonth < 0) { activeMonth = 11; activeYear--; }
-    renderAll();
-  };
-  $('nextMonthBtn').onclick = () => {
-    activeMonth++;
-    if (activeMonth > 11) { activeMonth = 0; activeYear++; }
-    renderAll();
-  };
-  $('todayBtn').onclick = () => {
-    const n = new Date();
-    activeYear = n.getFullYear();
-    activeMonth = n.getMonth();
-    renderAll();
-  };
-
-  // Szybkie wstawianie (pędzel 1-klik) + Cofnij
-  $('toggleQuickPaintBtn').onclick = () => {
-    quickPaintOpen = !quickPaintOpen;
-    if (!quickPaintOpen) activeBrush = null;
-    else if (!activeBrush && appDb && appDb.templates.length > 0) {
-      activeBrush = { type: 'shift', id: appDb.templates[0].id };
-    }
-    renderQuickPaintBar();
-  };
-  $('undoBatchBtn').onclick = () => {
-    if (!undoEntriesSnapshot || !appDb) return;
-    appDb.entriesMap = undoEntriesSnapshot;
-    undoEntriesSnapshot = null;
-    $('undoBatchBtn').classList.add('hidden');
-    renderAll();
-    markDirtyHint();
-    showToast('appToast', 'Cofnięto ostatnią zbiorczą zmianę.', 'ok');
-  };
-
-  // Generator rotacji zmian
-  $('openRotationBtn').onclick = () => {
-    $('rotStart').value = `${activeYear}-${String(activeMonth + 1).padStart(2, '0')}-01`;
-    $('rotDays').value = new Date(activeYear, activeMonth + 1, 0).getDate();
-    $('rotationModal').classList.remove('hidden');
-  };
-  $('closeRotModalBtn').onclick = () => $('rotationModal').classList.add('hidden');
-  $('cancelRotBtn').onclick = () => $('rotationModal').classList.add('hidden');
-
-  function findOrCreateTpl(id, name, startMin, endMin, durMin, colorHex) {
-    let found = appDb.templates.find(t => t.id === id || t.name === name);
-    if (!found) {
-      found = { id, name, startMinutes: startMin, endMinutes: endMin, durationMinutes: durMin, colorHex };
-      appDb.templates.push(found);
-    }
-    return found.id;
-  }
-
-  $('applyRotBtn').onclick = () => {
-    if (!appDb) return;
-    const preset = $('rotPreset').value;
-    const startStr = $('rotStart').value;
-    const days = Math.min(180, Math.max(1, Number($('rotDays').value) || 30));
-    const keepLeaves = $('rotKeepLeaves').checked;
-    if (!startStr) return;
-
-    saveUndoSnapshot();
-    const startDate = new Date(startStr + 'T00:00:00');
-    const id719 = findOrCreateTpl('s_7_19', '7-19', 7 * 60, 19 * 60, 12 * 60, 0xFF0284C7);
-    const id197 = findOrCreateTpl('s_19_7', '19-7', 19 * 60, 7 * 60, 12 * 60, 0xFF6D28D9);
-    const id614 = findOrCreateTpl('s_6_14', '6-14', 6 * 60, 14 * 60, 8 * 60, 0xFF0284C7);
-    const id1422 = findOrCreateTpl('s_14_22', '14-22', 14 * 60, 22 * 60, 8 * 60, 0xFFD946EF);
-    const id226 = findOrCreateTpl('s_22_6', '22-6', 22 * 60, 6 * 60, 8 * 60, 0xFF7C3AED);
-    const id730 = findOrCreateTpl('s_730_1530', '7:30-15:30', 450, 930, 480, 0xFF1E88E5);
-    const id715 = findOrCreateTpl('s_7_15', '7-15', 420, 900, 480, 0xFF2196F3);
-
-    let applied = 0;
-    for (let i = 0; i < days; i++) {
-      const d = addDays(startDate, i);
-      const iso = isoDate(d);
-      const existing = appDb.entriesMap[iso];
-      if (keepLeaves && existing && existing.leaveType && existing.leaveType !== 'NONE') continue;
-
-      let chosenId = null;
-      if (preset === '12_DNWW') {
-        const seq = [id719, id197, null, null];
-        chosenId = seq[i % seq.length];
-      } else if (preset === '8_123WW') {
-        const seq = [id614, id1422, id226, null, null];
-        chosenId = seq[i % seq.length];
-      } else if (preset === 'MON_FRI_730' || preset === 'MON_FRI_7') {
-        const dow = d.getDay();
-        const hols = polishHolidays(d.getFullYear());
-        if (dow >= 1 && dow <= 5 && !hols[iso]) {
-          chosenId = preset === 'MON_FRI_730' ? id730 : id715;
-        }
-      }
-      if (chosenId) {
-        const prev = existing || { dateIso: iso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
-        appDb.entriesMap[iso] = Object.assign({}, prev, { shiftTemplateId: chosenId });
-        applied++;
-      }
-    }
-    $('rotationModal').classList.add('hidden');
-    renderAll();
-    markDirtyHint();
-    showToast('appToast', `Wstawiono rotację (${applied} służb). W razie potrzeby kliknij „↶ Cofnij”.`, 'ok');
-  };
-
-  // Pod-zakładki i szybkie pigułki w Modalu Dnia
-  document.querySelectorAll('.picker-tab').forEach(btn => {
-    btn.onclick = () => setDayModalTab(btn.getAttribute('data-mtab'));
-  });
-  ['mCustomTitle', 'mCustomStart', 'mCustomEnd', 'mEarnedH', 'mTakenH', 'mPaidH'].forEach(id => {
-    $(id).oninput = () => {
-      if (id.startsWith('mCustom') && $(id).value) {
-        modalSelectedShiftId = null;
-        renderDayModalTiles();
-      }
-      updateModalSelectionPreview();
-    };
-  });
-  document.querySelectorAll('[data-add-earned]').forEach(btn => {
-    btn.onclick = () => {
-      const add = Number(btn.getAttribute('data-add-earned')) || 0;
-      $('mEarnedH').value = (Number($('mEarnedH').value) || 0) + add;
-      updateModalSelectionPreview();
-    };
-  });
-  document.querySelectorAll('[data-add-taken]').forEach(btn => {
-    btn.onclick = () => {
-      const add = Number(btn.getAttribute('data-add-taken')) || 0;
-      $('mTakenH').value = (Number($('mTakenH').value) || 0) + add;
-      updateModalSelectionPreview();
-    };
-  });
-  document.querySelectorAll('[data-note-chip]').forEach(btn => {
-    btn.onclick = () => {
-      const tag = btn.getAttribute('data-note-chip');
-      const cur = $('mNote').value.trim();
-      $('mNote').value = cur ? (cur.includes(tag) ? cur : `${cur}; ${tag}`) : tag;
-    };
-  });
-
-  // Zapis dnia (szablon + własne godziny + urlop + NG + notatka)
-  $('closeDayModalBtn').onclick = closeDayModal;
-  $('cancelDayBtn').onclick = closeDayModal;
-  $('clearDayBtn').onclick = () => {
-    if (!editingDateIso) return;
-    delete appDb.entriesMap[editingDateIso];
-    closeDayModal();
-    renderAll();
-    markDirtyHint();
-  };
-  $('saveDayBtn').onclick = () => {
-    if (!editingDateIso) return;
-    const prev = appDb.entriesMap[editingDateIso] || { dateIso: editingDateIso };
-    const customTitle = $('mCustomTitle').value.trim();
-    const cs = parseTimeToMin($('mCustomStart').value);
-    const ce = parseTimeToMin($('mCustomEnd').value);
-    let customDur = null;
-    if (cs != null && ce != null) {
-      customDur = ce > cs ? (ce - cs) : (1440 - cs + ce);
-    }
-    const next = Object.assign({}, prev, {
-      dateIso: editingDateIso,
-      shiftTemplateId: modalSelectedShiftId || null,
-      customShiftTitle: modalSelectedShiftId ? '' : customTitle,
-      customShiftStartMinutes: modalSelectedShiftId ? null : cs,
-      customShiftEndMinutes: modalSelectedShiftId ? null : ce,
-      customShiftDurationMinutes: modalSelectedShiftId ? null : customDur,
-      leaveType: modalSelectedLeave || 'NONE',
-      overtimeEarnedMinutes: Math.max(0, Math.round((Number($('mEarnedH').value) || 0) * 60)),
-      overtimeTakenMinutes: Math.max(0, Math.round((Number($('mTakenH').value) || 0) * 60)),
-      overtimePaidMinutes: Math.max(0, Math.round((Number($('mPaidH').value) || 0) * 60)),
-      note: $('mNote').value.trim()
-    });
-    appDb.entriesMap[editingDateIso] = next;
-    closeDayModal();
-    renderAll();
-    markDirtyHint();
-  };
-
-  // Nadgodziny: + Dopisz NG dzisiaj & 1-klik Wypłać i wyzeruj saldo
-  $('otAddTodayBtn').onclick = () => openDayModal(isoDate(new Date()), 'ot');
-  $('otPayoutResetBtn').onclick = () => {
-    const bal = globalOvertimeBalanceMin(appDb);
-    if (bal <= 0) return;
-    if (!confirm(`Rozliczyć całe saldo (${fmtHours(bal)}) jako wypłacony ekwiwalent i wyzerować licznik NG?`)) return;
-    const todayIso = isoDate(new Date());
-    const cur = appDb.entriesMap[todayIso] || { dateIso: todayIso, leaveType: 'NONE', overtimeEarnedMinutes: 0, overtimeTakenMinutes: 0, overtimePaidMinutes: 0, note: '' };
-    cur.overtimePaidMinutes = (cur.overtimePaidMinutes || 0) + bal;
-    cur.note = cur.note ? `${cur.note}; Wypłata ekwiwalentu — wyzerowanie salda` : 'Wypłata ekwiwalentu — wyzerowanie salda';
-    appDb.entriesMap[todayIso] = cur;
-    renderAll();
-    showToast('appToast', `Rozliczono ${fmtHours(bal)} jako ekwiwalent. Saldo NG = 0h.`, 'ok');
-    markDirtyHint();
-  };
-
-  // Ustawienia: zapis parametrów Ustawy o Policji + dodawanie szablonu zmiany
-  $('saveSettingsBtn').onclick = () => {
-    if (!appDb) return;
-    const addRaw = $('setAddVacOverride').value.trim();
-    const rateRaw = $('setManualRate').value.trim();
-    appDb.settings = Object.assign({}, appDb.settings, {
-      serviceYears: Math.max(0, Math.min(50, Number($('setServiceYears').value) || 0)),
-      officerAge: Math.max(18, Math.min(75, Number($('setOfficerAge').value) || 35)),
-      baseVacationDays: Math.max(0, Math.min(60, Number($('setBaseVac').value) || 26)),
-      carryoverVacationDays: Math.max(0, Math.min(60, Number($('setCarryVac').value) || 0)),
-      additionalVacationManualOverride: addRaw === '' ? null : Math.max(0, Math.min(30, Number(addRaw) || 0)),
-      dailyNormHours: Math.max(4, Math.min(24, Number($('setDailyNorm').value) || 8)),
-      openingOvertimeMinutes: Math.round((Number($('setOpeningOt').value) || 0) * 60),
-      monthlySalaryBrutto: Math.max(0, Math.min(50000, Number($('setSalaryBrutto').value) || 6500)),
-      manualHourlyRate: rateRaw === '' ? null : Math.max(0, Math.min(1000, Number(rateRaw) || 0))
-    });
-    renderAll();
-    markDirtyHint();
-    showToast('appToast', 'Zapisano parametry Ustawy o Policji (synchronizacja w tle).', 'ok');
-  };
-
-  $('addTemplateBtn').onclick = () => {
-    if (!appDb) return;
-    const name = $('newTplName').value.trim();
-    const startMin = parseTimeToMin($('newTplStart').value);
-    const endMin = parseTimeToMin($('newTplEnd').value);
-    if (!name || startMin == null || endMin == null) {
-      showToast('appToast', 'Podaj nazwę oraz godziny rozpoczęcia i zakończenia szablonu.', 'err');
-      return;
-    }
-    const durMin = endMin > startMin ? (endMin - startMin) : (1440 - startMin + endMin);
-    appDb.templates.push({
-      id: 'tpl_' + Date.now().toString(36),
-      name,
-      startMinutes: startMin,
-      endMinutes: endMin,
-      durationMinutes: durMin,
-      colorHex: hexCssToArgbLong($('newTplColor').value)
-    });
-    $('newTplName').value = '';
-    renderAll();
-    markDirtyHint();
-    showToast('appToast', `Dodano szablon zmiany „${name}”.`, 'ok');
-  };
-
-  // Terminarz modal
-  $('addDeadlineBtn').onclick = () => {
-    $('dlTitle').value = '';
-    $('dlDate').value = isoDate(addDays(new Date(), 14));
-    $('dlNotes').value = '';
-    $('deadlineModal').classList.remove('hidden');
-  };
-  $('closeDlModalBtn').onclick = () => $('deadlineModal').classList.add('hidden');
-  $('cancelDlBtn').onclick = () => $('deadlineModal').classList.add('hidden');
-  $('saveDlBtn').onclick = () => {
-    const title = $('dlTitle').value.trim();
-    const due = $('dlDate').value;
-    if (!title || !due) return;
-    appDb.deadlines.push({
-      id: 'dl_' + Date.now().toString(36),
-      title,
-      category: $('dlCat').value,
-      dueDateIso: due,
-      notes: $('dlNotes').value.trim(),
-      completed: false
-    });
-    $('deadlineModal').classList.add('hidden');
-    renderDeadlines();
-    markDirtyHint();
-  };
-
-  // Ręczne wymuszenie synchronizacji (1 klik)
-  $('cloudSyncNowBtn').onclick = () => {
-    syncWebWithCloud({ silent: false, pushIfDirty: true });
-  };
-
-  // Eksport zaszyfrowanej kopii JSON (kompatybilnej z Androidem!)
-  $('exportEncBtn').onclick = async () => {
-    if (!appDb) return;
-    const pass = prompt('Podaj hasło do zaszyfrowania kopii JSON (min. 4 znaki) lub zostaw puste dla zwykłego JSON:', cloudCtx ? cloudCtx.vaultPass : '');
-    if (pass === null) return;
-    try {
-      const plain = serializeDbToAndroidJson(appDb);
-      const content = pass.trim().length >= 4 ? await encryptBackupWithPassword(plain, pass.trim()) : plain;
-      const blob = new Blob([content], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `SluzbaPro_Backup_${isoDate(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast('appToast', pass.trim().length >= 4 ? 'Zapisano zaszyfrowaną kopię JSON (AES-256-GCM).' : 'Zapisano kopię JSON.', 'ok');
-    } catch (err) {
-      showToast('appToast', err.message || 'Błąd eksportu.', 'err');
-    }
-  };
-
-  // Eksport CSV (Excel) z ochroną Formula Injection
-  $('exportCsvBtn').onclick = () => {
-    if (!appDb) return;
-    const safeCell = (v) => {
-      let s = String(v ?? '').replace(/[\r\n;]+/g, ' ').trim();
-      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-      return s;
-    };
-    const tplById = Object.fromEntries(appDb.templates.map(t => [t.id, t]));
-    const rows = ['Data;Zmiana;Urlop/Wolne;Wypracowane NG [h];Odebrane NG [h];Ekwiwalent [h];Notatka'];
-    Object.values(appDb.entriesMap)
-      .sort((a, b) => a.dateIso.localeCompare(b.dateIso))
-      .forEach(e => {
-        const tpl = e.shiftTemplateId ? tplById[e.shiftTemplateId] : null;
-        const shiftStr = tpl ? `${tpl.name} (${fmtClock(tpl.startMinutes)}-${fmtClock(tpl.endMinutes)})` : (e.customShiftTitle || '');
-        const lvStr = (e.leaveType && e.leaveType !== 'NONE') ? ((LEAVE_TYPES[e.leaveType] || {}).label || e.leaveType) : '';
-        rows.push([
-          e.dateIso,
-          safeCell(shiftStr),
-          safeCell(lvStr),
-          (e.overtimeEarnedMinutes || 0) / 60,
-          (e.overtimeTakenMinutes || 0) / 60,
-          (e.overtimePaidMinutes || 0) / 60,
-          safeCell(e.note || '')
-        ].join(';'));
-      });
-    const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `SluzbaPro_Ewidencja_${activeYear}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-    showToast('appToast', 'Wyeksportowano ewidencję do pliku CSV (Excel).', 'ok');
-  };
-})();
-</script>
+<script src="./app.js" defer></script>
 </body>
 </html>
